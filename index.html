@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SharePoint Intranet Demos · Jeried Rosales</title>
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#001935;--gold:#c09c50;--tx:#0d1f33;--mu:#556274;--line:#e6e1d6;--bg:#f4f2ed}
@@ -13,6 +14,10 @@ header{background:radial-gradient(ellipse at top,#0b2b4a,var(--navy) 70%);color:
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 header small{letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;font-size:12px}
 header h1{margin:8px 0 8px;font-size:36px;line-height:1.2}
+header .wrap{display:flex;align-items:center;gap:28px}
+header .logo{width:132px;height:132px;flex:none}
+@media (max-width:640px){header .wrap{flex-direction:column;align-items:flex-start}header .logo{width:96px;height:96px}}
+.btn img{width:22px;height:22px}
 header p{margin:0;color:#c9d3df;max-width:640px}
 main{padding:32px 0 48px}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:20px}
@@ -36,9 +41,12 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 </head>
 <body>
 <header><div class="wrap">
+<img class="logo" src="jr-logo-256.png" alt="Jeried Rosales, SharePoint Developer logo">
+<div>
 <small>SharePoint intranet demos</small>
 <h1>Modern intranet concepts for SharePoint Online</h1>
 <p>Live, full-screen intranet demos built with mock data. Try them in the browser, or install them in your own Microsoft 365 tenant for a 12-day evaluation.</p>
+</div>
 </div></header>
 
 <main class="wrap">
@@ -46,10 +54,10 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <h2>M. Shapiro Connect</h2>
 <p class="lead">A full-screen intranet for a multi-state real estate operator: property operations, maintenance, vendors, approvals, documents, SOPs, onboarding, learning, departments and an executive dashboard, with employee, executive and manager views.</p>
 <div class="btns">
-<a class="btn primary" href="downloads/mshapiro-connect-demo.sppkg" download>&#8681; Download for SharePoint (.sppkg)</a>
+<a class="btn primary" href="downloads/mshapiro-connect-demo.sppkg" download><img src="jr-logo-256.png" alt=""> Download for SharePoint (.sppkg)</a>
 <a class="btn" href="mshapiro-hub/">Open live demo</a>
 </div>
-<div class="meta">Version 1.0.1.0 · 843 KB · SharePoint Online (SPFx 1.24)</div>
+<div class="meta">Version 1.0.2.0 · 843 KB · SharePoint Online (SPFx 1.24)</div>
 <div class="shots">
 <img src="downloads/screenshots/screenshot-1-home.jpg" alt="Home page" loading="lazy">
 <img src="downloads/screenshots/screenshot-2-executive-dashboard.jpg" alt="Executive dashboard" loading="lazy">
