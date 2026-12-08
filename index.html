@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SharePoint Intranet Demos · Jeried Rosales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#001935;--gold:#c09c50;--tx:#0d1f33;--mu:#556274;--line:#e6e1d6;--bg:#f4f2ed}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,'Segoe UI',system-ui,sans-serif;color:var(--tx);background:var(--bg);line-height:1.65}
+header{background:radial-gradient(ellipse at top,#0b2b4a,var(--navy) 70%);color:#fff;padding:56px 24px 48px;border-bottom:3px solid var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header small{letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;font-size:12px}
+header h1{margin:8px 0 8px;font-size:36px;line-height:1.2}
+header p{margin:0;color:#c9d3df;max-width:640px}
+main{padding:32px 0 48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:20px}
+.card h2{margin:0 0 6px;font-size:22px;color:var(--navy)}
+.lead{color:var(--mu);margin:0 0 18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--navy);color:var(--navy);background:#fff}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#1a1205}
+.btn:hover{filter:brightness(.95)}
+.meta{font-size:12.5px;color:var(--mu)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:20px 0}
+.shots img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:8px}
+h3{margin:0 0 6px;font-size:14px;color:var(--navy);text-transform:uppercase;letter-spacing:.08em}
+ol,ul{margin:0;padding-left:20px}
+li{margin-bottom:4px}
+code{background:#f1ede4;padding:1px 6px;border-radius:5px;font-size:13px}
+a{color:#0b4f8a}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<small>SharePoint intranet demos</small>
+<h1>Modern intranet concepts for SharePoint Online</h1>
+<p>Live, full-screen intranet demos built with mock data. Try them in the browser, or install them in your own Microsoft 365 tenant for a 12-day evaluation.</p>
+</div></header>
+
+<main class="wrap">
+<section class="card" id="mshapiro">
+<h2>M. Shapiro Connect</h2>
+<p class="lead">A full-screen intranet for a multi-state real estate operator: property operations, maintenance, vendors, approvals, documents, SOPs, onboarding, learning, departments and an executive dashboard, with employee, executive and manager views.</p>
+<div class="btns">
+<a class="btn primary" href="downloads/mshapiro-connect-demo.sppkg" download>&#8681; Download for SharePoint (.sppkg)</a>
+<a class="btn" href="mshapiro-hub/">Open live demo</a>
+</div>
+<div class="meta">Version 1.0.0.0 · 843 KB · SharePoint Online (SPFx 1.24)</div>
+<div class="shots">
+<img src="downloads/screenshots/screenshot-1-home.jpg" alt="Home page" loading="lazy">
+<img src="downloads/screenshots/screenshot-2-executive-dashboard.jpg" alt="Executive dashboard" loading="lazy">
+<img src="downloads/screenshots/screenshot-3-property-finder.jpg" alt="Property finder" loading="lazy">
+<img src="downloads/screenshots/screenshot-4-departments.jpg" alt="Departments" loading="lazy">
+<img src="downloads/screenshots/screenshot-5-dark-mode.jpg" alt="Dark mode" loading="lazy">
+</div>
+<div class="cols">
+<div>
+<h3>Install</h3>
+<ol>
+<li>Open the SharePoint admin center &gt; More features &gt; Apps &gt; App Catalog.</li>
+<li>Upload the .sppkg and select <b>Deploy</b>.</li>
+<li>On a test site, open Settings &gt; <b>Add an app</b> and add <b>M. Shapiro Connect Demo</b>.</li>
+<li>Reload the site. The demo opens full screen.</li>
+</ol>
+</div>
+<div>
+<h3>Evaluation</h3>
+<ul>
+<li>12 days from the first install in your tenant.</li>
+<li>One evaluation per tenant: reinstalling does not restart it.</li>
+<li>Site owners can use <code>?demo=off</code> or Site contents to manage or remove the app at any time.</li>
+<li>All data is fictional. See <a href="legal/">Demo Project Privacy &amp; Terms</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="card" id="ottomate">
+<h2>OttoMate Hub</h2>
+<p class="lead">An intranet hub concept, available as a live browser demo.</p>
+<div class="btns"><a class="btn" href="ottomate-hub/">Open live demo</a></div>
+</section>
+</main>
+
+<footer>Designed, developed and maintained by <b>Jeried Rosales, SharePoint Developer</b>. Demos use mock data and are not official systems of the companies shown. · <a href="legal/">Privacy &amp; Terms</a></footer>
+</body>
+</html>

@@ -44,7 +44,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <h3>What stays in your browser</h3>
 <p>Display preferences (for example light or dark mode, the selected view, and items you add while trying the demo) are saved in your browser's local storage on your own device. Clearing your browser data removes them.</p>
 <h3>What a demo package reads</h3>
-<p>To time the evaluation period, an installed demo package reads the date its own package file was uploaded to your tenant app catalog. It reads nothing else from your tenant.</p>
+<p>To time the evaluation period, an installed demo package reads the date its own package file was installed in your tenant app catalog, and records that single date as a tenant property (<code>MShapiroConnectDemo.TrialStart</code>) on the app catalog so the period is not restarted by a reinstall. It reads and writes nothing else in your tenant.</p>
 </section>
 
 <section id="terms">
@@ -61,7 +61,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 
 <section id="evaluation">
 <h2>Evaluation period</h2>
-<p>Each demo package runs for <b>12 days</b> from the date it is uploaded to your app catalog. After that, pages on the site show an end-of-evaluation screen instead of the demo.</p>
+<p>Each demo package runs for <b>12 days</b> from the date it is first installed in your tenant, and each tenant can evaluate it once. Removing and reinstalling the package does not restart the period. After that, pages on the site show an end-of-evaluation screen instead of the demo.</p>
 <p>Site owners can open any page with <code>?demo=off</code>, or use <b>Site contents</b>, to manage the site and remove the app at any time. Removing the app restores the site's normal SharePoint pages.</p>
 </section>
 
