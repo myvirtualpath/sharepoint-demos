@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OttoMate Hub · SharePoint Intranet Demo</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#020817;--s1:#0a1224;--s2:#0f1a30;--s3:#18253f;
+  --line:rgba(226,232,240,.08);--line2:rgba(226,232,240,.16);
+  --tx:#e2e8f0;--mu:#9ca3af;--dim:#6b7280;
+  --ac:#f8a117;--ac2:#ffc35c;--acbg:rgba(248,161,23,.12);
+  --ok:#34d399;--warn:#fbbf24;--bad:#f87171;--info:#60a5fa;--vio:#a78bfa;
+  --r:12px;--nav:252px;--top:56px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.5 'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+a{color:var(--ac2)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--ac);color:#111;padding:8px 12px;border-radius:8px}
+.skip:focus{left:8px}
+
+/* Suite bar */
+.suite{position:fixed;inset:0 0 auto 0;height:var(--top);display:flex;align-items:center;gap:10px;padding:0 14px;background:#000;border-bottom:1px solid var(--line);z-index:30}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--tx);font-weight:700;white-space:nowrap}
+.brand img{height:24px;display:block}
+.brand .fallback{font-weight:800;font-size:18px;letter-spacing:-.02em}
+.brand small{color:var(--mu);font-weight:500;border-left:1px solid var(--line2);padding-left:12px;font-size:13px}
+.gsearch{flex:1;max-width:600px;margin:0 auto;position:relative}
+.gsearch input{width:100%;height:36px;border-radius:8px;border:1px solid var(--line2);background:var(--s1);padding:0 44px 0 36px;color:var(--tx)}
+.gsearch input::placeholder{color:var(--dim)}
+.gsearch>svg{position:absolute;left:11px;top:9px;color:var(--mu)}
+.gsearch kbd{position:absolute;right:10px;top:8px;font:600 11px/18px inherit;padding:0 6px;border-radius:4px;border:1px solid var(--line2);color:var(--mu)}
+.sugg{position:absolute;top:42px;left:0;right:0;background:var(--s2);border:1px solid var(--line2);border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.5);padding:6px;display:none;max-height:70vh;overflow:auto}
+.sugg.on{display:block}
+.sugg button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:8px 10px;border-radius:8px;border:0;background:none}
+.sugg button:hover,.sugg button:focus-visible{background:var(--s3)}
+.sugg .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sugg .foot{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
+.iconbtn{flex:none;width:36px;height:36px;border-radius:8px;border:0;background:transparent;display:grid;place-items:center;color:var(--mu);position:relative}
+.iconbtn:hover{background:var(--s2);color:var(--tx)}
+.iconbtn .dot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--ac);border:2px solid #000}
+.menu-btn{display:none}
+.askbtn{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;border:1px solid rgba(248,161,23,.4);background:var(--acbg);color:var(--ac2);font-weight:600;white-space:nowrap}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#0b1020;flex:none;position:relative}
+.av.lg{width:64px;height:64px;font-size:20px}
+.av .st{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;border:2px solid var(--s1)}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.av .st{z-index:1}
+/* Mock imagery: every <img class="ph"> sits on a gradient/initials fallback and removes itself if offline */
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page-head{position:relative;overflow:hidden}
+.page-head>:not(.ph){position:relative;z-index:1}
+.page-head>.ph{left:auto;width:min(560px,55%);opacity:.38;-webkit-mask-image:linear-gradient(to left,#000 35%,transparent);mask-image:linear-gradient(to left,#000 35%,transparent)}
+.thumb{overflow:hidden;background-color:var(--s3)}
+.thumb .pill{z-index:1}
+.media{position:relative;overflow:hidden;border-radius:10px;background:var(--s3)}
+.media>.ficon{position:absolute;left:12px;bottom:12px;z-index:1}
+.logo-tile{width:40px;height:40px;border-radius:10px;flex:none;display:block}
+.logo-tile.sm{width:28px;height:28px;border-radius:7px}
+.mini{width:44px;height:32px;border-radius:6px;position:relative;overflow:hidden;flex:none;background:var(--s3)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.gallery figure{margin:0;position:relative;height:150px;border-radius:10px;overflow:hidden}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(2,8,23,.92));z-index:1}
+.gallery figcaption b{display:block;font-size:13.5px}
+.gallery figcaption span{font-size:11.5px;color:var(--mu)}
+.suite .av{box-shadow:0 0 0 2px var(--ac)}
+
+/* Themed scrollbars (Firefox + Chromium/Edge/Safari) */
+*{scrollbar-width:thin;scrollbar-color:var(--s3) transparent}
+*:hover{scrollbar-color:#2a3a5c transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--s3);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#2a3a5c;background-clip:padding-box}
+::-webkit-scrollbar-thumb:active{background:var(--ac);background-clip:padding-box}
+::-webkit-scrollbar-corner,::-webkit-scrollbar-button{display:none;background:transparent}
+.pop{position:absolute;top:calc(var(--top) - 4px);right:12px;width:340px;background:var(--s2);border:1px solid var(--line2);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.5);padding:14px;display:none;z-index:35}
+.pop.on{display:block}
+.pop h4{margin:0 0 10px;font-size:13px;color:var(--mu);font-weight:600}
+
+/* Left nav */
+.nav{position:fixed;top:var(--top);bottom:0;left:0;width:var(--nav);background:var(--s1);border-right:1px solid var(--line);overflow-y:auto;padding:10px 10px 24px;z-index:25}
+.nav .site{display:flex;gap:10px;align-items:center;padding:10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.nav .site b{display:block;font-size:14px}
+.nav .site span{font-size:11.5px;color:var(--dim)}
+.nav .site .mark{width:34px;height:34px;border-radius:8px;background:var(--ac);color:#111;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+/* OM mark (also the favicon): black-on-white PNG, multiply drops the white so it sits on the amber tile */
+.nav .site .mark img{width:24px;height:26px;object-fit:contain;mix-blend-mode:multiply;display:block}
+.nav .gh{display:flex;width:100%;align-items:center;justify-content:space-between;margin:10px 0 2px;padding:6px 10px;border:0;background:none;border-radius:6px;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.nav .gh:hover{color:var(--tx);background:var(--s2)}
+.nav .gh svg{width:14px;height:14px;transition:transform .2s}
+.nav .grp.closed .gh svg{transform:rotate(-90deg)}
+.nav .grp.closed .gl{display:none}
+.nav .navmin{width:30px;height:30px;margin-left:auto}
+.nav .navmin svg{transition:transform .2s}
+@media (min-width:861px){
+  .nav,main{transition:width .2s,margin-left .2s}
+  body.navmini{--nav:68px}
+  body.navmini .nav{padding:10px 8px 24px;overflow-x:hidden}
+  body.navmini .nav .site{flex-direction:column;gap:8px;padding:6px 0 10px}
+  body.navmini .nav .site>div,body.navmini .nav .gh,body.navmini .nav a>span{display:none}
+  body.navmini .nav .grp.closed .gl{display:block}
+  body.navmini .nav .grp+.grp{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+  body.navmini .nav a{justify-content:center;padding:9px 0}
+  body.navmini .nav a[aria-current=page]::before{left:-8px}
+  body.navmini .nav .navmin{margin:0}
+  body.navmini .nav .navmin svg{transform:rotate(180deg)}
+}
+@media (max-width:860px){.nav .navmin{display:none}}
+.nav a{display:flex;align-items:center;gap:10px;white-space:nowrap;padding:7px 10px;border-radius:8px;color:var(--mu);text-decoration:none;font-weight:500;position:relative}
+.nav a:hover{background:var(--s2);color:var(--tx)}
+.nav a[aria-current=page]{background:var(--acbg);color:var(--tx)}
+.nav a[aria-current=page]::before{content:'';position:absolute;left:-10px;top:7px;bottom:7px;width:3px;border-radius:3px;background:var(--ac)}
+.nav a .n{margin-left:auto;font-size:11px;font-weight:700;background:var(--s3);padding:0 7px;border-radius:99px;color:var(--mu)}
+.nav a .n.hot{background:rgba(248,113,113,.15);color:var(--bad)}
+main{margin-left:var(--nav);padding-top:var(--top);min-height:100vh;display:flex;flex-direction:column}
+
+/* Page */
+.page-head{padding:22px 32px 18px;border-bottom:1px solid var(--line);background:radial-gradient(900px 200px at 0 0,rgba(248,161,23,.08),transparent 70%)}
+.crumbs{font-size:12px;color:var(--dim)}
+.crumbs a{color:var(--dim);text-decoration:none}
+.page-head .row{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{font-size:26px;margin:2px 0 2px;letter-spacing:-.02em}
+.page-head p{margin:0;color:var(--mu);max-width:720px}
+.page-head .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.content{padding:22px 32px 40px;display:grid;gap:18px;flex:1;align-content:start}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.span2{grid-column:span 2}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}
+.card.click{cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.card.click:hover{border-color:var(--line2);background:var(--s2);transform:translateY(-1px)}
+.card h3{margin:0 0 4px;font-size:15px;line-height:1.35}
+.card p{margin:0}
+.wp{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.wp h2{font-size:15.5px;margin:0;display:flex;align-items:center;gap:8px}
+.wp a,.linkbtn{font-size:12.5px;font-weight:600;color:var(--ac2);text-decoration:none;background:none;border:0;padding:0}
+.kpi{display:flex;flex-direction:column;gap:2px}
+.kpi .l{color:var(--mu);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:600;display:flex;align-items:center;gap:6px}
+.kpi .v{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.kpi .d{font-size:12.5px;color:var(--mu)}
+.up{color:var(--ok)}.down{color:var(--bad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line2);background:var(--s2);font-weight:600;white-space:nowrap;text-decoration:none;color:var(--tx)}
+.btn:hover{background:var(--s3)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#111}
+.btn.pri:hover{background:var(--ac2)}
+.btn.ghost{background:transparent}
+.btn.sm{height:28px;padding:0 10px;font-size:12px}
+.btn[aria-pressed=true]{background:var(--acbg);border-color:rgba(248,161,23,.5);color:var(--ac2)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--s3);color:var(--mu);white-space:nowrap;line-height:18px}
+.pill.ok{background:rgba(52,211,153,.13);color:var(--ok)}
+.pill.warn{background:rgba(251,191,36,.13);color:var(--warn)}
+.pill.bad{background:rgba(248,113,113,.14);color:var(--bad)}
+.pill.info{background:rgba(96,165,250,.13);color:var(--info)}
+.pill.vio{background:rgba(167,139,250,.14);color:var(--vio)}
+.pill.ac{background:var(--acbg);color:var(--ac2)}
+.muted{color:var(--mu)}.dim{color:var(--dim)}.small{font-size:12.5px}.xs{font-size:11.5px}
+.row{display:flex;gap:10px;align-items:center}
+.wrap{flex-wrap:wrap}
+.between{justify-content:space-between}
+.stack{display:grid;gap:10px}
+.list{list-style:none;margin:0;padding:0}
+.list>li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.list>li:last-child{border-bottom:0}
+.list>li.click{cursor:pointer;border-radius:8px}
+.list>li.click:hover{background:var(--s2)}
+.grow{flex:1;min-width:0}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Toolbar + filters */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:14px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r)}
+.field{display:grid;gap:4px;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.field input,.field select,.field textarea{height:36px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);padding:0 10px;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--tx);font-weight:500;min-width:140px}
+.field textarea{height:auto;padding:8px 10px;min-height:96px;resize:vertical}
+.field.grow{flex:1;min-width:220px}
+.field [aria-invalid=true]{border-color:var(--bad)}
+.field .err{color:var(--bad);text-transform:none;letter-spacing:0;font-weight:500;font-size:12px}
+.count{margin-left:auto;color:var(--mu);font-size:12.5px;align-self:center;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 6px 0 10px;border-radius:99px;border:1px solid rgba(248,161,23,.4);background:var(--acbg);color:var(--ac2);font-size:12px;font-weight:600}
+.chip svg{width:14px;height:14px}
+.facets{display:flex;gap:6px;flex-wrap:wrap}
+.facet{height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);background:var(--s1);font-size:12.5px;font-weight:600;color:var(--mu)}
+.facet[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#111}
+.facet span{opacity:.7;margin-left:4px}
+.tbl{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);font-weight:700;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--s1)}
+td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tr[data-open]{cursor:pointer}
+tr[data-open]:hover td,tr[data-open]:focus-visible td{background:var(--s2)}
+mark{background:rgba(248,161,23,.32);color:inherit;border-radius:2px;padding:0 1px}
+.empty{text-align:center;padding:44px 20px;color:var(--mu);border:1px dashed var(--line2);border-radius:var(--r);display:grid;gap:10px;justify-items:center}
+.ficon{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;flex:none}
+.bar{height:6px;border-radius:99px;background:var(--s3);overflow:hidden;min-width:60px}
+.bar>i{display:block;height:100%;background:var(--ac);border-radius:99px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;height:32px;padding:0 12px;font-size:12.5px;font-weight:600;color:var(--mu)}
+.seg button[aria-pressed=true]{background:var(--s3);color:var(--tx)}
+
+/* News */
+.hero{position:relative;border-radius:var(--r);overflow:hidden;min-height:220px;display:flex;align-items:flex-end;padding:22px;cursor:pointer;border:1px solid var(--line)}
+.hero .bg,.thumb{background-size:cover}
+.hero .bg{position:absolute;inset:0}
+.hero .bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(2,8,23,.92))}
+.hero .tx{position:relative}
+.hero h3{font-size:22px;margin:6px 0 4px;letter-spacing:-.01em}
+.thumb{height:110px;border-radius:8px;margin:-4px -4px 12px;position:relative}
+.thumb .pill{position:absolute;left:8px;top:8px;background:rgba(2,8,23,.75)}
+
+/* Quick links */
+.ql{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.ql button{display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:10px;border:1px solid var(--line);background:var(--s2);font-size:12px;font-weight:600;color:var(--tx);text-align:center}
+.ql button:hover{border-color:rgba(248,161,23,.5);background:var(--s3)}
+.ql .ic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:#111}
+
+/* Drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100%);background:var(--s1);border-left:1px solid var(--line2);transform:translateX(102%);transition:transform .25s;z-index:50;display:flex;flex-direction:column;visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.drawer>header{display:flex;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer>header h2{margin:0;font-size:18px;line-height:1.3}
+.drawer .body{padding:20px;overflow:auto;flex:1;display:grid;gap:18px;align-content:start}
+.drawer .body h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim)}
+dl.props{display:grid;grid-template-columns:140px 1fr;gap:8px 12px;margin:0}
+dl.props dt{color:var(--dim)}
+dl.props dd{margin:0}
+
+/* Chat */
+.chat{display:flex;flex-direction:column;min-height:0;height:100%}
+.msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:16px}
+.msg{max-width:90%;padding:10px 14px;border-radius:12px;background:var(--s2);border:1px solid var(--line)}
+.msg.me{align-self:flex-end;background:var(--acbg);border-color:rgba(248,161,23,.3)}
+.msg p{margin:0 0 6px}.msg p:last-child{margin:0}
+.msg ul{margin:4px 0 6px;padding-left:18px}
+.msg .src{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.msg .src button{font-size:11.5px;border:1px solid var(--line2);background:var(--s1);border-radius:99px;padding:2px 10px;color:var(--ac2)}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mu);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.25}}
+.chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat input{flex:1;height:38px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);padding:0 12px}
+.prompts{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
+.prompts button{font-size:12px;border:1px solid var(--line2);background:var(--s2);border-radius:99px;padding:4px 10px;color:var(--mu)}
+.prompts button:hover{color:var(--tx);border-color:rgba(248,161,23,.5)}
+.aiframe{height:560px;padding:0;display:flex;flex-direction:column;overflow:hidden}
+
+/* Toast + footer */
+.toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:grid;gap:8px;z-index:70;width:max-content;max-width:92vw}
+.toast{background:var(--s3);border:1px solid var(--line2);border-left:3px solid var(--ac);padding:10px 16px;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:tin .2s ease-out}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+footer.foot{padding:16px 32px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.check input{accent-color:var(--ac);width:16px;height:16px;margin-top:2px}
+.check input:checked+span{color:var(--dim);text-decoration:line-through}
+.itile{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#111;flex:none}
+.tree{display:grid;justify-items:center}
+.tree .root{padding:10px 18px;border-radius:10px;background:var(--acbg);border:1px solid rgba(248,161,23,.5);font-weight:700;display:flex;gap:8px;align-items:center}
+.tree .stem{width:2px;height:18px;background:var(--line2)}
+.tree .kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;width:100%;border-top:2px solid var(--line2);padding-top:16px}
+.tree .kid{display:grid;gap:4px;justify-items:start;text-align:left;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px}
+.tree .kid:hover{border-color:rgba(248,161,23,.5)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mu)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg.chart text{fill:var(--dim);font-size:10.5px;font-family:inherit}
+
+@media (max-width:1180px){.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .nav{transform:translateX(-102%);transition:transform .2s;box-shadow:20px 0 40px rgba(0,0,0,.5)}
+  body.navopen .nav{transform:none}
+  main{margin-left:0}
+  .menu-btn{display:grid}
+  .g2,.g3{grid-template-columns:1fr}
+  .g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi .v{font-size:22px}
+  .span2{grid-column:auto}
+  .content,.page-head,footer.foot{padding-left:16px;padding-right:16px}
+  .brand small,.askbtn span,.gsearch kbd{display:none}
+  .brand img{height:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="suite">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <button class="iconbtn" id="waffleBtn" aria-label="App launcher" aria-haspopup="true" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01" stroke-width="3.4"/></svg></button>
+  <a class="brand" href="#home" aria-label="OttoMate Hub home">
+    <img src="https://www.ottomate.global/images/white-logo.avif" alt="OttoMate" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback',textContent:'OttoMate'}))">
+    <small>Hub</small>
+  </a>
+  <div class="gsearch" role="search">
+    <svg class="i" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5"/></svg>
+    <label class="sr" for="gq">Search OttoMate Hub</label>
+    <input id="gq" type="search" placeholder="Search documents, people, tickets, SOPs, flows…" autocomplete="off" aria-controls="sugg" aria-expanded="false">
+    <kbd>/</kbd>
+    <div class="sugg" id="sugg" role="listbox" aria-label="Search suggestions"></div>
+  </div>
+  <button class="askbtn" id="askBtn" aria-label="Ask Otto, the AI assistant"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Ask Otto</span></button>
+  <button class="iconbtn" id="bellBtn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4"/></svg><span class="dot"></span></button>
+  <span id="meAv" title="Jed Rosales · SharePoint Architect"></span>
+</header>
+
+<div class="pop" id="wafflePop" role="dialog" aria-label="App launcher"><h4>Microsoft 365 &amp; OttoMate apps</h4><div class="ql" id="waffleLinks"></div></div>
+<div class="pop" id="bellPop" role="dialog" aria-label="Notifications"><h4>Notifications</h4><ul class="list small" id="bellList"></ul></div>
+
+<nav class="nav" id="nav" aria-label="Hub navigation"></nav>
+
+<main id="main" tabindex="-1">
+  <div id="view"></div>
+  <footer class="foot">
+    <span>OttoMate Hub · SharePoint Online hub site concept · Mock data only</span>
+    <span>Portfolio demo designed and developed by Jeried Rosales, SharePoint Developer. Not an official OttoMate system.</span>
+  </footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <header><div class="grow"><div class="xs dim" id="drawerKicker"></div><h2 id="drawerTitle"></h2></div><button class="iconbtn" data-close aria-label="Close panel"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="body" id="drawerBody"></div>
+</aside>
+<aside class="drawer" id="otto" role="dialog" aria-modal="true" aria-label="Ask Otto assistant">
+  <header><div class="grow"><div class="xs dim">AI assistant · grounded in hub content</div><h2>Ask Otto</h2></div><button class="iconbtn" data-close aria-label="Close assistant"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="chat" data-chat></div>
+</aside>
+<div class="toasts" aria-live="polite" id="toasts"></div>
+
+<script>
+'use strict';
+/* ---------- Helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=20261208;
+const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)), pick=a=>a[Math.floor(rnd()*a.length)];
+const NOW=Date.now(), DAY=864e5, HOUR=36e5;
+const ago=d=>new Date(NOW-d*DAY), ahead=d=>new Date(NOW+d*DAY);
+const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const rel=d=>{const h=(NOW-d)/HOUR;if(h<1)return'just now';if(h<24)return Math.floor(h)+'h ago';const dd=Math.floor(h/24);return dd<30?dd+'d ago':fmt(d)};
+const sum=a=>a.reduce((x,y)=>x+y,0), avg=a=>Math.round(sum(a)/a.length);
+const money=n=>'$'+(n>=1e6?(n/1e6).toFixed(2)+'M':Math.round(n/1e3)+'K');
+const initials=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+const hue=s=>[...s].reduce((h,c)=>h*31+c.charCodeAt(0)|0,7);
+const avColor=n=>`hsl(${Math.abs(hue(n))%360} 70% 72%)`;
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.|\.$/g,'');
+// Storage can be blocked (sandboxed iframe, file:// in some browsers); demo still works without it.
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}}, save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let HQ=[];  // active highlight terms
+const hl=s=>{s=esc(s);if(!HQ.length)return s;const re=new RegExp('('+HQ.map(t=>esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');return s.replace(re,'<mark>$1</mark>')};
+const terms=q=>q.toLowerCase().split(/\s+/).filter(Boolean);
+
+const ICON={
+ home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+ news:'M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3',
+ search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',
+ book:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 7h6',
+ clip:'M9 3h6v3H9zM7 4H5v17h14V4h-2M8 11h8M8 15h5',
+ folder:'M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z',
+ buoy:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6',
+ ticket:'M3 7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4zM14 6v12',
+ people:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6',
+ org:'M9 3h6v4H9zM3 17h6v4H3zM15 17h6v4h-6zM12 7v5M6 17v-3h12v3',
+ star:'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z',
+ chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',
+ shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
+ bolt:'M13 2L4 14h7l-1 8 9-12h-7z',
+ spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',
+ x:'M6 6l12 12M18 6L6 18', chev:'M6 9l6 6 6-6', chev2:'M11 17l-5-5 5-5M18 17l-5-5 5-5', send:'M4 12l16-8-6 16-2-7z', heart:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+ chat:'M4 5h16v11H9l-5 4z', link:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+ cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', mail:'M3 6h18v12H3zM3 7l9 6 9-6', plus:'M12 5v14M5 12h14',
+ alert:'M12 3l10 18H2zM12 10v4M12 17h.01', clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2', file:'M6 3h8l5 5v13H6zM14 3v5h5',
+ globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+ code:'M8 8l-5 4 5 4M16 8l5 4-5 4M14 4l-4 16', coin:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9M12 6v2M12 16v2'
+};
+const ic=(n,extra='')=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${extra}><path d="${ICON[n]}"/></svg>`;
+
+/* ---------- Mock data ---------- */
+const DEPT_EXEC={'IT & Security':'Priya Raman','Engineering':'Priya Raman','Automation CoE':'Priya Raman','Client Success':'Rafael Santos','Sales':'Mei Lin Tan','Talent Operations':'Rafael Santos','People & Culture':'Rafael Santos','Finance':'Daniel Okafor'};
+const SKILLS={'Executive':['Strategy','Leadership','Growth'],'IT & Security':['SharePoint Online','Entra ID','Purview','Intune','Teams'],'Engineering':['React','.NET','Azure','TypeScript','SPFx'],'Automation CoE':['Power Automate','Power Apps','Copilot Studio','RPA','Dataverse'],'Client Success':['Account management','Onboarding','QBRs'],'Sales':['Enterprise sales','Proposals','Partnerships'],'Talent Operations':['Sourcing','Assessment','Global hiring'],'People & Culture':['HR policy','Engagement','Payroll'],'Finance':['FP&A','Billing','Compliance']};
+const PEOPLE=[
+ ['Mei Lin Tan','Chief Executive Officer','Executive','Singapore'],['Rafael Santos','Chief Operating Officer','Executive','Manila'],
+ ['Priya Raman','Chief Technology Officer','Executive','Bengaluru'],['Daniel Okafor','Chief Financial Officer','Executive','Singapore'],
+ ['Jed Rosales','SharePoint Architect','IT & Security','Singapore'],['Aisha Rahman','M365 Administrator','IT & Security','Singapore'],
+ ['Kenji Watanabe','Security & Compliance Lead','IT & Security','Remote'],['Carmela Reyes','Service Desk Lead','IT & Security','Manila'],
+ ['Arjun Mehta','Engineering Manager','Engineering','Bengaluru'],['Linh Nguyen','Senior Full-Stack Developer','Engineering','Ho Chi Minh City'],
+ ['Sofia Marquez','QA Automation Engineer','Engineering','Manila'],['Vikram Iyer','Cloud Solutions Engineer','Engineering','Bengaluru'],
+ ['Hannah Brooks','Power Platform Lead','Automation CoE','London'],['Marco Dela Cruz','RPA Developer','Automation CoE','Manila'],
+ ['Thanh Pham','AI Solutions Engineer','Automation CoE','Ho Chi Minh City'],['Olivia Grant','Head of Client Success','Client Success','London'],
+ ['Noel Villanueva','Client Success Manager','Client Success','Manila'],['Ananya Das','Client Success Manager','Client Success','Bengaluru'],
+ ['Ethan Koh','Head of Sales','Sales','Singapore'],['Grace Lim','Business Development Manager','Sales','Singapore'],
+ ['Patricia Gomez','Talent Acquisition Lead','Talent Operations','Manila'],['Ravi Shankar','Talent Partner','Talent Operations','Bengaluru'],
+ ['Isabel Cruz','People & Culture Manager','People & Culture','Manila'],['Wei Jie Ong','Finance Controller','Finance','Singapore']
+].map(([name,title,dept,location],i,all)=>{
+  const head=all.find(p=>p[2]===dept)[0];
+  return {name,title,dept,location,email:slug(name)+'@ottomate.demo',phone:'+65 6'+ri(100,999)+' '+ri(1000,9999),
+    status:i===4?'Available':pick(['Available','Available','Busy','In a meeting','Away','Out of office']),
+    manager:dept==='Executive'?(i?'Mei Lin Tan':'—'):(head===name?DEPT_EXEC[dept]:head),
+    skills:SKILLS[dept],since:2019+ri(0,6)};
+});
+const STATUS_C={'Available':'var(--ok)','Busy':'var(--bad)','In a meeting':'var(--bad)','Away':'var(--warn)','Out of office':'var(--vio)'};
+const person=n=>PEOPLE.find(p=>p.name===n);
+
+const CLIENTS=[
+ ['Northwind Logistics','Logistics','Singapore'],['Bluepeak Health','Healthcare','Australia'],['Harbor & Vale Legal','Legal','United Kingdom'],
+ ['Quantix Fintech','Financial services','Singapore'],['Lumen Retail Group','Retail','United States'],['Arcadia Energy','Energy','Philippines'],
+ ['Seastar Hospitality','Hospitality','Thailand'],['Meridian Insurance','Insurance','Hong Kong'],['Kinetic Manufacturing','Manufacturing','Vietnam'],
+ ['Orbit EdTech','Education','India']
+].map(([name,industry,region],i)=>{
+  const health=[92,61,78,88,43,84,70,55,95,67][i];
+  return {name,industry,region,health,arr:ri(18,140)*1e4,csat:(3.6+rnd()*1.4).toFixed(1),talent:ri(4,38),
+    csm:pick(['Olivia Grant','Noel Villanueva','Ananya Das']),renewal:ahead(ri(12,320)),
+    stage:health<60?'At risk':pick(['Onboarding','Adopting','Expanding','Expanding']),
+    nps:Math.round(health*0.9-20)};
+});
+
+const TICKET_SUBJECTS=[['Cannot access client SharePoint site','Access & Permissions'],['Request new Teams channel for project','Teams'],['Power Automate flow failing on approval step','Power Automate'],['Need Copilot license for new hire','Licensing'],['External sharing blocked for client folder','SharePoint'],['Laptop running slow after update','Hardware'],['OneDrive sync conflict on deliverables','SharePoint'],['Add guest user to client workspace','Access & Permissions'],['Restore deleted document library','SharePoint'],['MFA reset request','Access & Permissions'],['Power BI report not refreshing','Data request'],['Create site for new client engagement','SharePoint'],['Teams meeting recording missing','Teams'],['Sensitivity label applied incorrectly','SharePoint'],['VPN disconnects frequently','Hardware'],['Export timesheet data for billing','Data request']];
+const SLA={P1:4,P2:8,P3:24,P4:72};
+const AGENTS=['Carmela Reyes','Aisha Rahman','Jed Rosales','Kenji Watanabe','Vikram Iyer','Hannah Brooks'];
+const TICKETS=Array.from({length:52},(_,i)=>{
+  const [subject,category]=pick(TICKET_SUBJECTS), r=rnd();
+  const priority=r<.1?'P1':r<.35?'P2':r<.75?'P3':'P4';
+  const status=pick(['New','In progress','In progress','Waiting on client','Resolved','Resolved','Closed']);
+  const open=!['Resolved','Closed'].includes(status);
+  const age=open?rnd()*SLA[priority]*1.5:ri(2,40)*24;
+  return {id:'OTM-'+(1001+i),subject,category,priority,status,client:pick(CLIENTS).name,assignee:status==='New'?'Unassigned':pick(AGENTS),
+    requester:pick(PEOPLE).name,created:new Date(NOW-age*HOUR),channel:pick(['Portal','Email','Teams','Phone'])};
+}).reverse();
+const isOpen=t=>!['Resolved','Closed'].includes(t.status);
+const ageH=t=>(NOW-t.created)/HOUR;
+const breached=t=>isOpen(t)&&ageH(t)>SLA[t.priority];
+const slaPill=t=>!isOpen(t)?'<span class="pill">Met</span>':breached(t)?'<span class="pill bad">Breached</span>':ageH(t)>SLA[t.priority]*.75?'<span class="pill warn">At risk</span>':'<span class="pill ok">On track</span>';
+const PRI_C={P1:'bad',P2:'warn',P3:'info',P4:''};
+const ST_C={'New':'ac','In progress':'info','Waiting on client':'vio','Resolved':'ok','Closed':''};
+
+const FT={docx:['W','#2b579a'],xlsx:['X','#217346'],pptx:['P','#c43e1c'],pdf:['PDF','#b30b00'],vsdx:['V','#3955a3'],mp4:['▶','#6b46c1']};
+const DOCS=[
+ ['Client Onboarding Playbook v4.docx','Client Delivery','Internal'],['Global Talent Rate Card 2027.xlsx','Sales & Proposals','Confidential'],
+ ['OttoMate Capabilities Deck.pptx','Sales & Proposals','Public'],['Master Services Agreement Template.docx','Legal & Contracts','Confidential'],
+ ['Data Processing Addendum.pdf','Legal & Contracts','Confidential'],['Employee Handbook 2026.pdf','HR & Policies','Internal'],
+ ['Remote Work Policy.docx','HR & Policies','Internal'],['Leave & Holiday Policy - SG MY PH IN VN.pdf','HR & Policies','Internal'],
+ ['SharePoint Information Architecture.vsdx','IT & Platform','Internal'],['M365 Governance Plan.docx','IT & Platform','Internal'],
+ ['Sensitivity Label Taxonomy.xlsx','IT & Platform','Confidential'],['Power Platform CoE Starter Kit Notes.docx','IT & Platform','Internal'],
+ ['Northwind - Sprint 14 Report.pptx','Client Delivery','Highly Confidential'],['Quantix - Security Questionnaire.xlsx','Client Delivery','Highly Confidential'],
+ ['Bluepeak - Statement of Work.pdf','Legal & Contracts','Highly Confidential'],['Q3 2026 Board Pack.pptx','Finance','Highly Confidential'],
+ ['FY27 Budget Model.xlsx','Finance','Highly Confidential'],['Expense Claims Guide.pdf','Finance','Internal'],
+ ['Brand Guidelines 2026.pdf','Marketing','Public'],['Case Study - Kinetic Manufacturing.pdf','Marketing','Public'],
+ ['Developer Assessment Rubric.xlsx','Talent Operations','Confidential'],['Interview Scorecard Template.docx','Talent Operations','Internal'],
+ ['New Starter IT Setup Guide.pdf','IT & Platform','Internal'],['Copilot Adoption Training.mp4','IT & Platform','Internal'],
+ ['Client QBR Template.pptx','Client Delivery','Internal'],['Incident Response Runbook.docx','IT & Platform','Confidential'],
+ ['Lumen Retail - Escalation Plan.docx','Client Delivery','Highly Confidential'],['Vendor Risk Assessment.xlsx','Legal & Contracts','Confidential']
+].map(([name,library,sensitivity])=>({name,library,sensitivity,type:name.split('.').pop(),modified:new Date(NOW-ri(1,2000)*HOUR),
+  modifiedBy:pick(PEOPLE).name,size:(rnd()*8+0.1).toFixed(1)+' MB',version:ri(1,9)+'.'+ri(0,9),views:ri(4,480)}));
+const SENS_C={'Public':'ok','Internal':'info','Confidential':'warn','Highly Confidential':'bad'};
+
+const KB=[
+ ['How to request access to a client SharePoint site','Access & Permissions','access,sharepoint,client','Submit an access request from the site, or raise a ticket with the client code. Owners approve within 4 business hours.'],
+ ['Sharing files securely with external clients','SharePoint','sharing,external,guest','Use "Specific people" links, apply the client sensitivity label and set link expiry to 30 days.'],
+ ['Setting up MFA with Microsoft Authenticator','Security','mfa,security,authenticator','Install Authenticator, go to aka.ms/mysecurityinfo and add the app. Keep a backup phone method.'],
+ ['Fixing OneDrive sync conflicts','SharePoint','onedrive,sync,conflict','Pause sync, keep the newest version, then resume. Never rename files while they are syncing.'],
+ ['Which sensitivity label should I use?','Governance','labels,purview,classification','Public for marketing, Internal by default, Confidential for commercial, Highly Confidential for client data and PII.'],
+ ['Creating a Teams channel for a new engagement','Teams','teams,channel,project','Use the "New engagement" template in the Service Desk portal so the channel is provisioned with the right site and retention.'],
+ ['Requesting a Microsoft 365 Copilot license','Licensing','copilot,license,ai','Managers request via the Automation Center. Licenses are assigned after completing the Responsible AI module.'],
+ ['Troubleshooting a failed Power Automate run','Power Automate','flow,automation,error','Open run history, check the failed action, verify connection references, then resubmit.'],
+ ['Booking a desk in the Singapore office','Workplace','office,desk,singapore','Book through the Workplace app in Teams. Desks free up automatically if you do not check in by 10am.'],
+ ['Submitting expense claims','Finance','expenses,finance,claims','Use the Expense Claims app. Attach receipts; claims over $500 need manager approval.'],
+ ['VPN setup for remote developers','Security','vpn,remote,network','Install the GlobalProtect client and sign in with your OttoMate account. Contact the service desk for split-tunnel exceptions.'],
+ ['Restoring a deleted file or library','SharePoint','restore,recycle bin,recovery','Check the site recycle bin (93 days). For whole libraries, raise a P2 ticket for a site restore.'],
+ ['Onboarding a new global talent hire','Talent Operations','onboarding,hiring,talent','Follow SOP-104. IT provisions accounts 3 days before start; the CSM introduces the hire to the client.'],
+ ['Using Copilot in Teams meetings responsibly','AI','copilot,teams,ai,privacy','Tell attendees when transcription is on. Do not use Copilot on client calls unless the client has approved it.'],
+ ['Naming conventions for SharePoint sites','Governance','naming,sharepoint,sites','CLIENT-<code>-<purpose> for client sites; INT-<dept>-<purpose> for internal ones. Requests outside the convention are rejected.'],
+ ['Reporting a phishing email','Security','phishing,email,security','Use the Report button in Outlook. Do not forward. The security team responds within 1 hour.'],
+ ['Power BI workspace access','Data','powerbi,reports,data','Workspace access is managed by Entra groups. Request membership through the Access Packages portal.'],
+ ['Retention rules for client documents','Governance','retention,records,compliance','Client deliverables are retained for 7 years after engagement close, then reviewed for disposal.']
+].map(([title,category,tags,summary],i)=>({id:'KB-'+(2001+i),title,category,tags:tags.split(','),summary,views:ri(80,4200),helpful:ri(72,99),
+  updated:ago(ri(2,200)),author:pick(['Jed Rosales','Aisha Rahman','Kenji Watanabe','Carmela Reyes','Hannah Brooks'])}));
+
+const SOPS=[
+ ['Client site provisioning','IT & Security','Current'],['New starter onboarding','People & Culture','Current'],['Talent sourcing & screening','Talent Operations','Current'],
+ ['Offboarding & access removal','IT & Security','Due for review'],['Client escalation management','Client Success','Current'],['Monthly billing run','Finance','Current'],
+ ['Guest access review','IT & Security','Due for review'],['Power Platform solution deployment','Automation CoE','Current'],['Incident response','IT & Security','Current'],
+ ['Quarterly business review prep','Client Success','Draft'],['Proposal & SOW approval','Sales','Current'],['Data subject access request','Legal & Compliance','Due for review'],
+ ['Copilot agent publishing','Automation CoE','Draft'],['Vendor onboarding','Finance','Current']
+].map(([title,dept,status],i)=>({id:'SOP-'+(101+i),title,dept,status,owner:(PEOPLE.find(p=>p.dept===dept)||PEOPLE[4]).name,
+  version:ri(1,6)+'.'+ri(0,4),reviewed:ago(ri(30,330)),next:status==='Due for review'?ago(ri(1,20)):ahead(ri(20,300)),steps:ri(6,18)}));
+
+const FLOWS=[
+ ['New client site provisioning','Cloud flow','IT & Security','SharePoint, Teams, Entra ID','Active'],
+ ['Talent onboarding orchestrator','Cloud flow','Talent Operations','Dataverse, Outlook, Teams','Active'],
+ ['Contract approval routing','Approval flow','Sales','SharePoint, Approvals, DocuSign','Active'],
+ ['Timesheet reminder','Scheduled flow','Finance','Outlook, Teams','Active'],
+ ['Invoice data extraction','Desktop flow','Finance','AI Builder, SharePoint','Active'],
+ ['Guest access quarterly review','Scheduled flow','IT & Security','Entra ID, Approvals','Active'],
+ ['Ticket triage with AI','Copilot agent','IT & Security','Copilot Studio, Dataverse','Pilot'],
+ ['Candidate CV parser','Power App','Talent Operations','AI Builder, Dataverse','Active'],
+ ['Client health score sync','Scheduled flow','Client Success','Dataverse, Power BI','Active'],
+ ['Leave request app','Power App','People & Culture','SharePoint, Outlook','Active'],
+ ['Expense claim approvals','Approval flow','Finance','Approvals, SharePoint','Active'],
+ ['Policy acknowledgement tracker','Cloud flow','People & Culture','SharePoint, Forms','Active'],
+ ['Stale site archival','Scheduled flow','IT & Security','SharePoint, Graph API','Paused'],
+ ['HR policy Q&A agent','Copilot agent','People & Culture','Copilot Studio, SharePoint','Pilot'],
+ ['Proposal generator','Copilot agent','Sales','Copilot Studio, Word','In development'],
+ ['Weekly KPI digest','Scheduled flow','Executive','Power BI, Outlook','Active']
+].map(([name,type,dept,connectors,status])=>({name,type,dept,connectors,status,owner:pick(['Hannah Brooks','Marco Dela Cruz','Thanh Pham','Jed Rosales']),
+  runs:status==='In development'?0:ri(40,3200),success:status==='In development'?0:ri(91,100),hours:status==='In development'?0:ri(6,140),updated:ago(ri(1,60))}));
+
+const SITES=[
+ ['OttoMate Hub','Hub','Existing guests','Internal'],['CLIENT-NWL-Delivery','Team','New & existing guests','Highly Confidential'],
+ ['CLIENT-QTX-Delivery','Team','New & existing guests','Highly Confidential'],['CLIENT-BPH-Delivery','Team','New & existing guests','Highly Confidential'],
+ ['INT-HR-Policies','Communication','Disabled','Internal'],['INT-FIN-Board','Team','Disabled','Highly Confidential'],['INT-SALES-Proposals','Team','Existing guests','Confidential'],
+ ['INT-IT-Platform','Team','Disabled','Internal'],['Marketing Assets','Communication','Anyone','Public'],['Project Phoenix (legacy)','Team','Anyone','None'],
+ ['CLIENT-LMR-Delivery','Team','New & existing guests','Highly Confidential'],['INT-TAL-Recruiting','Team','Existing guests','Confidential'],
+ ['Hackathon 2024','Team','Anyone','None'],['INT-COE-PowerPlatform','Team','Disabled','Internal']
+].map(([name,template,sharing,label],i)=>{
+  const owners=[3,2,2,2,2,2,1,3,1,0,2,1,0,2][i], last=[0,1,0,2,3,4,1,0,12,240,1,5,410,2][i];
+  const issues=[];
+  if(owners<2)issues.push(owners?'Single owner':'No owner');
+  if(sharing==='Anyone')issues.push('Anyone links allowed');
+  if(label==='None')issues.push('No sensitivity label');
+  if(last>180)issues.push('Inactive > 180 days');
+  return {name,template,sharing,label,owners,lastActivity:ago(last),inactiveDays:last,guests:sharing==='Disabled'?0:ri(0,42),storage:(rnd()*120+1).toFixed(1)+' GB',issues,status:issues.length?(issues.length>1?'Non-compliant':'Needs attention'):'Compliant'};
+});
+const POLICIES=[['Sensitivity labels mandatory on new sites','Enforced','ok'],['Guest access expires after 90 days','Enforced','ok'],['DLP: block credit card & NRIC sharing externally','Enforced','ok'],['Minimum two owners per site','Partially enforced','warn'],['Inactive site lifecycle (180 days)','Pilot','info'],['Retention: client data 7 years','Enforced','ok'],['Copilot access limited to labelled content','In review','warn'],['Conditional access: compliant device required','Enforced','ok']];
+const DLP=[['High','Credit card numbers shared externally','INT-FIN-Board',0.2],['Medium','Bulk download of client files','CLIENT-QTX-Delivery',1.4],['Low','Passport scan uploaded to OneDrive','OneDrive · Ravi Shankar',3],['Medium','Anyone link created on labelled file','Marketing Assets',4.5],['Low','Guest invited from personal domain','CLIENT-NWL-Delivery',6]];
+
+const NEWS=[
+ ['OttoMate opens new delivery centre in Ho Chi Minh City','Company','Mei Lin Tan','Our fifth global hub adds 60 engineering seats and brings us closer to clients across Southeast Asia.',2,'linear-gradient(135deg,#f8a117,#7c2d12)'],
+ ['Microsoft 365 Copilot is rolling out to all client-facing teams','Technology','Priya Raman','After a successful pilot, Copilot licences go to Client Success and Sales. Complete the Responsible AI module to activate yours.',3,'linear-gradient(135deg,#1d4ed8,#020817)'],
+ ['Q3 results: record client retention at 96%','Leadership','Daniel Okafor','Strong delivery and the new Client Success Portal pushed retention and NPS to all-time highs.',6,'linear-gradient(135deg,#059669,#022c22)'],
+ ['Kinetic Manufacturing renews for three more years','Client wins','Ethan Koh','Kinetic expands its OttoMate team to 38 engineers and adds an Automation CoE engagement.',8,'linear-gradient(135deg,#7c3aed,#1e1b4b)'],
+ ['New governance rules: every site now needs two owners','Governance','Jed Rosales','From January, sites with fewer than two owners will be flagged and, after 30 days, made read-only until fixed.',9,'linear-gradient(135deg,#334155,#020817)'],
+ ['Year-end holiday schedule for all offices','People','Isabel Cruz','Check office closures for Singapore, Manila, Bengaluru, HCMC and London, plus support coverage over the break.',11,'linear-gradient(135deg,#be123c,#4c0519)'],
+ ['Automation CoE saved 1,100 hours this quarter','Technology','Hannah Brooks','Sixteen production flows and three Copilot agents now handle provisioning, approvals and document processing.',14,'linear-gradient(135deg,#f59e0b,#1f2937)'],
+ ['Welcome to our November new joiners','People','Patricia Gomez','Twenty-two new colleagues joined across five countries. Say hello in the #welcome channel.',20,'linear-gradient(135deg,#0891b2,#083344)'],
+ ['Phishing simulation results and what to watch for','Security','Kenji Watanabe','Click rates fell to 3.1%. Here are the three lures that still caught people out.',24,'linear-gradient(135deg,#dc2626,#1c1917)']
+].map(([title,category,author,summary,d,img],i)=>({id:i,title,category,author,summary,date:ago(d),img,likes:ri(8,140),comments:ri(0,36),read:ri(2,6)}));
+
+const EVENTS=[['Town hall: 2027 strategy','Company',2,'10:00 SGT · Teams live event'],['SharePoint & Copilot lunch-and-learn','Learning',4,'12:30 SGT · Singapore office + Teams'],['Client QBR: Quantix Fintech','Client',6,'15:00 SGT · Client site'],['Year-end party · Manila','Social',10,'18:00 PHT · BGC'],['Office closed: Christmas Day','Holiday',17,'All offices']].map(([t,c,d,w])=>({t,c,date:ahead(d),w}));
+const HOLIDAYS=[['Christmas Day','All offices',17],['New Year’s Day','All offices',24],['Chinese New Year','Singapore, HCMC',63],['Republic Day','Bengaluru',48]];
+const QUICK=[['Outlook','mail','#0078d4'],['Teams','chat','#6264a7'],['IT Service Desk','buoy','#f8a117'],['Leave request','cal','#34d399'],['Payslips','file','#a78bfa'],['Expense claims','file','#fbbf24'],['Power Apps','bolt','#c084fc'],['Power BI','chart','#f2c811'],['Learning hub','book','#60a5fa'],['Brand kit','star','#fb7185'],['Viva Engage','people','#22d3ee'],['Client portal','globe','#4ade80']];
+const REVENUE=[1.62,1.71,1.69,1.84,1.92,2.05,2.11,2.08,2.26,2.34,2.41,2.52];
+const UTIL=[81,83,82,85,86,84,87,88,86,89,90,91];
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const HEADCOUNT=[['Manila',126],['Bengaluru',94],['Ho Chi Minh City',57],['Singapore',48],['Remote',31],['London',22]];
+const PROMPTS=[['Summarise a client escalation','Client Success','Summarise the latest emails and tickets for [client] into a 5-bullet escalation brief with owners and next steps.'],['Draft a statement of work','Sales','Using the SOW template, draft scope, deliverables and assumptions for a [n]-developer engagement.'],['Write a job description','Talent Operations','Write an inclusive job description for a [role] in [location], using our competency rubric.'],['Explain a policy','Everyone','Explain our [policy] in plain language and list the three things I must do.'],['Prepare a QBR','Client Success','Build a QBR outline for [client] from health score, ticket trends and delivery milestones.'],['Review site permissions','IT & Security','List sites where external sharing is broader than the sensitivity label allows.']];
+const AGENT_LIST=[['Otto · Hub assistant','Answers questions from KB, SOPs and policies','Production',4120],['Ticket triage agent','Classifies and routes service desk tickets','Pilot',860],['HR policy Q&A','Leave, benefits and policy answers for staff','Pilot',1290],['Proposal generator','Drafts proposals from the capabilities library','In development',0]];
+
+/* ---------- UI primitives ---------- */
+const pill=(t,c='')=>`<span class="pill ${c}">${esc(t)}</span>`;
+// Mock profile photo for the signed-in demo user (inline SVG, no external request).
+const ME='Jed Rosales', ME_PHOTO='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8a117"/><stop offset="1" stop-color="#7c2d12"/></linearGradient></defs><rect width="96" height="96" fill="url(#b)"/><path d="M14 96c2-18 16-27 34-27s32 9 34 27z" fill="#0f1a30"/><path d="M40 62h16v12c-3 4-13 4-16 0z" fill="#c68a62"/><path d="M38 72l10 10 10-10 6 3-16 21-16-21z" fill="#e2e8f0"/><ellipse cx="48" cy="44" rx="17" ry="20" fill="#d9a07a"/><path d="M30 42c-2-16 8-24 19-24 12 0 20 7 18 23-3-6-6-10-12-11-7 3-17 4-25 12z" fill="#1c1917"/><circle cx="41" cy="46" r="1.8" fill="#1c1917"/><circle cx="55" cy="46" r="1.8" fill="#1c1917"/><path d="M42 55c4 3 8 3 12 0" stroke="#7c3a1d" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`);
+// Curated, topic-matched Unsplash photos (free licence). Each key maps a place in the hub to a relevant image.
+const IMG={
+ 'head-home':'1497366216548-37526070297c','head-news':'1504384308090-c894fdcc538d','head-search':'1486312338219-ce68d2c6f44d',
+ 'head-kb':'1454165804606-c3d57bc86b40','head-sop':'1586281380349-632531db7ed4','head-docs':'1450101499163-c8848c66ca85',
+ 'head-support':'1553877522-43269d4ea984','head-tickets':'1563986768609-322da13575f3','head-employee':'1600880292203-757bb62b4baf',
+ 'head-directory':'1522071820081-009f0129c71c','head-clients':'1521791136064-7986c2920216','head-exec':'1551288049-bebda4e38f71',
+ 'head-governance':'1550751827-4bd374c3f58b','head-automation':'1518770660439-4636190af475','head-ai':'1677442136019-21780ecad995',
+ 'news-0':'1583417319070-4a69db38a482','news-1':'1573164713988-8665fc963095','news-2':'1460925895917-afdab827c52f',
+ 'news-3':'1521791136064-7986c2920216','news-4':'1550751827-4bd374c3f58b','news-5':'1537996194471-e657df975ab4',
+ 'news-6':'1485827404703-89b55fcc595e','news-7':'1556761175-5973dc0f32e7','news-8':'1563986768609-322da13575f3',
+ 'kb-Access & Permissions':'1563986768609-322da13575f3','kb-SharePoint':'1498050108023-c5249f4df085','kb-Security':'1550751827-4bd374c3f58b',
+ 'kb-Governance':'1450101499163-c8848c66ca85','kb-Teams':'1552664730-d307ca884978','kb-Licensing':'1454165804606-c3d57bc86b40',
+ 'kb-Power Automate':'1518770660439-4636190af475','kb-Workplace':'1497366216548-37526070297c','kb-Finance':'1460925895917-afdab827c52f',
+ 'kb-Talent Operations':'1586281380349-632531db7ed4','kb-AI':'1677442136019-21780ecad995','kb-Data':'1551288049-bebda4e38f71',
+ 'client-Logistics':'1586528116311-ad8dd3c8310d','client-Healthcare':'1576091160399-112ba8d25d1d','client-Legal':'1589829545856-d10d557cf95f',
+ 'client-Financial services':'1563013544-824ae1b704d3','client-Retail':'1556742049-0cfed4f6a45d','client-Energy':'1473341304170-971dccb5ac1e',
+ 'client-Hospitality':'1566073771259-6a8506099945','client-Insurance':'1450101499163-c8848c66ca85','client-Manufacturing':'1581091226825-a6a2a5aee158',
+ 'client-Education':'1503676260728-1c00da094a0b',
+ 'doc-Client Delivery':'1552664730-d307ca884978','doc-Sales & Proposals':'1600880292203-757bb62b4baf','doc-Legal & Contracts':'1589829545856-d10d557cf95f',
+ 'doc-HR & Policies':'1586281380349-632531db7ed4','doc-IT & Platform':'1498050108023-c5249f4df085','doc-Finance':'1460925895917-afdab827c52f',
+ 'doc-Marketing':'1556761175-5973dc0f32e7','doc-Talent Operations':'1531482615713-2afd69097998',
+ 'office-Singapore HQ':'1525625293386-3f8f99389edd','office-Manila delivery hub':'1559136555-9303baea8ebd','office-Bengaluru engineering':'1531482615713-2afd69097998',
+ 'office-Ho Chi Minh City':'1583417319070-4a69db38a482','office-London client office':'1513635269975-59663e0ac1ad','office-Global offsite 2026':'1537996194471-e657df975ab4'
+};
+const pic=(key,w,h)=>IMG[key]?`<img class="ph" src="https://images.unsplash.com/photo-${IMG[key]}?w=${w}&h=${h}&fit=crop&q=70&auto=format" alt="" loading="lazy" onerror="this.remove()">`:'';
+const FACE_BG=['b6e3f4','c0aede','d1d4f9','ffd5dc','ffdfbf','c7f0db'];
+const face=n=>`https://api.dicebear.com/9.x/personas/svg?seed=${encodeURIComponent(n)}&backgroundColor=${FACE_BG[Math.abs(hue(n))%FACE_BG.length]}`;
+const logo=(n,sm)=>{const h=Math.abs(hue(n))%360,k=Math.abs(hue(n+'x'))%3,fg=`hsl(${h} 85% 66%)`;
+  const shape=[`<circle cx="13" cy="13" r="6" fill="${fg}"/>`,`<path d="M7 19L13 7l6 12z" fill="${fg}"/>`,`<rect x="7" y="7" width="12" height="12" rx="3" fill="${fg}" transform="rotate(45 13 13)"/>`][k];
+  return `<svg class="logo-tile${sm?' sm':''}" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="hsl(${h} 55% 18%)"/>${shape}<text x="27" y="31" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,sans-serif">${initials(n)}</text></svg>`};
+const grad=k=>{const h=Math.abs(hue(k))%360;return `linear-gradient(135deg,hsl(${h} 65% 38%),hsl(${(h+40)%360} 55% 14%))`};
+const newsPic=(n,w,h)=>pic('news-'+n.id,w,h);
+const av=(n,lg)=>{const p=person(n);return `<span class="av${lg?' lg':''}" style="background:${avColor(n)}" aria-hidden="true">${n===ME?`<img src="${ME_PHOTO}" alt="">`:initials(n)+`<img class="ph" src="${face(n)}" alt="" loading="lazy" onerror="this.remove()">`}${p?`<i class="st" style="background:${STATUS_C[p.status]}"></i>`:''}</span>`};
+const fileIcon=t=>{const [l,c]=FT[t]||['?','#555'];return `<span class="ficon" style="background:${c}" aria-hidden="true">${l}</span>`};
+const bar=(v,c='var(--ac)')=>`<div class="bar" role="img" aria-label="${v}%"><i style="width:${v}%;background:${c}"></i></div>`;
+const healthC=h=>h>=80?'var(--ok)':h>=60?'var(--warn)':'var(--bad)';
+const kpi=(l,v,d,dir,go,icon)=>`<div class="card kpi${go?' click':''}" ${go?`data-go="${go}" tabindex="0" role="link"`:''}><span class="l">${icon?ic(icon):''}${l}</span><span class="v">${v}</span><span class="d ${dir||''}">${d}</span></div>`;
+const wp=(t,link,icon)=>`<div class="wp"><h2>${icon?ic(icon):''}${t}</h2>${link?`<a href="#${link[1]}">${link[0]} →</a>`:''}</div>`;
+const empty=(msg='No results match your filters.')=>`<div class="empty">${ic('search')}<div>${msg}</div><button class="btn sm" data-clear-all>Clear search &amp; filters</button></div>`;
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').append(t);setTimeout(()=>t.remove(),3200)}
+
+/* Charts (inline SVG) */
+function barChart(vals,labels,{h=180,fmt=v=>Math.round(v),color='var(--ac)',hi=-1}={}){
+  const w=560,pad=28,max=Math.max(...vals)*1.15,bw=(w-pad)/vals.length;
+  return `<svg class="chart" viewBox="0 0 ${w} ${h+22}" width="100%" role="img" aria-label="Bar chart: ${labels.map((l,i)=>l+' '+fmt(vals[i])).join(', ')}">
+  ${[0,.5,1].map(f=>`<line x1="${pad}" x2="${w}" y1="${h-f*h*.87}" y2="${h-f*h*.87}" stroke="rgba(226,232,240,.07)"/><text x="0" y="${h-f*h*.87+4}">${fmt(+(max*f*.87).toFixed(2))}</text>`).join('')}
+  ${vals.map((v,i)=>{const bh=v/max*h;return `<rect x="${pad+i*bw+bw*.18}" y="${h-bh}" width="${bw*.64}" height="${bh}" rx="4" fill="${i===hi?'var(--ac2)':color}" opacity="${hi<0||i===hi?1:.55}"><title>${labels[i]}: ${fmt(v)}</title></rect><text x="${pad+i*bw+bw/2}" y="${h+16}" text-anchor="middle">${labels[i]}</text>`}).join('')}</svg>`;
+}
+function lineChart(vals,labels,{h=160,min=70,max=100,color='var(--info)'}={}){
+  const w=560,pad=28,x=i=>pad+i*(w-pad-10)/(vals.length-1),y=v=>h-(v-min)/(max-min)*h;
+  const pts=vals.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+  return `<svg class="chart" viewBox="0 0 ${w} ${h+22}" width="100%" role="img" aria-label="Line chart: ${labels.map((l,i)=>l+' '+vals[i]+'%').join(', ')}">
+  ${[min,(min+max)/2,max].map(v=>`<line x1="${pad}" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(226,232,240,.07)"/><text x="0" y="${y(v)+4}">${v}%</text>`).join('')}
+  <polygon points="${x(0)},${h} ${pts} ${x(vals.length-1)},${h}" fill="${color}" opacity=".12"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>
+  ${vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${color}"><title>${labels[i]}: ${v}%</title></circle><text x="${x(i)}" y="${h+16}" text-anchor="middle">${labels[i]}</text>`).join('')}</svg>`;
+}
+function donut(parts,label){
+  const tot=sum(parts.map(p=>p[1]))||1,R=52,C=2*Math.PI*R;let off=0;
+  return `<div class="row" style="gap:20px"><svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="${label}: ${parts.map(p=>p[0]+' '+p[1]).join(', ')}" style="flex:none">
+  <circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--s3)" stroke-width="16"/>
+  ${parts.map(([n,v,c])=>{const len=v/tot*C,s=`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${c}" stroke-width="16" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"><title>${n}: ${v}</title></circle>`;off+=len;return s}).join('')}
+  <text x="70" y="68" text-anchor="middle" fill="var(--tx)" font-size="24" font-weight="800">${tot}</text><text x="70" y="86" text-anchor="middle" fill="var(--dim)" font-size="10">${label}</text></svg>
+  <div class="stack small">${parts.map(([n,v,c])=>`<div class="row"><i style="width:10px;height:10px;border-radius:3px;background:${c}"></i><span class="grow">${n}</span><b>${v}</b></div>`).join('')}</div></div>`;
+}
+
+/* ---------- Filterable list views (search + filters + sort + chips) ---------- */
+const VS={}, LV={};
+function lv(id,cfg){
+  LV[id]=cfg;
+  const st=VS[id]||(VS[id]={q:'',f:{},sort:0,view:cfg.views?cfg.views[0]:null});
+  const data=cfg.data();
+  const opts=k=>{const c={};data.forEach(d=>{const v=String(d[k]);c[v]=(c[v]||0)+1});return Object.entries(c).sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true}))};
+  return `<div data-lv-root="${id}" class="stack" style="gap:12px">
+  <div class="toolbar">
+    <label class="field grow">Search<input type="search" data-q value="${esc(st.q)}" placeholder="${esc(cfg.placeholder||'Search…')}" aria-describedby="${id}-count"></label>
+    ${cfg.filters.map(([k,l])=>`<label class="field">${l}<select data-f="${k}"><option value="">All</option>${opts(k).map(([o,n])=>`<option value="${esc(o)}"${st.f[k]===o?' selected':''}>${esc(o)} (${n})</option>`).join('')}</select></label>`).join('')}
+    ${cfg.sorts?`<label class="field">Sort by<select data-sort>${cfg.sorts.map((s,i)=>`<option value="${i}"${st.sort===i?' selected':''}>${s[0]}</option>`).join('')}</select></label>`:''}
+    ${cfg.views?`<div class="seg" role="group" aria-label="View">${cfg.views.map(v=>`<button data-view="${v}" aria-pressed="${st.view===v}">${v}</button>`).join('')}</div>`:''}
+  </div>
+  <div class="row wrap between"><div class="chips" data-chips></div><span class="count" id="${id}-count" data-count aria-live="polite"></span></div>
+  <div data-results></div></div>`;
+}
+function updateLV(id){
+  const cfg=LV[id],st=VS[id],root=$(`[data-lv-root="${id}"]`);if(!cfg||!root)return;
+  const all=cfg.data(),tq=terms(st.q);
+  let rows=all.filter(d=>{const hay=cfg.keys.map(k=>[].concat(d[k]).join(' ')).join(' ').toLowerCase();
+    return tq.every(t=>hay.includes(t))&&Object.entries(st.f).every(([k,v])=>!v||String(d[k])===v)});
+  if(cfg.sorts)rows=[...rows].sort(cfg.sorts[st.sort][1]);
+  cfg.rows=rows;
+  root.querySelector('[data-count]').textContent=`Showing ${rows.length} of ${all.length}`;
+  const chips=[...(st.q?[`<button class="chip" data-chip="q">“${esc(st.q)}” ${ic('x')}<span class="sr">Remove search</span></button>`]:[]),
+    ...Object.entries(st.f).filter(e=>e[1]).map(([k,v])=>`<button class="chip" data-chip="${k}">${esc(cfg.filters.find(f=>f[0]===k)[1])}: ${esc(v)} ${ic('x')}<span class="sr">Remove filter</span></button>`)];
+  root.querySelector('[data-chips]').innerHTML=chips.length?chips.join('')+`<button class="linkbtn" data-clear-all>Clear all</button>`:'';
+  HQ=tq;
+  const view=st.view||'Table';
+  root.querySelector('[data-results]').innerHTML=!rows.length?empty():
+    (cfg.card&&(view==='Cards'||!cfg.cols))?`<div class="cards">${rows.map((d,i)=>`<article class="card click" tabindex="0" data-open="${id}" data-i="${i}">${cfg.card(d)}</article>`).join('')}</div>`:
+    `<div class="tbl"><table><thead><tr>${cfg.cols.map(c=>`<th scope="col">${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map((d,i)=>`<tr tabindex="0" data-open="${id}" data-i="${i}">${cfg.cols.map(c=>`<td>${c[1](d)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  HQ=[];
+}
+
+/* ---------- Drawers (detail panels) ---------- */
+let lastFocus=null;
+function openDrawer(kicker,title,body,el='#drawer'){
+  lastFocus=document.activeElement;
+  if(el==='#drawer'){$('#drawerKicker').textContent=kicker;$('#drawerTitle').textContent=title;$('#drawerBody').innerHTML=body}
+  $(el).classList.add('on');$('#scrim').classList.add('on');
+  setTimeout(()=>$(el+' [data-close]').focus(),50);
+}
+function closeDrawers(){$$('.drawer.on').forEach(d=>d.classList.remove('on'));$('#scrim').classList.remove('on');lastFocus&&lastFocus.focus&&lastFocus.focus()}
+const props=o=>`<dl class="props">${Object.entries(o).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+
+const OPEN={
+ doc:d=>openDrawer(d.library,d.name,`<div class="media" style="height:210px">${pic('doc-'+d.library,960,420)}${fileIcon(d.type)}</div><div class="row">${fileIcon(d.type)}${pill(d.sensitivity,SENS_C[d.sensitivity])}${pill('v'+d.version)}</div>
+   ${props({'Library':esc(d.library),'Modified':fmt(d.modified)+' · '+rel(d.modified),'Modified by':esc(d.modifiedBy),'Size':d.size,'Views (30d)':d.views,'Retention':d.library==='Client Delivery'||d.library==='Legal & Contracts'?'7 years after close':'Default (5 years)'})}
+   <div><h4>Version history</h4><ul class="list small">${[0,1,2].map(i=>`<li><b>v${Math.max(1,+d.version.split('.')[0]-i)}.0</b><span class="grow muted">${esc(pick(PEOPLE).name)}</span><span class="dim">${fmt(ago(i*9+2))}</span></li>`).join('')}</ul></div>
+   <div class="row wrap"><button class="btn pri" data-toast="Opening ${esc(d.name)} in the browser (demo)">Open</button><button class="btn" data-toast="Sharing link copied — specific people, expires in 30 days">Share</button><button class="btn" data-toast="You'll be notified when this file changes">Follow</button></div>`),
+ ticket:t=>openDrawer(t.id+' · '+t.category,t.subject,`<div class="row wrap">${pill(t.priority,PRI_C[t.priority])}${pill(t.status,ST_C[t.status])}${slaPill(t)}</div>
+   ${props({'Client':esc(t.client),'Requester':esc(t.requester),'Assignee':esc(t.assignee),'Channel':t.channel,'Created':fmt(t.created)+' · '+rel(t.created),'SLA target':SLA[t.priority]+' hours'})}
+   <div><h4>Activity</h4><ul class="list small"><li>${av(t.requester)}<span class="grow">Ticket raised via ${t.channel}</span><span class="dim">${rel(t.created)}</span></li>${t.assignee!=='Unassigned'?`<li>${av(t.assignee)}<span class="grow">Assigned to ${esc(t.assignee)}</span></li>`:''}</ul></div>
+   ${isOpen(t)?`<div class="row wrap"><button class="btn pri" data-tact="mine" data-id="${t.id}">Assign to me</button><button class="btn" data-tact="resolve" data-id="${t.id}">Mark resolved</button></div>`:''}`),
+ person:p=>openDrawer(p.dept,p.name,`<div class="row">${av(p.name,true)}<div><div><b>${esc(p.title)}</b></div><div class="muted small">${esc(p.location)} · ${pill(p.status)}</div></div></div>
+   ${props({'Email':`<a href="#directory" data-toast="Opening a new email to ${esc(p.email)} (demo)">${esc(p.email)}</a>`,'Phone':p.phone,'Manager':esc(p.manager),'Department':esc(p.dept),'Joined':p.since})}
+   <div><h4>Skills</h4><div class="row wrap">${p.skills.map(s=>pill(s,'ac')).join('')}</div></div>
+   <div><h4>Direct reports</h4>${(r=>r.length?`<ul class="list">${r.map(x=>`<li class="click" data-person="${esc(x.name)}">${av(x.name)}<span class="grow">${esc(x.name)}<div class="xs dim">${esc(x.title)}</div></span></li>`).join('')}</ul>`:'<p class="muted small">None</p>')(PEOPLE.filter(x=>x.manager===p.name))}</div>
+   <div class="row wrap"><button class="btn pri" data-toast="Starting a Teams chat with ${esc(p.name)} (demo)">${ic('chat')} Chat</button><button class="btn" data-toast="Scheduling assistant opened (demo)">${ic('cal')} Meet</button></div>`),
+ kb:k=>openDrawer(k.id+' · '+k.category,k.title,`<p>${esc(k.summary)}</p>
+   <div><h4>Steps</h4><ol class="small muted" style="margin:0;padding-left:18px"><li>Read the summary above and check the prerequisites.</li><li>Follow the linked SOP if one applies.</li><li>Still stuck? Raise a ticket from the Support Center with this article ID.</li></ol></div>
+   ${props({'Author':esc(k.author),'Updated':fmt(k.updated),'Views':k.views.toLocaleString(),'Helpful':k.helpful+'%'})}
+   <div class="row wrap">${k.tags.map(t=>pill('#'+t)).join('')}</div>
+   <div class="row"><span class="muted small">Was this helpful?</span><button class="btn sm" data-toast="Thanks for your feedback!">Yes</button><button class="btn sm" data-toast="Thanks — the author has been notified">No</button></div>`),
+ sop:s=>openDrawer(s.id+' · '+s.dept,s.title,`<div class="row">${pill(s.status,s.status==='Current'?'ok':s.status==='Draft'?'info':'warn')}${pill('v'+s.version)}</div>
+   ${props({'Owner':esc(s.owner),'Last reviewed':fmt(s.reviewed),'Next review':fmt(s.next),'Steps':s.steps,'Approval':'Department head + Governance'})}
+   <div><h4>Procedure outline</h4><ol class="small muted" style="margin:0;padding-left:18px"><li>Trigger and intake</li><li>Validation and approvals</li><li>Execution (${s.steps-4} steps)</li><li>Quality check</li><li>Close-out and record keeping</li></ol></div>
+   <div class="row wrap"><button class="btn pri" data-toast="Opening ${esc(s.id)} (demo)">Open SOP</button><button class="btn" data-toast="Acknowledgement recorded">Acknowledge</button></div>`),
+ client:c=>openDrawer(c.industry+' · '+c.region,c.name,`<div class="media" style="height:150px;background:${grad(c.name)}">${pic('client-'+c.industry,960,300)}</div><div class="row">${logo(c.name)}<b>${esc(c.name)}</b></div><div class="row">${pill(c.stage,c.stage==='At risk'?'bad':c.stage==='Expanding'?'ok':'info')}</div>
+   <div><h4>Health score · ${c.health}</h4>${bar(c.health,healthC(c.health))}</div>
+   ${props({'Annual value':money(c.arr),'CSAT':c.csat+' / 5','NPS':c.nps,'Talent deployed':c.talent+' engineers','CSM':esc(c.csm),'Renewal':fmt(c.renewal),'Open tickets':TICKETS.filter(t=>t.client===c.name&&isOpen(t)).length})}
+   <div><h4>Recent tickets</h4><ul class="list small">${TICKETS.filter(t=>t.client===c.name).slice(0,4).map(t=>`<li class="click" data-ticket="${t.id}"><b>${t.id}</b><span class="grow ell">${esc(t.subject)}</span>${pill(t.status,ST_C[t.status])}</li>`).join('')||'<li class="muted">None</li>'}</ul></div>
+   <div class="row wrap"><button class="btn pri" data-toast="Client workspace opened (demo)">Open client site</button><button class="btn" data-toast="QBR deck drafted with Copilot (demo)">Draft QBR</button></div>`),
+ flow:f=>openDrawer(f.type+' · '+f.dept,f.name,`<div class="row">${pill(f.status,f.status==='Active'?'ok':f.status==='Paused'?'warn':'info')}</div>
+   ${props({'Owner':esc(f.owner),'Connectors':esc(f.connectors),'Runs (30d)':f.runs.toLocaleString(),'Success rate':f.success?f.success+'%':'—','Hours saved / month':f.hours,'Last updated':fmt(f.updated),'Environment':f.status==='In development'?'Dev':'Production'})}
+   <div class="row wrap"><button class="btn pri" data-toast="Opening in Power Automate (demo)">Open</button><button class="btn" data-toast="Run history exported (demo)">Run history</button></div>`),
+ site:s=>openDrawer(s.template+' site',s.name,`<div class="row wrap">${pill(s.status,s.status==='Compliant'?'ok':s.status==='Needs attention'?'warn':'bad')}${pill(s.label,s.label==='None'?'bad':SENS_C[s.label])}</div>
+   ${props({'External sharing':s.sharing,'Owners':s.owners,'Guests':s.guests,'Storage':s.storage,'Last activity':s.inactiveDays?s.inactiveDays+' days ago':'Today'})}
+   <div><h4>Issues</h4>${s.issues.length?`<ul class="list small">${s.issues.map(i=>`<li>${ic('alert','style="color:var(--warn)"')}<span class="grow">${i}</span></li>`).join('')}</ul>`:'<p class="muted small">No issues found.</p>'}</div>
+   ${s.issues.length?`<div class="row wrap"><button class="btn pri" data-toast="Remediation task sent to site owners">Notify owners</button><button class="btn" data-toast="Site scheduled for archival review">Start lifecycle review</button></div>`:''}`),
+ news:n=>openDrawer(n.category+' · '+fmt(n.date),n.title,`<div class="media" style="height:200px;background:${n.img}">${newsPic(n,1000,400)}</div>
+   <p>${esc(n.summary)}</p><p class="muted small">This is placeholder article body for the demo. In production the page would be a SharePoint news post with full content, images and embedded web parts.</p>
+   <div class="row">${av(n.author)}<span class="grow small">${esc(n.author)}<div class="dim xs">${n.read} min read</div></span></div>
+   <div class="row"><button class="btn" data-like="${n.id}" aria-pressed="${!!n.liked}">${ic('heart')} <span>${n.likes}</span></button><span class="muted small">${n.comments} comments</span></div>`)
+};
+const openTicket=id=>OPEN.ticket(TICKETS.find(t=>t.id===id));
+
+/* ---------- Global search index ---------- */
+function searchIndex(){return [
+ ...DOCS.map(d=>({type:'Documents',icon:'file',lead:fileIcon(d.type),title:d.name,sub:`${d.library} · ${d.sensitivity} · ${rel(d.modified)}`,text:[d.library,d.sensitivity,d.modifiedBy,d.type].join(' '),date:d.modified,open:()=>OPEN.doc(d)})),
+ ...KB.map(k=>({type:'Knowledge',icon:'book',title:k.title,sub:`${k.id} · ${k.category}`,text:[k.summary,k.tags.join(' '),k.category].join(' '),date:k.updated,open:()=>OPEN.kb(k)})),
+ ...SOPS.map(s=>({type:'SOPs',icon:'clip',title:`${s.id} ${s.title}`,sub:`${s.dept} · ${s.status}`,text:[s.dept,s.owner,s.status].join(' '),date:s.reviewed,open:()=>OPEN.sop(s)})),
+ ...PEOPLE.map(p=>({type:'People',icon:'people',lead:av(p.name),title:p.name,sub:`${p.title} · ${p.location}`,text:[p.title,p.dept,p.location,p.skills.join(' ')].join(' '),date:new Date(0),open:()=>OPEN.person(p)})),
+ ...TICKETS.map(t=>({type:'Tickets',icon:'ticket',title:`${t.id} ${t.subject}`,sub:`${t.client} · ${t.priority} · ${t.status}`,text:[t.client,t.category,t.assignee,t.status,t.priority].join(' '),date:t.created,open:()=>OPEN.ticket(t)})),
+ ...NEWS.map(n=>({type:'News',icon:'news',lead:`<span class="mini" style="background:${n.img}">${newsPic(n,120,80)}</span>`,title:n.title,sub:`${n.category} · ${fmt(n.date)}`,text:[n.summary,n.author,n.category].join(' '),date:n.date,open:()=>OPEN.news(n)})),
+ ...FLOWS.map(f=>({type:'Automations',icon:'bolt',title:f.name,sub:`${f.type} · ${f.dept}`,text:[f.connectors,f.owner,f.type,f.dept].join(' '),date:f.updated,open:()=>OPEN.flow(f)})),
+ ...DEPTS.map(d=>({type:'Departments',icon:d.icon,lead:itile(d),title:d.name,sub:`/sites/${d.site} · ${PEOPLE.filter(p=>p.dept===d.name).length} people`,text:[d.desc,d.site].join(' '),date:new Date(0),open:()=>go('dept-'+d.slug)})),
+ ...CLIENTS.map(c=>({type:'Clients',icon:'star',lead:logo(c.name,1),title:c.name,sub:`${c.industry} · health ${c.health}`,text:[c.industry,c.region,c.csm,c.stage].join(' '),date:c.renewal,open:()=>OPEN.client(c)}))
+]}
+function runSearch(q){
+  const tq=terms(q);if(!tq.length)return [];
+  return searchIndex().map(r=>{const tl=r.title.toLowerCase(),hay=(r.title+' '+r.sub+' '+r.text).toLowerCase();
+    if(!tq.every(t=>hay.includes(t)))return null;
+    r.score=sum(tq.map(t=>(tl.includes(t)?5:0)+(tl.startsWith(t)?3:0)+(r.sub.toLowerCase().includes(t)?2:0)+1));return r}).filter(Boolean).sort((a,b)=>b.score-a.score);
+}
+const SQ={q:'',type:'All',sort:'Relevance',recent:load('otm-recent')};
+let SRES=[];
+function saveRecent(q){q=q.trim();if(!q)return;SQ.recent=[q,...SQ.recent.filter(x=>x!==q)].slice(0,6);save('otm-recent',SQ.recent)}
+
+/* ---------- Pages ---------- */
+const DEPTS=[
+ ['IT & Security','it','shield','#60a5fa','INT-IT-Platform',['IT & Platform'],'1550751827-4bd374c3f58b','Runs Microsoft 365, SharePoint, identity, devices and security for every office and client team.',[['Service Desk','buoy'],['Access requests','shield'],['Device catalogue','file']]],
+ ['Engineering','eng','code','#34d399','INT-ENG-Delivery',['Client Delivery'],'1498050108023-c5249f4df085','Builds and ships client software across web, cloud and Microsoft platforms.',[['Engineering handbook','book'],['Code standards','code'],['Azure DevOps','link']]],
+ ['Automation CoE','coe','bolt','#c084fc','INT-COE-PowerPlatform',[],'1518770660439-4636190af475','Power Platform and Copilot Centre of Excellence: governs, builds and supports automation.',[['Request automation','plus'],['CoE Starter Kit','chart'],['Maker community','people']]],
+ ['Client Success','cs','star','#f8a117','INT-CS-Accounts',['Client Delivery'],'1521791136064-7986c2920216','Owns client relationships, onboarding, health scores and renewals.',[['Client portal','globe'],['QBR templates','file'],['Escalation process','alert']]],
+ ['Sales','sales','chart','#fbbf24','INT-SALES-Proposals',['Sales & Proposals','Marketing'],'1600880292203-757bb62b4baf','Wins new clients and expands engagements with proposals, pricing and partnerships.',[['Proposal library','folder'],['Rate card','coin'],['CRM','link']]],
+ ['Talent Operations','talent','people','#22d3ee','INT-TAL-Recruiting',['Talent Operations'],'1586281380349-632531db7ed4','Sources, assesses and places global engineering talent with OttoMate clients.',[['Open roles','people'],['Assessment rubric','clip'],['Referral form','plus']]],
+ ['People & Culture','pc','heart','#fb7185','INT-HR-Policies',['HR & Policies'],'1556761175-5973dc0f32e7','Looks after policies, benefits, wellbeing, learning and the employee experience.',[['Request leave','cal'],['Benefits','heart'],['Learning hub','book']]],
+ ['Finance','fin','coin','#4ade80','INT-FIN-Board',['Finance','Legal & Contracts'],'1460925895917-afdab827c52f','Manages billing, budgets, expenses, contracts and financial compliance.',[['Expense claims','file'],['Billing calendar','cal'],['Budget model','chart']]]
+].map(([name,slug,icon,color,site,libs,img,desc,links])=>({name,slug,icon,color,site,libs,img,desc,links}));
+IMG['head-departments']='1559136555-9303baea8ebd';
+DEPTS.forEach(d=>IMG['head-dept-'+d.slug]=IMG['dept-'+d.slug]=d.img);
+const deptOf=n=>DEPTS.find(d=>d.name===person(n)?.dept);
+const deptSite=d=>SITES.find(s=>s.name===d.site)||{name:d.site,template:'Team',sharing:'Existing guests',label:'Internal',owners:2,guests:ri(0,6),storage:'18.6 GB',status:'Compliant',issues:[],inactiveDays:0};
+const deptTickets=d=>TICKETS.filter(t=>isOpen(t)&&(deptOf(t.assignee)===d||deptOf(t.requester)===d));
+const ROUTES=[
+ ['home','Home','home','Hub'],['news','News & Announcements','news','Hub'],['search','Search','search','Hub'],
+ ['kb','Knowledge Base','book','Knowledge'],['sop','SOP Center','clip','Knowledge'],['docs','Document Libraries','folder','Knowledge'],
+ ['departments','All departments','globe','Departments'],...DEPTS.map(d=>['dept-'+d.slug,d.name,d.icon,'Departments']),
+ ['support','Support Center','buoy','Service'],['tickets','Ticket Dashboard','ticket','Service'],
+ ['employee','Employee Center','people','People'],['directory','Org Directory','org','People'],
+ ['clients','Client Success Portal','star','Clients'],
+ ['exec','Executive Dashboard','chart','Insights'],
+ ['governance','Governance Center','shield','Platform'],['automation','Automation Center','bolt','Platform'],['ai','AI Command Center','spark','Platform']
+];
+const head=(r,title,desc,actions='')=>{const R=ROUTES.find(x=>x[0]===r);return `<div class="page-head">${pic('head-'+r,1120,360)}<div class="crumbs"><a href="#home">OttoMate Hub</a> › ${R[3]} › ${R[1]}</div><div class="row"><div><h1>${title||R[1]}</h1><p>${desc}</p></div>${actions?`<div class="actions">${actions}</div>`:''}</div></div>`};
+const greet=()=>{const h=new Date().getHours();return h<12?'morning':h<18?'afternoon':'evening'};
+
+const PAGES={
+home(){
+  const open=TICKETS.filter(isOpen),br=open.filter(breached).length,hrs=sum(FLOWS.map(f=>f.hours)),lab=Math.round(SITES.filter(s=>s.label!=='None').length/SITES.length*100);
+  const [f,...rest]=NEWS;
+  return head('home',`Good ${greet()}, Jed`,'Your OttoMate workplace: company news, tools, knowledge and live operations in one hub.',`<button class="btn pri" data-go="support">${ic('plus')} New request</button>`)+`<div class="content">
+  <div class="grid g4">${kpi('Open tickets',open.length,`${br} breaching SLA`,br?'down':'up','tickets','ticket')}${kpi('Avg client health',avg(CLIENTS.map(c=>c.health)),'▲ 4 pts vs last quarter','up','clients','star')}${kpi('Hours saved / month',hrs.toLocaleString(),`${FLOWS.filter(f=>f.status==='Active').length} active automations`,'up','automation','bolt')}${kpi('Label coverage',lab+'%',`${SITES.filter(s=>s.status!=='Compliant').length} sites need attention`,'down','governance','shield')}</div>
+  <div class="grid g3">
+   <section class="card span2" aria-labelledby="h-news">${wp('<span id="h-news">News</span>',['See all news','news'],'news')}
+    <div class="grid g2"><div class="hero" data-news="${f.id}" tabindex="0" role="link" style="grid-column:span 2"><div class="bg" style="background:${f.img}">${newsPic(f,1400,560)}</div><div class="tx">${pill(f.category,'ac')}<h3>${esc(f.title)}</h3><p class="muted small">${esc(f.author)} · ${fmt(f.date)}</p></div></div>
+    ${rest.slice(0,2).map(n=>`<div class="card click" data-news="${n.id}" tabindex="0" role="link" style="background:var(--s2)"><div class="thumb" style="background:${n.img}">${newsPic(n,640,260)}${pill(n.category)}</div><h3>${esc(n.title)}</h3><p class="xs dim">${esc(n.author)} · ${rel(n.date)}</p></div>`).join('')}</div></section>
+   <section class="card" aria-labelledby="h-ql">${wp('<span id="h-ql">Quick links</span>',null,'link')}<div class="ql">${quickLinks()}</div>
+    <div style="margin-top:16px">${wp('Upcoming events',['Employee Center','employee'],'cal')}<ul class="list">${EVENTS.slice(0,3).map(eventLi).join('')}</ul></div></section>
+  </div>
+  <div class="grid g3">
+   <section class="card">${wp('Tickets needing attention',['Ticket dashboard','tickets'],'ticket')}<ul class="list">${open.sort((a,b)=>breached(b)-breached(a)||a.priority.localeCompare(b.priority)).slice(0,5).map(t=>`<li class="click" data-ticket="${t.id}">${pill(t.priority,PRI_C[t.priority])}<span class="grow"><span class="ell" style="display:block">${esc(t.subject)}</span><span class="xs dim">${t.id} · ${esc(t.client)}</span></span>${slaPill(t)}</li>`).join('')}</ul></section>
+   <section class="card">${wp('Recent documents',['All libraries','docs'],'folder')}<ul class="list">${[...DOCS].sort((a,b)=>b.modified-a.modified).slice(0,5).map(d=>`<li class="click" data-doc="${esc(d.name)}">${fileIcon(d.type)}<span class="grow"><span class="ell" style="display:block">${esc(d.name)}</span><span class="xs dim">${esc(d.modifiedBy)} · ${rel(d.modified)}</span></span></li>`).join('')}</ul></section>
+   <section class="card">${wp('Popular knowledge',['Knowledge Base','kb'],'book')}<ul class="list">${[...KB].sort((a,b)=>b.views-a.views).slice(0,5).map(k=>`<li class="click" data-kb="${k.id}"><span class="grow"><span class="ell" style="display:block">${esc(k.title)}</span><span class="xs dim">${k.views.toLocaleString()} views · ${k.helpful}% helpful</span></span></li>`).join('')}</ul></section>
+  </div></div>`;
+},
+news(){
+  return head('news','','Company announcements, client wins, technology updates and people stories.',`<button class="btn pri" data-toast="News post editor opened (demo)">${ic('plus')} Create post</button>`)+`<div class="content">
+  ${lv('news',{data:()=>NEWS,keys:['title','summary','author','category'],placeholder:'Search news…',filters:[['category','Category'],['author','Author']],
+    sorts:[['Newest',(a,b)=>b.date-a.date],['Most liked',(a,b)=>b.likes-a.likes],['Most discussed',(a,b)=>b.comments-a.comments]],
+    card:n=>`<div class="thumb" style="background:${n.img}">${newsPic(n,640,260)}${pill(n.category)}</div><h3>${hl(n.title)}</h3><p class="small muted">${hl(n.summary)}</p><div class="row xs dim" style="margin-top:10px">${hl(n.author)} · ${fmt(n.date)}<span class="grow"></span>${ic('heart','style="width:14px;height:14px"')} ${n.likes} · ${n.comments} comments</div>`,
+    open:OPEN.news})}</div>`;
+},
+search(){
+  const counts={};SRES.forEach(r=>counts[r.type]=(counts[r.type]||0)+1);
+  return head('search','','One search across documents, knowledge, SOPs, people, tickets, news, automations and clients.')+`<div class="content">
+  <form class="toolbar" id="searchForm" role="search"><label class="field grow">Search everything<input type="search" id="sq" value="${esc(SQ.q)}" placeholder="Try “sharing”, “Quantix”, “Power Automate”, “onboarding”…" autocomplete="off"></label>
+   <label class="field">Sort by<select id="ssort">${['Relevance','Newest','A–Z'].map(s=>`<option${SQ.sort===s?' selected':''}>${s}</option>`).join('')}</select></label><button class="btn pri" style="height:36px">${ic('search')} Search</button></form>
+  <div id="searchOut"></div></div>`;
+},
+kb(){
+  const cats=[...new Set(KB.map(k=>k.category))];
+  return head('kb','','Self-service answers for IT, M365, security, governance and HR. Search or browse by category.',`<button class="btn" data-toast="Article editor opened (demo)">${ic('plus')} New article</button>`)+`<div class="content">
+  <div class="facets" role="group" aria-label="Browse by category">${cats.map(c=>`<button class="facet" data-kbcat="${esc(c)}" aria-pressed="${VS.kb?.f.category===c}">${esc(c)}<span>${KB.filter(k=>k.category===c).length}</span></button>`).join('')}</div>
+  ${lv('kb',{data:()=>KB,keys:['title','summary','tags','category','id'],placeholder:'Search articles, tags or IDs…',filters:[['category','Category'],['author','Author']],
+    sorts:[['Most viewed',(a,b)=>b.views-a.views],['Most helpful',(a,b)=>b.helpful-a.helpful],['Recently updated',(a,b)=>b.updated-a.updated],['A–Z',(a,b)=>a.title.localeCompare(b.title)]],
+    views:['Cards','Table'],
+    card:k=>`<div class="thumb" style="height:96px;background:${grad(k.category)}">${pic('kb-'+k.category,640,200)}${pill(k.category)}</div><div class="row between">${pill(k.category,'ac')}<span class="xs dim">${k.id}</span></div><h3 style="margin-top:10px">${hl(k.title)}</h3><p class="small muted">${hl(k.summary)}</p><div class="row wrap" style="margin-top:10px">${k.tags.map(t=>`<span class="xs dim">#${hl(t)}</span>`).join('')}</div><div class="row xs dim" style="margin-top:10px">${k.views.toLocaleString()} views · ${k.helpful}% helpful · ${rel(k.updated)}</div>`,
+    cols:[['ID',k=>k.id],['Title',k=>`<b>${hl(k.title)}</b>`],['Category',k=>pill(k.category)],['Views',k=>k.views.toLocaleString()],['Helpful',k=>`<div class="row">${bar(k.helpful,'var(--ok)')}<span class="xs">${k.helpful}%</span></div>`],['Updated',k=>fmt(k.updated)]],
+    open:OPEN.kb})}</div>`;
+},
+sop(){
+  const due=SOPS.filter(s=>s.status==='Due for review').length;
+  return head('sop','','Standard operating procedures with owners, versions and review cycles. Overdue reviews are flagged automatically.')+`<div class="content">
+  <div class="grid g4">${kpi('Published SOPs',SOPS.filter(s=>s.status==='Current').length,'Approved and current')}${kpi('Due for review',due,'Owners notified',due?'down':'up')}${kpi('Drafts',SOPS.filter(s=>s.status==='Draft').length,'In approval workflow')}${kpi('Acknowledged',94+'%','of staff for required SOPs','up')}</div>
+  ${lv('sop',{data:()=>SOPS,keys:['id','title','dept','owner','status'],placeholder:'Search SOPs…',filters:[['dept','Department'],['status','Status'],['owner','Owner']],
+    sorts:[['Next review',(a,b)=>a.next-b.next],['ID',(a,b)=>a.id.localeCompare(b.id)],['A–Z',(a,b)=>a.title.localeCompare(b.title)]],
+    cols:[['ID',s=>`<b>${hl(s.id)}</b>`],['Procedure',s=>hl(s.title)],['Department',s=>hl(s.dept)],['Owner',s=>`<div class="row">${av(s.owner)}${hl(s.owner)}</div>`],['Version',s=>'v'+s.version],['Status',s=>pill(s.status,s.status==='Current'?'ok':s.status==='Draft'?'info':'warn')],['Next review',s=>`<span class="${s.next<NOW?'down':''}">${fmt(s.next)}</span>`]],
+    open:OPEN.sop})}</div>`;
+},
+docs(){
+  const libs=[...new Set(DOCS.map(d=>d.library))];
+  return head('docs','','Document libraries across the hub with metadata, sensitivity labels and version history.',`<button class="btn pri" data-toast="Upload panel opened (demo)">${ic('plus')} Upload</button>`)+`<div class="content">
+  <div class="facets" role="group" aria-label="Libraries"><button class="facet" data-lib="" aria-pressed="${!VS.docs?.f.library}">All libraries<span>${DOCS.length}</span></button>${libs.map(l=>`<button class="facet" data-lib="${esc(l)}" aria-pressed="${VS.docs?.f.library===l}">${esc(l)}<span>${DOCS.filter(d=>d.library===l).length}</span></button>`).join('')}</div>
+  ${lv('docs',{data:()=>DOCS,keys:['name','library','modifiedBy','sensitivity','type'],placeholder:'Search file names, authors, labels…',filters:[['library','Library'],['type','File type'],['sensitivity','Sensitivity'],['modifiedBy','Modified by']],
+    sorts:[['Modified (newest)',(a,b)=>b.modified-a.modified],['Name A–Z',(a,b)=>a.name.localeCompare(b.name)],['Most viewed',(a,b)=>b.views-a.views]],
+    cols:[['Name',d=>`<div class="row">${fileIcon(d.type)}<b>${hl(d.name)}</b></div>`],['Library',d=>hl(d.library)],['Sensitivity',d=>pill(d.sensitivity,SENS_C[d.sensitivity])],['Modified',d=>`${rel(d.modified)}<div class="xs dim">${hl(d.modifiedBy)}</div>`],['Size',d=>d.size],['Version',d=>'v'+d.version]],
+    open:OPEN.doc})}</div>`;
+},
+support(){
+  const open=TICKETS.filter(isOpen);
+  return head('support','','Get help fast: search answers first, then raise a request. Average first response today is 38 minutes.')+`<div class="content">
+  <div class="grid g3">
+   <section class="card span2" aria-labelledby="h-new"><div class="wp"><h2 id="h-new">${ic('plus')} Raise a request</h2></div>
+    <form id="ticketForm" class="stack" novalidate>
+     <label class="field">Subject *<input name="subject" required maxlength="120" placeholder="Short summary of the issue"><span class="err" hidden>Enter a subject (at least 5 characters).</span></label>
+     <div class="grid g3"><label class="field">Category<select name="category">${[...new Set(TICKET_SUBJECTS.map(s=>s[1]))].map(c=>`<option>${c}</option>`).join('')}</select></label>
+      <label class="field">Priority<select name="priority"><option value="P3">P3 · Normal</option><option value="P2">P2 · High</option><option value="P1">P1 · Critical</option><option value="P4">P4 · Low</option></select></label>
+      <label class="field">Client<select name="client"><option>Internal</option>${CLIENTS.map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></label></div>
+     <label class="field">Description<textarea name="desc" placeholder="What happened, what you expected, and any error messages"></textarea></label>
+     <div id="kbSuggest"></div>
+     <div class="row"><button class="btn pri">Submit request</button><span class="small muted">You’ll get updates in Teams and email.</span></div>
+    </form></section>
+   <section class="card">${wp('Service status',null,'globe')}<ul class="list">${[['SharePoint Online','ok','Operational'],['Exchange Online','ok','Operational'],['Microsoft Teams','warn','Degraded · meeting recordings'],['Power Automate','ok','Operational'],['VPN (GlobalProtect)','ok','Operational'],['Client portal','ok','Operational']].map(([n,c,s])=>`<li><span class="grow">${n}</span>${pill(s,c)}</li>`).join('')}</ul></section>
+  </div>
+  <div class="grid g3">
+   <section class="card">${wp('My open requests',['All tickets','tickets'],'ticket')}<ul class="list">${open.filter(t=>t.requester==='Jed Rosales'||t.assignee==='Jed Rosales').concat(open).slice(0,5).map(t=>`<li class="click" data-ticket="${t.id}"><b class="small">${t.id}</b><span class="grow ell">${esc(t.subject)}</span>${pill(t.status,ST_C[t.status])}</li>`).join('')}</ul></section>
+   <section class="card">${wp('Top answers',['Knowledge Base','kb'],'book')}<ul class="list">${KB.slice(0,5).map(k=>`<li class="click" data-kb="${k.id}"><span class="grow ell">${esc(k.title)}</span></li>`).join('')}</ul></section>
+   <section class="card">${wp('Contact the service desk',null,'buoy')}<div class="stack small"><div class="row">${ic('chat')} Teams: <b>OttoMate IT Help</b></div><div class="row">${ic('mail')} servicedesk@ottomate.demo</div><div class="row">${ic('clock')} 24/5 follow-the-sun coverage (Manila · Bengaluru · London)</div><div class="row">${ic('alert')} P1 outage? Call the hotline, then raise a ticket.</div></div></section>
+  </div></div>`;
+},
+tickets(){
+  const open=TICKETS.filter(isOpen),by=k=>v=>open.filter(t=>t[k]===v).length;
+  return head('tickets','','Live service desk queue with SLA tracking across clients and internal teams.',`<button class="btn pri" data-go="support">${ic('plus')} New ticket</button>`)+`<div class="content">
+  <div class="grid g5">${kpi('Open',open.length,'Across all queues')}${kpi('New / unassigned',by('status')('New'),'Awaiting triage',by('status')('New')>4?'down':'')}${kpi('SLA breached',open.filter(breached).length,'Needs escalation','down')}${kpi('Resolved (30d)',TICKETS.filter(t=>t.status==='Resolved').length,'▲ 12% vs prior','up')}${kpi('CSAT',4.6,'From 212 survey responses','up')}</div>
+  <div class="grid g2"><section class="card">${wp('Open tickets by priority',null,'chart')}${donut([['P1 · Critical',by('priority')('P1'),'var(--bad)'],['P2 · High',by('priority')('P2'),'var(--warn)'],['P3 · Normal',by('priority')('P3'),'var(--info)'],['P4 · Low',by('priority')('P4'),'var(--dim)']],'open')}</section>
+   <section class="card">${wp('Open tickets by category',null,'chart')}${(()=>{const cats=[...new Set(TICKET_SUBJECTS.map(s=>s[1]))];return barChart(cats.map(by('category')),cats.map(c=>c.split(' ')[0]),{h:140})})()}</section></div>
+  ${lv('tickets',{data:()=>TICKETS,keys:['id','subject','client','assignee','category','requester'],placeholder:'Search ID, subject, client or assignee…',
+    filters:[['status','Status'],['priority','Priority'],['category','Category'],['client','Client'],['assignee','Assignee']],
+    sorts:[['Newest',(a,b)=>b.created-a.created],['Priority',(a,b)=>a.priority.localeCompare(b.priority)||b.created-a.created],['SLA risk',(a,b)=>breached(b)-breached(a)||ageH(b)/SLA[b.priority]-ageH(a)/SLA[a.priority]]],
+    cols:[['ID',t=>`<b>${hl(t.id)}</b>`],['Subject',t=>`${hl(t.subject)}<div class="xs dim">${hl(t.category)}</div>`],['Client',t=>hl(t.client)],['Priority',t=>pill(t.priority,PRI_C[t.priority])],['Status',t=>pill(t.status,ST_C[t.status])],['Assignee',t=>t.assignee==='Unassigned'?'<span class="dim">Unassigned</span>':`<div class="row">${av(t.assignee)}${hl(t.assignee)}</div>`],['SLA',slaPill],['Created',t=>rel(t.created)]],
+    open:OPEN.ticket})}</div>`;
+},
+employee(){
+  const done=load('otm-onb');
+  const steps=['Complete your profile in Delve','Set up MFA and Authenticator','Read the Employee Handbook','Acknowledge the Remote Work Policy','Complete Responsible AI training','Join your team’s Teams channel','Book a 1:1 with your manager'];
+  return head('employee','','Everything about working at OttoMate: HR self-service, policies, events, holidays and your onboarding.')+`<div class="content">
+  <section class="card">${wp('HR self-service',null,'people')}<div class="ql">${[['Request leave','cal','#34d399'],['View payslips','file','#a78bfa'],['Benefits','heart','#fb7185'],['Expense claim','file','#fbbf24'],['Update details','people','#60a5fa'],['IT equipment','buoy','#f8a117'],['Learning hub','book','#22d3ee'],['Refer a friend','plus','#4ade80']].map(([t,i,c])=>`<button data-toast="${t} opened (demo)"><span class="ic" style="background:${c}">${ic(i)}</span>${t}</button>`).join('')}</div></section>
+  <div class="grid g3">
+   <section class="card"><div class="wp"><h2>${ic('clip')} My onboarding</h2><span class="small muted" id="onbPct"></span></div><div id="onbBar"></div>
+    <div style="margin-top:8px">${steps.map((s,i)=>`<label class="check"><input type="checkbox" data-onb="${i}"${done.includes(i)?' checked':''}><span>${s}</span></label>`).join('')}</div></section>
+   <section class="card">${wp('Upcoming events',null,'cal')}<ul class="list">${EVENTS.map(eventLi).join('')}</ul></section>
+   <section class="card">${wp('Public holidays',null,'globe')}<ul class="list">${HOLIDAYS.map(([n,w,d])=>`<li><span class="grow">${n}<div class="xs dim">${w}</div></span><span class="small">${fmt(ahead(d))}</span></li>`).join('')}</ul>
+    <div style="margin-top:12px">${wp('Leave balance',null,'clock')}<div class="grid g3 small">${[['Annual','14.5'],['Sick','12'],['Learning','3']].map(([l,v])=>`<div><div class="dim xs">${l}</div><b style="font-size:20px">${v}</b> days</div>`).join('')}</div></div></section>
+  </div>
+  <div class="grid g2">
+   <section class="card span2">${wp('Life at OttoMate',null,'globe')}<div class="gallery">${[['Singapore HQ','Raffles Place'],['Manila delivery hub','BGC, Taguig'],['Bengaluru engineering','Whitefield'],['Ho Chi Minh City','District 1 · new'],['London client office','Shoreditch'],['Global offsite 2026','Bali']].map(([t,s])=>`<figure style="background:${grad(t)}">${pic('office-'+t,480,300)}<figcaption><b>${t}</b><span>${s}</span></figcaption></figure>`).join('')}</div></section>
+   <section class="card">${wp('Policies & handbooks',['Document libraries','docs'],'file')}<ul class="list">${DOCS.filter(d=>d.library==='HR & Policies'||d.name.includes('Expense')).map(d=>`<li class="click" data-doc="${esc(d.name)}">${fileIcon(d.type)}<span class="grow ell">${esc(d.name)}</span><span class="xs dim">${rel(d.modified)}</span></li>`).join('')}</ul></section>
+   <section class="card">${wp('Recognition wall',null,'star')}<ul class="list">${[['Linh Nguyen','Shipped the Northwind release two days early 🚀'],['Carmela Reyes','Cleared the post-holiday ticket backlog in record time'],['Hannah Brooks','Automation CoE passed 1,000 hours saved'],['Noel Villanueva','Turned around an at-risk renewal at Arcadia']].map(([n,t])=>`<li>${av(n)}<span class="grow"><b>${n}</b><div class="small muted">${t}</div></span><button class="btn sm" data-toast="Kudos sent to ${n}!">👏</button></li>`).join('')}</ul></section>
+  </div></div>`;
+},
+directory(){
+  const lead=PEOPLE.filter(p=>p.dept==='Executive');
+  return head('directory','','Find colleagues by name, role, skill, department or office. Presence is shown live from Teams.')+`<div class="content">
+  <section class="card">${wp('Leadership team',null,'org')}<div class="grid g4">${lead.map(p=>`<div class="row click card" style="background:var(--s2);padding:12px" data-person="${esc(p.name)}" tabindex="0" role="button">${av(p.name)}<div class="grow"><b class="small">${esc(p.name)}</b><div class="xs dim ell">${esc(p.title)}</div></div></div>`).join('')}</div></section>
+  ${lv('directory',{data:()=>PEOPLE,keys:['name','title','dept','location','skills','email'],placeholder:'Search name, role, skill (e.g. “SharePoint”)…',filters:[['dept','Department'],['location','Office'],['status','Presence']],
+    sorts:[['Name A–Z',(a,b)=>a.name.localeCompare(b.name)],['Department',(a,b)=>a.dept.localeCompare(b.dept)||a.name.localeCompare(b.name)],['Office',(a,b)=>a.location.localeCompare(b.location)]],
+    views:['Cards','Table'],
+    card:p=>`<div class="row">${av(p.name)}<div class="grow"><b>${hl(p.name)}</b><div class="small muted ell">${hl(p.title)}</div></div></div><div class="row wrap small" style="margin-top:12px">${pill(p.dept,'ac')}<span class="dim xs">${hl(p.location)}</span></div><div class="row wrap xs dim" style="margin-top:8px">${p.skills.slice(0,3).map(s=>hl(s)).join(' · ')}</div>`,
+    cols:[['Name',p=>`<div class="row">${av(p.name)}<b>${hl(p.name)}</b></div>`],['Title',p=>hl(p.title)],['Department',p=>hl(p.dept)],['Office',p=>hl(p.location)],['Presence',p=>`<span style="color:${STATUS_C[p.status]}">●</span> ${p.status}`],['Manager',p=>esc(p.manager)]],
+    open:OPEN.person})}</div>`;
+},
+clients(){
+  const renew=[...CLIENTS].sort((a,b)=>a.renewal-b.renewal).slice(0,5);
+  return head('clients','','Account health, renewals and engagement data for every OttoMate client, in one place for CSMs and leadership.')+`<div class="content">
+  <div class="grid g4">${kpi('Active clients',CLIENTS.length,'2 onboarding this quarter','up')}${kpi('Total annual value',money(sum(CLIENTS.map(c=>c.arr))),'▲ 18% YoY','up')}${kpi('At-risk accounts',CLIENTS.filter(c=>c.stage==='At risk').length,'Health score below 60','down')}${kpi('Talent deployed',sum(CLIENTS.map(c=>c.talent)),'Engineers across clients')}</div>
+  <div class="grid g3"><section class="card span2">${wp('Health score by client',null,'chart')}${barChart(CLIENTS.map(c=>c.health),CLIENTS.map(c=>c.name.split(' ')[0]),{h:150})}</section>
+   <section class="card">${wp('Upcoming renewals',null,'cal')}<ul class="list">${renew.map(c=>`<li class="click" data-client="${esc(c.name)}"><span class="grow"><b class="small">${esc(c.name)}</b><div class="xs dim">${fmt(c.renewal)} · ${money(c.arr)}</div></span>${pill(c.stage,c.stage==='At risk'?'bad':'')}</li>`).join('')}</ul></section></div>
+  ${lv('clients',{data:()=>CLIENTS,keys:['name','industry','region','csm','stage'],placeholder:'Search clients…',filters:[['industry','Industry'],['stage','Stage'],['csm','CSM'],['region','Region']],
+    sorts:[['Health (low first)',(a,b)=>a.health-b.health],['Health (high first)',(a,b)=>b.health-a.health],['Annual value',(a,b)=>b.arr-a.arr],['Renewal date',(a,b)=>a.renewal-b.renewal]],
+    views:['Cards','Table'],
+    card:c=>`<div class="thumb" style="height:84px;background:${grad(c.name)}">${pic('client-'+c.industry,640,200)}</div><div class="row">${logo(c.name)}<b class="grow">${hl(c.name)}</b>${pill(c.stage,c.stage==='At risk'?'bad':c.stage==='Expanding'?'ok':'info')}</div><div class="xs dim">${hl(c.industry)} · ${hl(c.region)}</div><div class="row" style="margin-top:14px"><span class="small grow">Health</span><b style="color:${healthC(c.health)}">${c.health}</b></div>${bar(c.health,healthC(c.health))}<div class="grid g3 small" style="margin-top:12px;gap:8px"><div><div class="xs dim">Value</div><b>${money(c.arr)}</b></div><div><div class="xs dim">CSAT</div><b>${c.csat}</b></div><div><div class="xs dim">Talent</div><b>${c.talent}</b></div></div><div class="row xs dim" style="margin-top:10px">${av(c.csm)} ${hl(c.csm)}</div>`,
+    cols:[['Client',c=>`<div class="row">${logo(c.name,1)}<b>${hl(c.name)}</b></div>`],['Industry',c=>hl(c.industry)],['Health',c=>`<div class="row">${bar(c.health,healthC(c.health))}<b>${c.health}</b></div>`],['Stage',c=>pill(c.stage,c.stage==='At risk'?'bad':'')],['Value',c=>money(c.arr)],['CSAT',c=>c.csat],['CSM',c=>hl(c.csm)],['Renewal',c=>fmt(c.renewal)]],
+    open:OPEN.client})}</div>`;
+},
+exec(){
+  const open=TICKETS.filter(isOpen);
+  return head('exec','','Leadership view of revenue, delivery, clients, people and platform health. Data refreshes nightly from Power BI.',`<button class="btn" data-toast="Board pack exported to PowerPoint (demo)">Export</button>`)+`<div class="content">
+  <div class="grid g4">${kpi('Revenue (MTD)','$2.52M','▲ 4.6% vs last month','up',null,'chart')}${kpi('Utilisation','91%','Target 88%','up',null,'clock')}${kpi('Headcount',sum(HEADCOUNT.map(h=>h[1])),'▲ 22 joiners this month','up',null,'people')}${kpi('Client retention','96%','Rolling 12 months','up',null,'star')}</div>
+  <div class="grid g2"><section class="card">${wp('Monthly revenue (USD M)',null,'chart')}${barChart(REVENUE,MONTHS,{fmt:v=>'$'+v,hi:11})}</section><section class="card">${wp('Billable utilisation',null,'clock')}${lineChart(UTIL,MONTHS)}</section></div>
+  <div class="grid g3">
+   <section class="card">${wp('Headcount by location',null,'globe')}<div class="stack">${HEADCOUNT.map(([l,n])=>`<div><div class="row between small"><span>${l}</span><b>${n}</b></div>${bar(n/HEADCOUNT[0][1]*100)}</div>`).join('')}</div></section>
+   <section class="card">${wp('Service desk',['Tickets','tickets'],'ticket')}${donut([['On track',open.filter(t=>!breached(t)).length,'var(--ok)'],['Breached',open.filter(breached).length,'var(--bad)']],'open')}<p class="small muted" style="margin-top:10px">First response median: 38 min · CSAT 4.6</p></section>
+   <section class="card">${wp('Clients at risk',['Client portal','clients'],'alert')}<ul class="list">${CLIENTS.filter(c=>c.health<70).sort((a,b)=>a.health-b.health).map(c=>`<li class="click" data-client="${esc(c.name)}"><span class="grow"><b class="small">${esc(c.name)}</b><div class="xs dim">${money(c.arr)} · renews ${fmt(c.renewal)}</div></span><b style="color:${healthC(c.health)}">${c.health}</b></li>`).join('')}</ul></section>
+  </div>
+  <section class="card">${wp('Strategic priorities · FY27',null,'star')}<div class="grid g4">${[['Expand Automation CoE offering',72],['Open 2 new delivery hubs',50],['Copilot for every client team',64],['ISO 27001 recertification',88]].map(([t,p])=>`<div><div class="small" style="margin-bottom:6px">${t}</div>${bar(p)}<div class="xs dim" style="margin-top:4px">${p}% complete</div></div>`).join('')}</div></section></div>`;
+},
+governance(){
+  const nc=SITES.filter(s=>s.status!=='Compliant');
+  return head('governance','','Microsoft 365 governance: site inventory, ownership, external sharing, sensitivity labels, DLP and lifecycle.',`<button class="btn" data-toast="Governance report exported (demo)">Export report</button>`)+`<div class="content">
+  <div class="grid g5">${kpi('Sites',SITES.length,'In tenant inventory',null,null,'globe')}${kpi('Compliant',SITES.length-nc.length,`${Math.round((SITES.length-nc.length)/SITES.length*100)}% of sites`,'up',null,'shield')}${kpi('Orphaned / single owner',SITES.filter(s=>s.owners<2).length,'Minimum two owners','down',null,'people')}${kpi('Anyone links enabled',SITES.filter(s=>s.sharing==='Anyone').length,'Should be zero','down',null,'link')}${kpi('Guest users',sum(SITES.map(s=>s.guests)),'Review due in 12 days',null,null,'people')}</div>
+  <div class="grid g3">
+   <section class="card">${wp('Policies',null,'shield')}<ul class="list">${POLICIES.map(([p,s,c])=>`<li><span class="grow small">${p}</span>${pill(s,c)}</li>`).join('')}</ul></section>
+   <section class="card">${wp('DLP alerts (7 days)',null,'alert')}<ul class="list">${DLP.map(([sv,t,w,d])=>`<li>${pill(sv,sv==='High'?'bad':sv==='Medium'?'warn':'')}<span class="grow small">${t}<div class="xs dim">${w} · ${d<1?'today':Math.round(d)+'d ago'}</div></span></li>`).join('')}</ul></section>
+   <section class="card">${wp('Sensitivity label coverage',null,'chart')}${donut(['Highly Confidential','Confidential','Internal','Public','None'].map((l,i)=>[l,SITES.filter(s=>s.label===l).length,['var(--bad)','var(--warn)','var(--info)','var(--ok)','var(--dim)'][i]]),'sites')}</section>
+  </div>
+  ${wp('Site inventory',null,'folder')}
+  ${lv('sites',{data:()=>SITES,keys:['name','template','sharing','label','issues'],placeholder:'Search sites or issues (e.g. “owner”)…',filters:[['status','Compliance'],['template','Template'],['sharing','External sharing'],['label','Label']],
+    sorts:[['Most issues',(a,b)=>b.issues.length-a.issues.length],['Inactive longest',(a,b)=>b.inactiveDays-a.inactiveDays],['Most guests',(a,b)=>b.guests-a.guests],['Name A–Z',(a,b)=>a.name.localeCompare(b.name)]],
+    cols:[['Site',s=>`<b>${hl(s.name)}</b><div class="xs dim">${s.template}</div>`],['Label',s=>pill(s.label,s.label==='None'?'bad':SENS_C[s.label])],['Sharing',s=>`<span class="${s.sharing==='Anyone'?'down':''}">${hl(s.sharing)}</span>`],['Owners',s=>`<span class="${s.owners<2?'down':''}">${s.owners}</span>`],['Guests',s=>s.guests],['Last activity',s=>s.inactiveDays?s.inactiveDays+'d ago':'Today'],['Status',s=>pill(s.status,s.status==='Compliant'?'ok':s.status==='Needs attention'?'warn':'bad')],['Issues',s=>s.issues.map(i=>`<div class="xs">${hl(i)}</div>`).join('')||'<span class="dim">—</span>']],
+    open:OPEN.site})}</div>`;
+},
+automation(){
+  const act=FLOWS.filter(f=>f.status==='Active');
+  return head('automation','','Power Platform catalogue: cloud flows, desktop flows, Power Apps and Copilot agents run by the Automation CoE.',`<button class="btn pri" data-scroll="#autoReq">${ic('plus')} Request automation</button>`)+`<div class="content">
+  <div class="grid g4">${kpi('Solutions in production',act.length,`${FLOWS.length} in catalogue`,null,null,'bolt')}${kpi('Runs (30 days)',sum(FLOWS.map(f=>f.runs)).toLocaleString(),'▲ 21% vs prior','up',null,'chart')}${kpi('Hours saved / month',sum(FLOWS.map(f=>f.hours)).toLocaleString(),'≈ '+Math.round(sum(FLOWS.map(f=>f.hours))/160)+' FTE','up',null,'clock')}${kpi('Avg success rate',avg(act.map(f=>f.success))+'%','Across active flows','up',null,'shield')}</div>
+  ${lv('flows',{data:()=>FLOWS,keys:['name','type','dept','connectors','owner'],placeholder:'Search automations, connectors, owners…',filters:[['type','Type'],['dept','Department'],['status','Status'],['owner','Owner']],
+    sorts:[['Hours saved',(a,b)=>b.hours-a.hours],['Runs',(a,b)=>b.runs-a.runs],['Recently updated',(a,b)=>b.updated-a.updated],['A–Z',(a,b)=>a.name.localeCompare(b.name)]],
+    views:['Cards','Table'],
+    card:f=>`<div class="row between">${pill(f.type,f.type==='Copilot agent'?'vio':f.type==='Power App'?'info':'ac')}${pill(f.status,f.status==='Active'?'ok':f.status==='Paused'?'warn':'')}</div><h3 style="margin-top:10px">${hl(f.name)}</h3><p class="xs dim">${hl(f.dept)} · ${hl(f.connectors)}</p><div class="grid g3 small" style="margin-top:12px;gap:8px"><div><div class="xs dim">Runs</div><b>${f.runs.toLocaleString()}</b></div><div><div class="xs dim">Success</div><b>${f.success?f.success+'%':'—'}</b></div><div><div class="xs dim">Hrs/mo</div><b>${f.hours}</b></div></div>`,
+    cols:[['Name',f=>`<b>${hl(f.name)}</b>`],['Type',f=>pill(f.type)],['Department',f=>hl(f.dept)],['Owner',f=>hl(f.owner)],['Runs',f=>f.runs.toLocaleString()],['Success',f=>f.success?f.success+'%':'—'],['Hours/mo',f=>f.hours],['Status',f=>pill(f.status,f.status==='Active'?'ok':f.status==='Paused'?'warn':'')]],
+    open:OPEN.flow})}
+  <section class="card" id="autoReq">${wp('Request a new automation',null,'plus')}
+   <form id="autoForm" class="stack" novalidate><div class="grid g3"><label class="field">Process name *<input name="name" required placeholder="e.g. Contract renewal reminders"><span class="err" hidden>Enter a process name.</span></label>
+    <label class="field">Department<select name="dept">${Object.keys(DEPT_EXEC).map(d=>`<option>${d}</option>`).join('')}</select></label>
+    <label class="field">Hours spent per month<input name="hours" type="number" min="1" value="10"></label></div>
+    <label class="field">Describe the manual steps<textarea name="desc" placeholder="Who does what, which systems, how often"></textarea></label>
+    <div><button class="btn pri">Submit to Automation CoE</button></div></form></section></div>`;
+},
+ai(){
+  return head('ai','','Copilot and AI agents across OttoMate: usage, governed prompts and a grounded assistant over hub content.')+`<div class="content">
+  <div class="grid g4">${kpi('Copilot licences',148,'82% weekly active','up',null,'spark')}${kpi('Assistant questions (30d)',sum(AGENT_LIST.map(a=>a[3])).toLocaleString(),'▲ 34% vs prior','up',null,'chat')}${kpi('Answered from hub content','87%','Grounded with citations','up',null,'book')}${kpi('Est. hours saved','620','From Copilot usage telemetry','up',null,'clock')}</div>
+  <div class="grid g3">
+   <section class="card span2 aiframe"><div class="wp" style="padding:16px 16px 0"><h2>${ic('spark')} Ask Otto</h2><span class="xs dim">Simulated assistant · answers from mock hub data</span></div><div class="chat" data-chat style="flex:1;min-height:0"></div></section>
+   <section class="card">${wp('AI agents',null,'bolt')}<ul class="list">${AGENT_LIST.map(([n,d,s,q])=>`<li><span class="grow"><b class="small">${n}</b><div class="xs dim">${d}</div></span><span style="text-align:right">${pill(s,s==='Production'?'ok':s==='Pilot'?'info':'')}<div class="xs dim">${q.toLocaleString()} q/30d</div></span></li>`).join('')}</ul>
+    <div style="margin-top:14px">${wp('Responsible AI guardrails',null,'shield')}<ul class="list small">${['Copilot only reads labelled, permission-trimmed content','Client data never used to train models','Prompts with PII are blocked by DLP','All agent answers include citations'].map(t=>`<li>${ic('shield','style="color:var(--ok)"')}<span class="grow">${t}</span></li>`).join('')}</ul></div></section>
+  </div>
+  ${wp('Prompt library',null,'book')}
+  ${lv('prompts',{data:()=>PROMPTS.map(([title,team,text])=>({title,team,text})),keys:['title','team','text'],placeholder:'Search prompts…',filters:[['team','Team']],
+    card:p=>`${pill(p.team,'vio')}<h3 style="margin-top:10px">${hl(p.title)}</h3><p class="small muted">${hl(p.text)}</p><button class="btn sm" style="margin-top:12px" data-copy="${esc(p.text)}">Copy prompt</button>`,
+    open:()=>{}})}</div>`;
+}
+};
+const itile=d=>`<span class="itile" style="background:${d.color}">${ic(d.icon)}</span>`;
+PAGES.departments=()=>{
+  return head('departments','Departments','Each department has its own SharePoint site associated with this hub, sharing navigation, search, news and governance.')+`<div class="content">
+  <div class="grid g4">${kpi('Department sites',DEPTS.length,'Associated with the hub',null,null,'globe')}${kpi('People',PEOPLE.filter(p=>p.dept!=='Executive').length,'Across '+DEPTS.length+' departments',null,'directory','people')}${kpi('Department SOPs',SOPS.filter(s=>DEPTS.some(d=>d.name===s.dept)).length,'Owned by department heads',null,'sop','clip')}${kpi('Compliant sites',DEPTS.filter(d=>deptSite(d).status==='Compliant').length+' / '+DEPTS.length,'From governance checks',null,'governance','shield')}</div>
+  <section class="card">${wp('Hub architecture',['Governance Center','governance'],'org')}<div class="tree"><div class="root">${ic('home')} OttoMate Hub · Home site</div><div class="stem"></div>
+   <div class="kids">${DEPTS.map(d=>{const st=deptSite(d);return `<button class="kid" data-go="dept-${d.slug}"><span class="row" style="gap:8px">${ic(d.icon,`style="color:${d.color}"`)}<b>${d.name}</b></span><span class="xs dim">/sites/${st.name}</span><span class="row wrap" style="gap:4px">${pill(st.label,SENS_C[st.label])}${pill(st.status,st.status==='Compliant'?'ok':st.status==='Needs attention'?'warn':'bad')}</span></button>`}).join('')}</div></div>
+   <p class="xs dim" style="margin:14px 0 0">Client delivery sites (CLIENT-*) associate to a separate Client Success hub so client permissions never inherit from the employee intranet.</p></section>
+  <div class="cards">${DEPTS.map(d=>{const team=PEOPLE.filter(p=>p.dept===d.name);return `<article class="card click" tabindex="0" data-go="dept-${d.slug}"><div class="thumb" style="height:100px;background:${grad(d.name)}">${pic('dept-'+d.slug,640,220)}</div>
+   <div class="row">${itile(d)}<div class="grow"><h3>${d.name}</h3><div class="xs dim">${team.length} people · /sites/${d.site}</div></div></div><p class="small muted" style="margin-top:10px">${d.desc}</p>
+   <div class="row small" style="margin-top:12px">${av(team[0].name)}<span class="grow"><b>${esc(team[0].name)}</b><div class="xs dim">${esc(team[0].title)}</div></span></div>
+   <div class="grid g3 small" style="margin-top:12px;gap:8px"><div><div class="xs dim">SOPs</div><b>${SOPS.filter(s=>s.dept===d.name).length}</b></div><div><div class="xs dim">Automations</div><b>${FLOWS.filter(f=>f.dept===d.name).length}</b></div><div><div class="xs dim">Open tickets</div><b>${deptTickets(d).length}</b></div></div></article>`}).join('')}</div></div>`;
+};
+function deptPage(d){
+  const team=PEOPLE.filter(p=>p.dept===d.name),lead=team[0],sponsor=DEPT_EXEC[d.name],st=deptSite(d);
+  const sops=SOPS.filter(s=>s.dept===d.name),flows=FLOWS.filter(f=>f.dept===d.name),docs=DOCS.filter(x=>d.libs.includes(x.library)).sort((a,b)=>b.modified-a.modified);
+  const tix=deptTickets(d),news=NEWS.filter(n=>person(n.author)?.dept===d.name),kb=KB.filter(k=>person(k.author)?.dept===d.name);
+  const none=t=>`<p class="muted small">${t}</p>`;
+  return head('dept-'+d.slug,d.name,esc(d.desc),`<button class="btn" data-toast="You're now following ${esc(d.name)}">${ic('star')} Follow</button><button class="btn pri" data-toast="Opening /sites/${esc(st.name)} (demo)">${ic('link')} Visit site</button>`)+`<div class="content">
+  <div class="grid g5">${kpi('People',team.length,'In '+[...new Set(team.map(p=>p.location))].length+' locations',null,null,'people')}${kpi('SOPs',sops.length,sops.filter(s=>s.status==='Due for review').length+' due for review',null,null,'clip')}${kpi('Documents',docs.length,'In '+(d.libs.join(', ')||'site libraries'),null,null,'folder')}${kpi('Automations',flows.length,sum(flows.map(f=>f.hours))+' hrs saved / month','up',null,'bolt')}${kpi('Open tickets',tix.length,'Raised or handled by the team',tix.some(breached)?'down':'',null,'ticket')}</div>
+  <div class="grid g3">
+   <section class="card span2">${wp('Team',['Org Directory','directory'],'people')}<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${team.map(p=>`<div class="card click row" style="background:var(--s2);padding:12px" data-person="${esc(p.name)}" tabindex="0" role="button">${av(p.name)}<div class="grow"><b class="small">${esc(p.name)}</b><div class="xs dim ell">${esc(p.title)}</div><div class="xs dim">${esc(p.location)}</div></div>${p===lead?pill('Head','ac'):''}</div>`).join('')}</div>
+    <div class="row small" style="margin-top:14px">${av(sponsor)}<span class="grow">Executive sponsor: <b>${esc(sponsor)}</b> · ${esc(person(sponsor).title)}</span></div></section>
+   <section class="card">${wp('Site information',null,'globe')}${props({'URL':'/sites/'+esc(st.name),'Template':st.template+' site','Hub':'OttoMate Hub','Label':pill(st.label,SENS_C[st.label]),'Sharing':st.sharing,'Owners':esc(lead.name)+', '+esc(sponsor),'Members':team.length+' + '+st.guests+' guests','Storage':st.storage,'Governance':pill(st.status,st.status==='Compliant'?'ok':st.status==='Needs attention'?'warn':'bad')})}
+    <div style="margin-top:14px">${wp('Quick links',null,'link')}<div class="ql">${d.links.map(([t,i])=>`<button data-toast="Opening ${t} (demo link)"><span class="ic" style="background:${d.color}">${ic(i)}</span>${t}</button>`).join('')}</div></div></section>
+  </div>
+  <div class="grid g3">
+   <section class="card">${wp('SOPs',['SOP Center','sop'],'clip')}${sops.length?`<ul class="list">${sops.map(s=>`<li class="click" data-sop="${s.id}" tabindex="0"><span class="grow"><b class="small">${esc(s.title)}</b><div class="xs dim">${s.id} · v${s.version}</div></span>${pill(s.status,s.status==='Current'?'ok':s.status==='Draft'?'info':'warn')}</li>`).join('')}</ul>`:none('No SOPs yet.')}</section>
+   <section class="card">${wp('Documents',['Libraries','docs'],'folder')}${docs.length?`<ul class="list">${docs.slice(0,6).map(x=>`<li class="click" data-doc="${esc(x.name)}" tabindex="0">${fileIcon(x.type)}<span class="grow"><span class="ell small" style="display:block">${esc(x.name)}</span><span class="xs dim">${rel(x.modified)}</span></span></li>`).join('')}</ul>`:none('This team works from the CoE environment, not a document library.')}</section>
+   <section class="card">${wp('Automations',['Automation Center','automation'],'bolt')}${flows.length?`<ul class="list">${flows.map(f=>`<li class="click" data-flow="${esc(f.name)}" tabindex="0"><span class="grow"><b class="small">${esc(f.name)}</b><div class="xs dim">${f.type} · ${f.hours} hrs/mo</div></span>${pill(f.status,f.status==='Active'?'ok':f.status==='Paused'?'warn':'')}</li>`).join('')}</ul>`:none('No automations yet. <a href="#automation">Request one</a>.')}</section>
+  </div>
+  <div class="grid g2">
+   <section class="card">${wp('Open tickets',['Ticket Dashboard','tickets'],'ticket')}${tix.length?`<ul class="list">${tix.slice(0,6).map(t=>`<li class="click" data-ticket="${t.id}" tabindex="0">${pill(t.priority,PRI_C[t.priority])}<span class="grow"><span class="ell small" style="display:block">${esc(t.subject)}</span><span class="xs dim">${t.id} · ${esc(t.assignee)}</span></span>${slaPill(t)}</li>`).join('')}</ul>`:none('No open tickets.')}</section>
+   <section class="card">${wp('News & knowledge from this team',null,'news')}${news.length+kb.length?`<ul class="list">${news.map(n=>`<li class="click" data-news="${n.id}" tabindex="0"><span class="mini" style="background:${n.img}">${newsPic(n,120,80)}</span><span class="grow"><span class="ell small" style="display:block">${esc(n.title)}</span><span class="xs dim">News · ${fmt(n.date)}</span></span></li>`).join('')}${kb.slice(0,4).map(k=>`<li class="click" data-kb="${k.id}" tabindex="0">${ic('book','style="color:var(--ac)"')}<span class="grow"><span class="ell small" style="display:block">${esc(k.title)}</span><span class="xs dim">${k.id} · ${k.views.toLocaleString()} views</span></span></li>`).join('')}</ul>`:none('Nothing published yet.')}</section>
+  </div></div>`;
+}
+DEPTS.forEach(d=>PAGES['dept-'+d.slug]=()=>deptPage(d));
+function quickLinks(){return QUICK.map(([t,i,c])=>`<button data-toast="Opening ${t} (demo link)"><span class="ic" style="background:${c}">${ic(i)}</span>${t}</button>`).join('')}
+function eventLi(e){return `<li><div style="text-align:center;min-width:42px"><div class="xs dim">${e.date.toLocaleDateString('en-GB',{month:'short'})}</div><b style="font-size:18px">${e.date.getDate()}</b></div><span class="grow"><b class="small">${esc(e.t)}</b><div class="xs dim">${esc(e.w)}</div></span>${pill(e.c)}</li>`}
+
+/* ---------- Search page rendering ---------- */
+function renderSearch(){
+  const out=$('#searchOut');if(!out)return;
+  SRES=runSearch(SQ.q);
+  if(SQ.sort==='Newest')SRES.sort((a,b)=>b.date-a.date);else if(SQ.sort==='A–Z')SRES.sort((a,b)=>a.title.localeCompare(b.title));
+  if(!SQ.q.trim()){out.innerHTML=`<div class="grid g2"><section class="card">${wp('Popular searches',null,'search')}<div class="row wrap">${['sharing','onboarding','Quantix','Power Automate','copilot','policy','SharePoint','MFA'].map(s=>`<button class="facet" data-sq="${s}">${s}</button>`).join('')}</div></section>
+    <section class="card">${wp('Recent searches',null,'clock')}${SQ.recent.length?`<div class="row wrap">${SQ.recent.map(s=>`<button class="facet" data-sq="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:'<p class="muted small">Your recent searches will appear here.</p>'}</section></div>`;return}
+  const counts={};SRES.forEach(r=>counts[r.type]=(counts[r.type]||0)+1);
+  if(SQ.type!=='All'&&!counts[SQ.type])SQ.type='All';
+  const shown=SQ.type==='All'?SRES:SRES.filter(r=>r.type===SQ.type);
+  HQ=terms(SQ.q);
+  out.innerHTML=`<div class="facets" role="group" aria-label="Filter by type"><button class="facet" data-stype="All" aria-pressed="${SQ.type==='All'}">All<span>${SRES.length}</span></button>${Object.entries(counts).map(([t,n])=>`<button class="facet" data-stype="${t}" aria-pressed="${SQ.type===t}">${t}<span>${n}</span></button>`).join('')}</div>
+  <p class="small muted" aria-live="polite">${shown.length} result${shown.length===1?'':'s'} for “${esc(SQ.q)}”</p>
+  ${shown.length?`<div class="card" style="padding:6px 18px"><ul class="list">${shown.slice(0,60).map((r,i)=>`<li class="click" data-sres="${SRES.indexOf(r)}" tabindex="0">${r.lead||ic(r.icon,'style="color:var(--ac)"')}<span class="grow"><b>${hl(r.title)}</b><div class="xs dim">${hl(r.sub)}</div></span>${pill(r.type)}</li>`).join('')}</ul></div>`:empty(`No results for “${esc(SQ.q)}”. Try fewer or different words.`)}`;
+  HQ=[];
+}
+function renderSugg(q){
+  const box=$('#sugg'),inp=$('#gq');
+  const res=runSearch(q).slice(0,7);
+  if(!q.trim()){box.classList.remove('on');inp.setAttribute('aria-expanded','false');return}
+  HQ=terms(q);
+  box.innerHTML=(res.length?res.map((r,i)=>`<button role="option" data-sugg="${i}">${r.lead||ic(r.icon,'style="color:var(--ac)"')}<span class="t">${hl(r.title)}<div class="xs dim">${esc(r.type)} · ${esc(r.sub)}</div></span></button>`).join(''):`<div class="small muted" style="padding:10px">No quick matches.</div>`)+
+    `<div class="foot"><button data-sugg-all>${ic('search')}<span class="t">See all results for “${esc(q)}”</span></button></div>`;
+  HQ=[];box._res=res;box.classList.add('on');inp.setAttribute('aria-expanded','true');
+}
+
+/* ---------- AI assistant (simulated, grounded in mock data) ---------- */
+const CHAT=[{me:false,html:`<p>Hi Jed 👋 I’m Otto. I answer from hub content: knowledge articles, SOPs, documents, tickets, clients and people. What do you need?</p>`}];
+const SRC=[];
+function ask(q){
+  const l=q.toLowerCase();let html='',src=[];
+  const srcBtns=items=>items.length?`<div class="src">${items.map(it=>{SRC.push(it.open);return `<button data-src="${SRC.length-1}">${ic(it.icon,'style="width:12px;height:12px"')} ${esc(it.title.length>42?it.title.slice(0,40)+'…':it.title)}</button>`}).join('')}</div>`:'';
+  if(/sla|breach|ticket|p1|queue/.test(l)){
+    const open=TICKETS.filter(isOpen),br=open.filter(breached);
+    html=`<p>There are <b>${open.length} open tickets</b>; <b>${br.length}</b> have breached SLA and ${open.filter(t=>t.priority==='P1').length} are P1.</p>${br.length?`<p>Breached tickets to escalate first:</p><ul>${br.slice(0,3).map(t=>`<li>${t.id} · ${esc(t.subject)} (${esc(t.client)}, ${t.priority})</li>`).join('')}</ul>`:''}`;
+    src=br.slice(0,3).map(t=>({icon:'ticket',title:t.id+' '+t.subject,open:()=>OPEN.ticket(t)}));
+  }else if(/risk|renewal|health|client/.test(l)&&!/sharing|share/.test(l)){
+    const r=CLIENTS.filter(c=>c.health<70).sort((a,b)=>a.health-b.health);
+    html=`<p><b>${r.length} clients</b> have a health score below 70:</p><ul>${r.map(c=>`<li>${esc(c.name)}: ${c.health} · renews ${fmt(c.renewal)} · CSM ${esc(c.csm)}</li>`).join('')}</ul><p>I’d start with ${esc(r[0].name)}. It has the lowest score.</p>`;
+    src=r.slice(0,3).map(c=>({icon:'star',title:c.name,open:()=>OPEN.client(c)}));
+  }else if(/governance|orphan|owner|compliance|non-compliant/.test(l)){
+    const nc=SITES.filter(s=>s.issues.length);
+    html=`<p><b>${nc.length} of ${SITES.length} sites</b> have governance issues:</p><ul>${nc.slice(0,4).map(s=>`<li>${esc(s.name)}: ${s.issues.join(', ')}</li>`).join('')}</ul><p>Owners can be notified in bulk from the Governance Center.</p>`;
+    src=nc.slice(0,3).map(s=>({icon:'shield',title:s.name,open:()=>OPEN.site(s)}));
+  }else if(/automat|flow|hours saved|power automate/.test(l)&&!/fail|error/.test(l)){
+    const top=[...FLOWS].sort((a,b)=>b.hours-a.hours).slice(0,3);
+    html=`<p>The Automation CoE runs <b>${FLOWS.filter(f=>f.status==='Active').length} active solutions</b> that save about <b>${sum(FLOWS.map(f=>f.hours))} hours a month</b>. The biggest savers are:</p><ul>${top.map(f=>`<li>${esc(f.name)}: ${f.hours} h/month</li>`).join('')}</ul>`;
+    src=top.map(f=>({icon:'bolt',title:f.name,open:()=>OPEN.flow(f)}));
+  }else{
+    const cq=q.replace(/[?!.,]/g,' ').replace(/\b(how|do|i|what|is|the|a|an|to|my|for|who|can|where|our|me|find|show|about|of|in|on|with|does|knows?|need|help|please|tell|any|someone)\b/gi,' ');
+    let hits=runSearch(cq);
+    // No result containing every word: fall back to the best match for any single word.
+    if(!hits.length)hits=terms(cq).filter(w=>w.length>2).flatMap(runSearch).sort((a,b)=>b.score-a.score).filter((h,i,a)=>a.findIndex(x=>x.title===h.title)===i);
+    if(/\bwho\b/.test(l))hits=[...hits.filter(h=>h.type==='People'),...hits.filter(h=>h.type!=='People')];
+    if(hits.length){
+      const top=hits.slice(0,3),kb=top.find(h=>h.type==='Knowledge');
+      html=kb?`<p>${esc(KB.find(k=>k.title===kb.title).summary)}</p><p class="small muted">Found in ${top.length} source${top.length>1?'s':''} across the hub.</p>`:`<p>Here’s what I found in the hub:</p><ul>${top.map(h=>`<li><b>${esc(h.title)}</b>: ${esc(h.sub)}</li>`).join('')}</ul>`;
+      src=top;
+    }else html=`<p>I couldn’t find anything in the hub for that. Try different words, or <a href="#support">raise a support request</a> and the service desk will help.</p>`;
+  }
+  return html+srcBtns(src);
+}
+function renderChats(){
+  $$('[data-chat]').forEach(c=>{
+    if(!c.dataset.ready){c.innerHTML=`<div class="msgs" aria-live="polite"></div><div class="prompts">${['Which tickets are breaching SLA?','Which clients are at risk?','How do I share files with a client?','Who knows SharePoint?','Sites with governance issues','How much time do automations save?'].map(p=>`<button data-ask="${p}">${p}</button>`).join('')}</div><form data-askform><label class="sr" for="ask-${c.closest('#otto')?'p':'m'}">Ask Otto</label><input id="ask-${c.closest('#otto')?'p':'m'}" placeholder="Ask about tickets, clients, policies, people…" autocomplete="off"><button class="btn pri" aria-label="Send">${ic('send')}</button></form>`;c.dataset.ready=1}
+    const m=c.querySelector('.msgs');m.innerHTML=CHAT.map(x=>`<div class="msg${x.me?' me':''}">${x.html}</div>`).join('');m.scrollTop=m.scrollHeight;
+  });
+}
+let thinking=false;
+function send(q){
+  q=q.trim();if(!q||thinking)return;
+  CHAT.push({me:true,html:`<p>${esc(q)}</p>`},{me:false,html:'<span class="typing" aria-label="Otto is typing"><i></i><i></i><i></i></span>'});thinking=true;renderChats();
+  setTimeout(()=>{CHAT[CHAT.length-1].html=ask(q);thinking=false;renderChats()},650);
+}
+
+/* ---------- Router ---------- */
+// Collapsed menu groups and the icon-only menu are remembered between visits.
+const NAVC=new Set(load('otm-navc'));
+function setNavMini(on){document.body.classList.toggle('navmini',on);save('otm-navmini',on?[1]:[]);const b=$('#navMinBtn');if(b){b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Expand navigation':'Collapse navigation');b.title=b.getAttribute('aria-label')}}
+function buildNav(){
+  const open=TICKETS.filter(isOpen).length,br=TICKETS.filter(breached).length;
+  let h=`<div class="site"><span class="mark"><img src="${$('link[rel=icon]').href}" alt=""></span><div><b>OttoMate Hub</b><span>Home site · Hub</span></div><button class="iconbtn navmin" id="navMinBtn" aria-pressed="false" aria-label="Collapse navigation" title="Collapse navigation">${ic('chev2')}</button></div>`;
+  [...new Set(ROUTES.map(r=>r[3]))].forEach(g=>{const gid='ng-'+slug(g),closed=NAVC.has(g);
+    h+=`<div class="grp${closed?' closed':''}" data-grp="${g}"><button class="gh" aria-expanded="${!closed}" aria-controls="${gid}">${g}${ic('chev')}</button><div class="gl" id="${gid}">`+
+    ROUTES.filter(r=>r[3]===g).map(([id,label,icon])=>{const n=id==='tickets'?`<span class="n${br?' hot':''}" title="${br} breached">${open}</span>`:id==='governance'?`<span class="n">${SITES.filter(s=>s.status!=='Compliant').length}</span>`:'';
+      return `<a href="#${id}" data-route="${id}" title="${label}">${ic(icon)}<span>${label}</span>${n}</a>`}).join('')+`</div></div>`});
+  $('#nav').innerHTML=h;
+  setNavMini(document.body.classList.contains('navmini'));
+}
+function toggleGroup(btn,force){const g=btn.closest('.grp'),closed=force??!g.classList.contains('closed');g.classList.toggle('closed',closed);btn.setAttribute('aria-expanded',!closed);closed?NAVC.add(g.dataset.grp):NAVC.delete(g.dataset.grp);save('otm-navc',[...NAVC])}
+function route(){
+  const id=(location.hash.slice(1)||'home').split('?')[0];
+  const r=PAGES[id]?id:'home';
+  for(const k in LV)delete LV[k];
+  $('#view').innerHTML=PAGES[r]();
+  Object.keys(LV).forEach(updateLV);
+  if(r==='search')renderSearch();
+  if(r==='employee')updOnb();
+  if(r==='support')kbSuggest('');
+  renderChats();
+  $$('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.route===r)&&a.setAttribute('aria-current','page'));
+  const cur=$('#nav a[aria-current] ')?.closest('.grp.closed');if(cur)toggleGroup(cur.querySelector('.gh'),false); // never hide the page you're on
+  document.title=ROUTES.find(x=>x[0]===r)[1]+' · OttoMate Hub';
+  document.body.classList.remove('navopen');
+}
+function rerender(){const y=scrollY;buildNav();route();scrollTo(0,y)}
+const go=r=>{if(location.hash==='#'+r)route();else location.hash=r;scrollTo(0,0)};
+function updOnb(){const n=$$('[data-onb]'),d=n.filter(x=>x.checked).length,p=Math.round(d/n.length*100);$('#onbPct').textContent=`${d}/${n.length} done`;$('#onbBar').innerHTML=bar(p,'var(--ok)')}
+function kbSuggest(q){const box=$('#kbSuggest');if(!box)return;const r=runSearch(q).filter(x=>x.type==='Knowledge').slice(0,3);
+  box.innerHTML=r.length&&q.length>2?`<div class="card" style="background:var(--s2);padding:12px"><div class="small" style="margin-bottom:6px"><b>These articles might solve it:</b></div>${r.map((x,i)=>`<button class="linkbtn" style="display:block;margin:4px 0" data-kbs="${esc(x.title)}">${ic('book','style="width:14px;height:14px;vertical-align:-2px"')} ${esc(x.title)}</button>`).join('')}</div>`:''}
+function validate(form,name,min){const f=form.elements[name],ok=f.value.trim().length>=min;f.setAttribute('aria-invalid',!ok);f.nextElementSibling.hidden=ok;if(!ok)f.focus();return ok}
+
+/* ---------- Events ---------- */
+addEventListener('hashchange',()=>{route();$('#main').focus({preventScroll:true});scrollTo(0,0)});
+document.addEventListener('input',e=>{
+  const t=e.target,root=t.closest('[data-lv-root]');
+  if(root&&t.matches('[data-q]')){VS[root.dataset.lvRoot].q=t.value;updateLV(root.dataset.lvRoot)}
+  if(t.id==='gq')renderSugg(t.value);
+  if(t.id==='sq'){SQ.q=t.value;renderSearch()}
+  if(t.form&&t.form.id==='ticketForm'&&t.name==='subject')kbSuggest(t.value);
+});
+document.addEventListener('change',e=>{
+  const t=e.target,root=t.closest('[data-lv-root]');
+  if(root){const id=root.dataset.lvRoot;
+    if(t.matches('[data-f]')){VS[id].f[t.dataset.f]=t.value;updateLV(id);syncFacets(id)}
+    if(t.matches('[data-sort]')){VS[id].sort=+t.value;updateLV(id)}}
+  if(t.id==='ssort'){SQ.sort=t.value;renderSearch()}
+  if(t.matches('[data-onb]')){save('otm-onb',$$('[data-onb]').filter(x=>x.checked).map(x=>+x.dataset.onb));updOnb();if($$('[data-onb]').every(x=>x.checked))toast('🎉 Onboarding complete. Welcome to OttoMate!')}
+});
+function syncFacets(id){
+  if(id==='kb')$$('[data-kbcat]').forEach(b=>b.setAttribute('aria-pressed',VS.kb.f.category===b.dataset.kbcat));
+  if(id==='docs')$$('[data-lib]').forEach(b=>b.setAttribute('aria-pressed',(VS.docs.f.library||'')===b.dataset.lib));
+}
+function setFilter(id,k,v){VS[id].f[k]=v;const s=$(`[data-lv-root="${id}"] [data-f="${k}"]`);if(s)s.value=v;updateLV(id);syncFacets(id)}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a,[data-open],[data-go],li.click,[data-news],[data-person],.card.click');
+  if(!t)return;const d=t.dataset;
+  if(!e.target.closest('.gsearch'))$('#sugg').classList.remove('on');
+  if(!e.target.closest('.pop,#waffleBtn,#bellBtn'))closePops();
+  if(t.matches('.gh')){toggleGroup(t);return}
+  if(t.id==='navMinBtn'){setNavMini(!document.body.classList.contains('navmini'));return}
+  if(d.go){go(d.go);return}
+  if(d.open!==undefined&&LV[d.open]){const c=LV[d.open];c.open(c.rows[+d.i]);return}
+  if(d.ticket){openTicket(d.ticket);return}
+  if(d.doc){OPEN.doc(DOCS.find(x=>x.name===d.doc));return}
+  if(d.kb){OPEN.kb(KB.find(x=>x.id===d.kb));return}
+  if(d.sop){OPEN.sop(SOPS.find(x=>x.id===d.sop));return}
+  if(d.flow){OPEN.flow(FLOWS.find(x=>x.name===d.flow));return}
+  if(d.client){OPEN.client(CLIENTS.find(x=>x.name===d.client));return}
+  if(d.person){OPEN.person(person(d.person));return}
+  if(d.news!==undefined&&!d.like){OPEN.news(NEWS[+d.news]);return}
+  if(d.like!==undefined){const n=NEWS[+d.like];n.liked=!n.liked;n.likes+=n.liked?1:-1;t.setAttribute('aria-pressed',n.liked);t.querySelector('span').textContent=n.likes;return}
+  if(d.close!==undefined){closeDrawers();return}
+  if(d.toast){e.preventDefault();toast(d.toast);return}
+  if(d.copy){navigator.clipboard?.writeText(d.copy).catch(()=>{});toast('Prompt copied to clipboard');return}
+  if(d.chip){const root=t.closest('[data-lv-root]').dataset.lvRoot;if(d.chip==='q'){VS[root].q='';$(`[data-lv-root="${root}"] [data-q]`).value='';updateLV(root)}else setFilter(root,d.chip,'');return}
+  if(d.clearAll!==undefined){const r=t.closest('[data-lv-root]');if(r){const id=r.dataset.lvRoot;VS[id].q='';VS[id].f={};rerender()}else{SQ.q='';SQ.type='All';$('#sq').value='';renderSearch()}return}
+  if(d.view){const id=t.closest('[data-lv-root]').dataset.lvRoot;VS[id].view=d.view;$$(`[data-lv-root="${id}"] [data-view]`).forEach(b=>b.setAttribute('aria-pressed',b===t));updateLV(id);return}
+  if(d.kbcat!==undefined){setFilter('kb','category',VS.kb.f.category===d.kbcat?'':d.kbcat);return}
+  if(d.lib!==undefined){setFilter('docs','library',d.lib);return}
+  if(d.stype){SQ.type=d.stype;renderSearch();return}
+  if(d.sq){SQ.q=d.sq;$('#sq').value=d.sq;saveRecent(d.sq);renderSearch();return}
+  if(d.sres!==undefined){SRES[+d.sres].open();return}
+  if(d.sugg!==undefined){const r=$('#sugg')._res[+d.sugg];saveRecent($('#gq').value);$('#sugg').classList.remove('on');r.open();return}
+  if(d.suggAll!==undefined){submitGlobal();return}
+  if(d.src!==undefined){SRC[+d.src]();return}
+  if(d.ask){send(d.ask);return}
+  if(d.kbs){OPEN.kb(KB.find(k=>k.title===d.kbs));return}
+  if(d.scroll){$(d.scroll).scrollIntoView({behavior:'smooth'});$(d.scroll+' input').focus({preventScroll:true});return}
+  if(d.tact){const tk=TICKETS.find(x=>x.id===d.id);if(d.tact==='mine'){tk.assignee='Jed Rosales';if(tk.status==='New')tk.status='In progress';toast(`${tk.id} assigned to you`)}else{tk.status='Resolved';toast(`${tk.id} marked resolved`)}closeDrawers();rerender();return}
+});
+document.addEventListener('submit',e=>{
+  const f=e.target;e.preventDefault();
+  if(f.matches('[data-askform]')){const i=f.querySelector('input');send(i.value);i.value='';return}
+  if(f.id==='searchForm'){SQ.q=$('#sq').value;saveRecent(SQ.q);renderSearch();return}
+  if(f.id==='ticketForm'){if(!validate(f,'subject',5))return;
+    const id='OTM-'+(1001+TICKETS.length);
+    TICKETS.unshift({id,subject:f.subject.value.trim(),category:f.category.value,priority:f.priority.value,status:'New',client:f.client.value,assignee:'Unassigned',requester:'Jed Rosales',created:new Date(),channel:'Portal'});
+    toast(`${id} created. Track it in the Ticket Dashboard.`);rerender();return}
+  if(f.id==='autoForm'){if(!validate(f,'name',3))return;toast(`Thanks! “${f.name.value.trim()}” sent to the Automation CoE for review.`);f.reset();return}
+});
+document.addEventListener('keydown',e=>{
+  const t=e.target,typing=/INPUT|TEXTAREA|SELECT/.test(t.tagName);
+  if(e.key==='/'&&!typing){e.preventDefault();$('#gq').focus();return}
+  if(e.key==='Escape'){if($('#sugg').classList.contains('on')){$('#sugg').classList.remove('on');return}closePops();closeDrawers();document.body.classList.remove('navopen');return}
+  if(e.key==='Enter'&&t.id==='gq'){e.preventDefault();submitGlobal();return}
+  if(e.key==='ArrowDown'&&t.id==='gq'){e.preventDefault();$('#sugg button')?.focus();return}
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&t.closest('#sugg')){e.preventDefault();const b=$$('#sugg button'),i=b.indexOf(t)+(e.key==='ArrowDown'?1:-1);(i<0?$('#gq'):b[Math.min(i,b.length-1)]).focus();return}
+  if((e.key==='Enter'||e.key===' ')&&!typing&&t.matches('[data-open],[data-go],li.click,[data-news],[data-person],.card.click')&&t.tagName!=='BUTTON'){e.preventDefault();t.click()}
+  if(e.key==='Tab'&&$('.drawer.on')){const dr=$('.drawer.on'),f=$$('button,a[href],input,select,textarea,[tabindex="0"]',dr).filter(x=>x.offsetParent!==null);if(!f.length)return;
+    if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}
+});
+function submitGlobal(){const q=$('#gq').value;SQ.q=q;SQ.type='All';saveRecent(q);$('#sugg').classList.remove('on');$('#gq').blur();if(location.hash==='#search')route();else location.hash='search'}
+function closePops(){$$('.pop.on').forEach(p=>p.classList.remove('on'));$('#waffleBtn').setAttribute('aria-expanded','false');$('#bellBtn').setAttribute('aria-expanded','false')}
+function togglePop(btn,pop){const on=!$(pop).classList.contains('on');closePops();$(pop).classList.toggle('on',on);$(btn).setAttribute('aria-expanded',on)}
+$('#waffleBtn').onclick=()=>togglePop('#waffleBtn','#wafflePop');
+$('#bellBtn').onclick=()=>{togglePop('#bellBtn','#bellPop');$('#bellBtn .dot')?.remove()};
+$('#askBtn').onclick=()=>{renderChats();openDrawer('','','','#otto');setTimeout(()=>$('#otto input').focus(),60)};
+$('#menuBtn').onclick=()=>{const on=document.body.classList.toggle('navopen');$('#menuBtn').setAttribute('aria-expanded',on)};
+$('#scrim').onclick=closeDrawers;
+$('#waffleLinks').innerHTML=quickLinks();
+$('#bellList').innerHTML=[['ticket',`${TICKETS.filter(breached).length} tickets have breached SLA`,'tickets'],['shield','Guest access review due in 12 days','governance'],['news','New post: Copilot rollout to client teams','news'],['clip',`${SOPS.filter(s=>s.status==='Due for review').length} SOPs you own are due for review`,'sop']].map(([i,t,r])=>`<li class="click" data-go="${r}" tabindex="0">${ic(i,'style="color:var(--ac)"')}<span class="grow">${t}</span></li>`).join('');
+
+$('#meAv').innerHTML=av(ME);
+document.body.classList.toggle('navmini',load('otm-navmini').length>0);
+buildNav();route();
+</script>
+</body>
+</html>
