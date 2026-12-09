@@ -44,7 +44,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <h3>What stays in your browser</h3>
 <p>Display preferences (for example light or dark mode, the selected view, and items you add while trying the demo) are saved in your browser's local storage on your own device. Clearing your browser data removes them.</p>
 <h3>What a demo package reads</h3>
-<p>To time the evaluation period, an installed demo package reads the date its own package file was installed in your tenant app catalog, and records that single date as a tenant property (<code>MShapiroConnectDemo.TrialStart</code>) on the app catalog so the period is not restarted by a reinstall. It reads and writes nothing else in your tenant.</p>
+<p>To time the evaluation period, an installed demo package reads the date its own package file was installed in your tenant app catalog, and records that single date as a tenant property on the app catalog, named after the demo (for example <code>MShapiroConnectDemo.TrialStart</code>; each package lists its own property name in its app description), so the period is not restarted by a reinstall. It reads and writes nothing else in your tenant.</p>
 </section>
 
 <section id="terms">
