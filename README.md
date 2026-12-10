@@ -17,7 +17,7 @@ The evaluation runs for 12 days from the first install in your tenant, once per 
 
 ## Industry intranet demos
 
-Ten concept intranets, each with its own design. Each has a live demo and a password-protected SharePoint package that installs the same way as M. Shapiro Connect, with the same 12-day, once-per-tenant evaluation. Add each app to its own site.
+Eleven concept intranets, each with its own design. Each has a live demo and a password-protected SharePoint package that installs the same way as M. Shapiro Connect, with the same 12-day, once-per-tenant evaluation. Add each app to its own site.
 
 | Industry | Demo | Package |
 |---|---|---|
@@ -31,6 +31,7 @@ Ten concept intranets, each with its own design. Each has a live demo and a pass
 | Education | [Ateneo Loyola Schools Faculty & Research Portal](https://myvirtualpath.github.io/sharepoint-demos/ateneo/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#ateneo) |
 | Government | [DICT Digital Government Services Portal](https://myvirtualpath.github.io/sharepoint-demos/dict/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#dict) |
 | Consulting | [Accenture Engagement Hub](https://myvirtualpath.github.io/sharepoint-demos/accenture/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#accenture) |
+| Technology & automation | [OttoMate Hub](https://myvirtualpath.github.io/sharepoint-demos/ottomate-hub/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#ottomate) |
 
 All data is fictional. These are client demonstrations, not official systems of the companies shown.
 

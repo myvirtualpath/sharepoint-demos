@@ -192,8 +192,8 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <article class="demo" id="ottomate" data-industry="Technology &amp; automation">
 <a href="ottomate-hub/" class="thumb"><img src="downloads/screenshots/ottomate-home.jpg" alt="OttoMate Hub home page" loading="lazy"><span>Open live demo &rarr;</span></a>
 <div class="body"><span class="tag">Technology &amp; automation</span><h3>OttoMate Hub</h3><p>A home-site hub for an automation and IT services company: news, quick links, live tickets and client health, an Automation CoE, knowledge base, SOP center and departments.</p>
-<div class="acts"><a class="btn" href="ottomate-hub/">Live demo</a></div>
-<div class="meta">Live browser demo &middot; no package</div></div>
+<div class="acts"><button type="button" class="btn primary" data-unlock="ottomate-hub-intranet-demo.sppkg" data-name="OttoMate Hub"><img src="jr-logo-256.png" alt=""> Download</button><a class="btn" href="ottomate-hub/">Live demo</a></div>
+<div class="meta">Version 1.0.3.0 &middot; 102 KB &middot; SPFx 1.24</div></div>
 </article>
 </div>
 <p class="empty" hidden>No demos for this industry yet.</p>
@@ -227,7 +227,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
   // An out-of-date cached copy reloads itself once; the ?v= address is new to every cache, so the fresh page loads.
   fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => {
     v = v.trim();
-    if (!v || v === 'mxgzkuqw' || sessionStorage.getItem('reloaded-' + v)) return;
+    if (!v || v === 'mxgzy1mc' || sessionStorage.getItem('reloaded-' + v)) return;
     sessionStorage.setItem('reloaded-' + v, '1');
     location.replace(location.pathname + '?v=' + v + location.hash);
   }).catch(() => {});
