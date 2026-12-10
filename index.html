@@ -227,7 +227,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
   // An out-of-date cached copy reloads itself once; the ?v= address is new to every cache, so the fresh page loads.
   fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => {
     v = v.trim();
-    if (!v || v === 'mxgzy1mc' || sessionStorage.getItem('reloaded-' + v)) return;
+    if (!v || v === 'mxh007ad' || sessionStorage.getItem('reloaded-' + v)) return;
     sessionStorage.setItem('reloaded-' + v, '1');
     location.replace(location.pathname + '?v=' + v + location.hash);
   }).catch(() => {});
