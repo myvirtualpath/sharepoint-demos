@@ -51,7 +51,7 @@ a{color:#0b4f8a}
 .demo:hover .thumb img{transform:scale(1.03)}
 .demo .thumb span{position:absolute;left:12px;bottom:12px;background:rgba(0,25,53,.88);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;opacity:0;transform:translateY(4px);transition:.2s}
 .demo:hover .thumb span,.demo .thumb:focus-visible span{opacity:1;transform:none}
-.demo .body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
+.demo .body{display:flex;flex-direction:column;flex:1 1 auto;padding:16px 18px 18px}
 .demo .tag{align-self:flex-start;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8a6a22;background:#f6efdf;padding:3px 9px;border-radius:999px}
 .demo h3{margin:10px 0 4px;font-size:17px;text-transform:none;letter-spacing:0;line-height:1.3}
 .demo p{margin:0 0 14px;color:var(--mu);font-size:13.5px;line-height:1.55;max-height:4.65em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -227,7 +227,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
   // An out-of-date cached copy reloads itself once; the ?v= address is new to every cache, so the fresh page loads.
   fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => {
     v = v.trim();
-    if (!v || v === 'mxgzhtrt' || sessionStorage.getItem('reloaded-' + v)) return;
+    if (!v || v === 'mxgzkuqw' || sessionStorage.getItem('reloaded-' + v)) return;
     sessionStorage.setItem('reloaded-' + v, '1');
     location.replace(location.pathname + '?v=' + v + location.hash);
   }).catch(() => {});
