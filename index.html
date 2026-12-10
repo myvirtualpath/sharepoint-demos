@@ -211,7 +211,16 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <div class="row"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Unlock &amp; download</button></div>
 </form>
 <div class="req">
-<p>No password yet? Request it by email, or ask Jeried Rosales for it over the phone.</p>
+<p>No password yet? <button type="button" class="link" data-ask>Request access</button> and you'll get it by email once approved, or ask Jeried Rosales for it over the phone.</p>
+<form class="ask" hidden>
+<label for="ask-name">Your name</label><input id="ask-name" name="fullname" autocomplete="name" maxlength="80" required>
+<label for="ask-email">Work email</label><input id="ask-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+<label for="ask-company">Company <span>(optional)</span></label><input id="ask-company" name="company" autocomplete="organization" maxlength="120">
+<input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="msg" role="status" aria-live="polite"></p>
+<div class="row"><button type="submit" class="btn primary">Send request</button></div>
+</form>
+<details class="alt"><summary>Or send your request by email</summary>
 <div class="mail" aria-label="Request the password with">
 <a data-mail="gmail" target="_blank" rel="noopener">Gmail</a>
 <a data-mail="outlook" target="_blank" rel="noopener">Outlook.com</a>
@@ -221,7 +230,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 </div>
 <p class="copy">Using another service? Send your request to <b>myvirtualpath@gmail.com</b>.
 <button type="button" data-copy="addr">Copy address</button><button type="button" data-copy="text">Copy request</button></p>
-
+</details>
 </div>
 </div></dialog>
 <script>
@@ -267,7 +276,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
       send.disabled = true; tell('Sending your request...');
       try {
         // text/plain keeps this a simple request, which Apps Script answers without a CORS preflight.
-        const res = await fetch('', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        const res = await fetch('https://script.google.com/macros/s/AKfycbzal82jmRaFPadhrnbjecbxD_TM8wDZD8ZVEpzZ6cVPeg5RDVL5KKjTG6DoXNSzCOQ/exec', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ name: f.fullname.value, email: f.email.value, company: f.company.value, website: f.website.value, pkg: cur.unlock }) });
         const r = await res.json();
         if (r.ok) {
@@ -321,7 +330,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <h3>Install any demo</h3>
 <ol>
 <li>Open the SharePoint admin center &gt; More features &gt; Apps &gt; App Catalog.</li>
-<li>Select <b>Download</b> on a demo and enter its password. No password yet? Request one by email from the download window, or ask Jeried Rosales over the phone.</li>
+<li>Select <b>Download</b> on a demo and enter its password. No password yet? Select <b>Request access</b> in the download window and you will get it by email once approved, or ask Jeried Rosales over the phone.</li>
 <li>Upload the .sppkg and select <b>Deploy</b>.</li>
 <li>On a test site, open Settings &gt; <b>Add an app</b> and add the demo (its name ends in <b>- SharePoint Intranet Demo</b>). Use one site per demo.</li>
 <li>Reload the site. The demo opens full screen.</li>
