@@ -75,12 +75,6 @@ main.wrap{padding-top:28px;padding-bottom:48px}
 #unlock .row .btn{justify-content:center;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 #unlock .row .btn:disabled{opacity:.6;cursor:progress}
 #unlock .switch{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mu)}
-#unlock .mail{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-#unlock .mail a{font-size:12.5px;font-weight:600;color:var(--navy);text-decoration:none;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#faf8f3}
-#unlock .mail a:hover{border-color:var(--navy);background:#fff}
-#unlock .copy{font-size:12.5px}
-#unlock .copy b{color:var(--tx);font-weight:600}
-#unlock .copy button{font:inherit;font-size:12px;font-weight:600;color:#0b4f8a;background:none;border:0;padding:0;margin-left:10px;cursor:pointer;text-decoration:underline}
 button.btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 #unlock .link{font:inherit;font-weight:700;color:#0b4f8a;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 #unlock .ask label{margin:12px 0 5px}#unlock .ask .sub+label{margin-top:0}#unlock .ask label span{font-weight:400;text-transform:none;letter-spacing:0}
@@ -92,8 +86,6 @@ button.btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 #unlock img.tel{display:inline-block;vertical-align:-5px;margin-left:2px}
 @media (max-width:440px){#unlock .in{padding:22px 18px 18px}#unlock .row .btn{padding:12px 8px;font-size:13.5px;white-space:nowrap}}
 #unlock .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-#unlock .alt{margin-top:14px;font-size:13px;color:var(--mu)}
-#unlock .alt summary{cursor:pointer;font-weight:600;color:var(--navy)}
 @media (max-width:640px){.filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px 18px;padding:0 24px 4px;scrollbar-width:none}.filters button{flex:none}}
 .demo .acts .btn{flex:1;justify-content:center;padding:9px 10px;white-space:nowrap}
 @media (max-width:640px){.demo .thumb{aspect-ratio:16/8}.demo p{-webkit-line-clamp:2;margin-bottom:12px}.demo .body{padding:14px 16px 16px}}
@@ -207,35 +199,25 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 
 <dialog id="unlock" aria-labelledby="unlock-title"><div class="in">
 <h2 id="unlock-title">Download</h2>
-<form class="pw">
-<p class="sub">Each demo package has its own password. Enter it to unlock the download.</p>
+<form class="ask">
+<p class="sub">Each demo package has its own password. Request it here and you'll get it by email once Jeried Rosales approves.</p>
+<label for="ask-name">Your name</label><input id="ask-name" name="fullname" autocomplete="name" maxlength="80" required>
+<label for="ask-email">Work email</label><input id="ask-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+<label for="ask-company">Company <span>(optional)</span></label><input id="ask-company" name="company" autocomplete="organization" maxlength="120">
+<input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="msg" role="status" aria-live="polite"></p>
+<div class="row"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Request access</button></div>
+<p class="switch">Already have a password? <button type="button" class="link" data-view="pw">Enter it</button>. Questions? Call Jeried Rosales at
+<button type="button" class="phone" data-phone title="Show phone number" aria-label="Show phone number"><span aria-hidden="true">+63 900 000 0000</span></button></p>
+</form>
+<form class="pw" hidden>
+<p class="sub">Enter the password you received to unlock the download.</p>
 <label for="unlock-pw">Password</label>
 <input id="unlock-pw" name="pw" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required>
 <p class="msg" role="status" aria-live="polite"></p>
 <div class="row"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Unlock &amp; download</button></div>
 <p class="switch">No password yet? <button type="button" class="link" data-view="ask">Request access</button>, or call Jeried Rosales at
 <button type="button" class="phone" data-phone title="Show phone number" aria-label="Show phone number"><span aria-hidden="true">+63 900 000 0000</span></button></p>
-</form>
-<form class="ask" hidden>
-<p class="sub">You'll get the password by email once Jeried Rosales approves your request.</p>
-<label for="ask-name">Your name</label><input id="ask-name" name="fullname" autocomplete="name" maxlength="80" required>
-<label for="ask-email">Work email</label><input id="ask-email" name="email" type="email" autocomplete="email" maxlength="120" required>
-<label for="ask-company">Company <span>(optional)</span></label><input id="ask-company" name="company" autocomplete="organization" maxlength="120">
-<input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-<p class="msg" role="status" aria-live="polite"></p>
-<div class="row"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Send request</button></div>
-<details class="alt"><summary>Or send your request by email</summary>
-<div class="mail" aria-label="Request the password with">
-<a data-mail="gmail" target="_blank" rel="noopener">Gmail</a>
-<a data-mail="outlook" target="_blank" rel="noopener">Outlook.com</a>
-<a data-mail="office" target="_blank" rel="noopener">Outlook (work or school)</a>
-<a data-mail="yahoo" target="_blank" rel="noopener">Yahoo Mail</a>
-<a data-mail="app">Email app</a>
-</div>
-<p class="copy">Using another service? Send your request to <b>myvirtualpath@gmail.com</b>.
-<button type="button" data-copy="addr">Copy address</button><button type="button" data-copy="text">Copy request</button></p>
-</details>
-<p class="switch">Already have a password? <button type="button" class="link" data-view="pw">Enter it</button></p>
 </form>
 </div></dialog>
 <script>
@@ -253,27 +235,14 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
   const dlg = document.getElementById('unlock'), form = dlg.querySelector('form.pw'), input = form.pw, msg = form.querySelector('.msg');
   const ask = dlg.querySelector('form.ask'), f = ask.elements;
   const submit = form.querySelector('[type=submit]'); let cur;
-  // One view at a time keeps the window short: the password, or the access request.
+  // One view at a time keeps the window short: the access request (first), or the password.
   const view = v => { form.hidden = v !== 'pw'; ask.hidden = v !== 'ask'; (v === 'pw' ? input : f.fullname).focus(); };
   dlg.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => view(b.dataset.view)));
-  const mail = { to: 'myvirtualpath@gmail.com', su: '', body: '' };
   const say = (t, kind = '') => { msg.textContent = t; msg.className = 'msg ' + kind; };
   document.querySelectorAll('[data-unlock]').forEach(b => b.addEventListener('click', () => {
     cur = b.dataset; dlg.querySelector('h2').textContent = 'Download ' + cur.name; form.reset(); say('');
-    mail.su = 'Password request: ' + cur.name;
-    mail.body = 'Hi Jeried,\n\nPlease send me the download password for ' + cur.name + '.\n\nName:\nCompany:\nMicrosoft 365 tenant (optional):\n\nThank you.';
-    const to = encodeURIComponent(mail.to), su = encodeURIComponent(mail.su), body = encodeURIComponent(mail.body);
-    const urls = {
-      gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + su + '&body=' + body,
-      outlook: 'https://outlook.live.com/mail/0/deeplink/compose?to=' + to + '&subject=' + su + '&body=' + body,
-      office: 'https://outlook.office.com/mail/deeplink/compose?to=' + to + '&subject=' + su + '&body=' + body,
-      yahoo: 'https://compose.mail.yahoo.com/?to=' + to + '&subject=' + su + '&body=' + body,
-      app: 'mailto:' + mail.to + '?subject=' + su + '&body=' + body,
-    };
-    dlg.querySelectorAll('[data-mail]').forEach(a => { a.href = urls[a.dataset.mail]; });
     ask.reset(); ask.querySelectorAll('input,button').forEach(x => { x.disabled = false; }); ask.querySelector('.msg').textContent = '';
-    ask.querySelector('details').open = false;
-    dlg.showModal(); view('pw');
+    dlg.showModal(); view('ask');
   }));
   // Request access: the Apps Script web app emails Jeried, who approves; the password then goes to the visitor by email.
   {
@@ -293,25 +262,19 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
             : 'Request sent. You will get the password by email at ' + f.email.value + ' once it is approved.', 'ok');
         }
         tell(r.error === 'invalid' ? 'Check your name and email address, then try again.'
-          : r.error === 'busy' ? 'Too many requests today. Please try again tomorrow, or send your request by email.'
-          : 'Your request could not be sent. Please send it by email instead.', 'err');
-      } catch { tell('Your request could not be sent. Please send it by email instead.', 'err'); }
+          : r.error === 'busy' ? 'Too many requests today. Please try again tomorrow, or call Jeried Rosales.'
+          : 'Your request could not be sent. Please try again, or call Jeried Rosales.', 'err');
+      } catch { tell('Your request could not be sent. Check your connection and try again, or call Jeried Rosales.', 'err'); }
       send.disabled = false;
     });
   }
-  // Webmail can't take a mailto: link unless the visitor has set it up, so each service gets its own compose link.
-  dlg.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-    const text = b.dataset.copy === 'addr' ? mail.to : 'To: ' + mail.to + '\nSubject: ' + mail.su + '\n\n' + mail.body;
-    const label = b.textContent;
-    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
-    catch { window.prompt('Copy this text:', text); return; }
-    setTimeout(() => { b.textContent = label; }, 1800);
-  }));
   // The phone number exists only as an image (assets/c.png), loaded on click, so crawlers never see it as text.
   dlg.querySelectorAll('[data-phone]').forEach(b => b.addEventListener('click', () => {
-    const img = new Image(116, 20);
-    img.src = 'assets/c.png'; img.className = 'tel'; img.alt = 'Phone number of Jeried Rosales';
-    b.replaceWith(img);
+    dlg.querySelectorAll('[data-phone]').forEach(p => {
+      const img = new Image(116, 20);
+      img.src = 'assets/c.png'; img.className = 'tel'; img.alt = 'Phone number of Jeried Rosales';
+      p.replaceWith(img);
+    });
   }));
   dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
   form.addEventListener('submit', async e => {
@@ -344,7 +307,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <h3>Install any demo</h3>
 <ol>
 <li>Open the SharePoint admin center &gt; More features &gt; Apps &gt; App Catalog.</li>
-<li>Select <b>Download</b> on a demo and enter its password. No password yet? Select <b>Request access</b> in the download window and you will get it by email once approved, or ask Jeried Rosales over the phone.</li>
+<li>Select <b>Download</b> on a demo and request access. Once Jeried Rosales approves, the password arrives by email. Then select <b>Download</b> again, choose <b>Enter it</b>, and enter the password.</li>
 <li>Upload the .sppkg and select <b>Deploy</b>.</li>
 <li>On a test site, open Settings &gt; <b>Add an app</b> and add the demo (its name ends in <b>- SharePoint Intranet Demo</b>). Use one site per demo.</li>
 <li>Reload the site. The demo opens full screen.</li>
