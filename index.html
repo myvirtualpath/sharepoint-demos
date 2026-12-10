@@ -63,7 +63,7 @@ a{color:#0b4f8a}
 main.wrap{padding-top:28px;padding-bottom:48px}
 #unlock{border:0;border-radius:16px;padding:0;width:min(440px,calc(100vw - 32px));box-shadow:0 30px 80px rgba(0,25,53,.35);color:var(--tx)}
 #unlock::backdrop{background:rgba(0,25,53,.55);backdrop-filter:blur(2px)}
-#unlock form{padding:26px 26px 22px}
+#unlock .in{padding:26px 26px 22px}
 #unlock h2{margin:0 0 4px;font-size:19px;color:var(--navy)}
 #unlock .sub{margin:0 0 16px;color:var(--mu);font-size:13.5px}
 #unlock label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
@@ -83,6 +83,14 @@ main.wrap{padding-top:28px;padding-bottom:48px}
 #unlock .copy b{color:var(--tx);font-weight:600}
 #unlock .copy button{font:inherit;font-size:12px;font-weight:600;color:#0b4f8a;background:none;border:0;padding:0;margin-left:10px;cursor:pointer;text-decoration:underline}
 button.btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+#unlock .link{font:inherit;font-weight:700;color:#0b4f8a;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+#unlock .ask{margin-top:14px}
+#unlock .ask label{margin:10px 0 5px}#unlock .ask label span{font-weight:400;text-transform:none;letter-spacing:0}
+#unlock .ask input{font-family:inherit;font-weight:400;font-size:15px;letter-spacing:0;text-transform:none;padding:10px 12px}
+#unlock .ask input:disabled{background:#f4f4f2;color:var(--mu)}
+#unlock .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#unlock .alt{margin-top:12px}
+#unlock .alt summary{cursor:pointer;font-weight:600;color:var(--navy)}
 @media (max-width:640px){.filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px 18px;padding:0 24px 4px;scrollbar-width:none}.filters button{flex:none}}
 .demo .acts .btn{flex:1;justify-content:center;padding:9px 10px;white-space:nowrap}
 footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
@@ -193,14 +201,15 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <p class="empty" hidden>No demos for this industry yet.</p>
 </section>
 
-<dialog id="unlock" aria-labelledby="unlock-title">
-<form>
+<dialog id="unlock" aria-labelledby="unlock-title"><div class="in">
+<form class="pw">
 <h2 id="unlock-title">Download</h2>
 <p class="sub">Each demo package has its own password. Enter it to unlock the download.</p>
 <label for="unlock-pw">Password</label>
 <input id="unlock-pw" name="pw" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required>
 <p class="msg" role="status" aria-live="polite"></p>
 <div class="row"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Unlock &amp; download</button></div>
+</form>
 <div class="req">
 <p>No password yet? Request it by email, or ask Jeried Rosales for it over the phone.</p>
 <div class="mail" aria-label="Request the password with">
@@ -212,9 +221,9 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 </div>
 <p class="copy">Using another service? Send your request to <b>myvirtualpath@gmail.com</b>.
 <button type="button" data-copy="addr">Copy address</button><button type="button" data-copy="text">Copy request</button></p>
+
 </div>
-</form>
-</dialog>
+</div></dialog>
 <script>
 (() => {
   const btns = document.querySelectorAll('.filters button'), cards = document.querySelectorAll('.demo');
@@ -227,7 +236,8 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
   const m = location.hash.match(/^#industry=(.+)$/); if (m) apply(decodeURIComponent(m[1]));
 
   // Password download: the package is published only encrypted; it is decrypted here, in the browser.
-  const dlg = document.getElementById('unlock'), form = dlg.querySelector('form'), input = form.pw, msg = dlg.querySelector('.msg');
+  const dlg = document.getElementById('unlock'), form = dlg.querySelector('form.pw'), input = form.pw, msg = form.querySelector('.msg');
+  const ask = dlg.querySelector('form.ask');
   const submit = form.querySelector('[type=submit]'); let cur;
   const mail = { to: 'myvirtualpath@gmail.com', su: '', body: '' };
   const say = (t, kind = '') => { msg.textContent = t; msg.className = 'msg ' + kind; };
@@ -244,8 +254,34 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
       app: 'mailto:' + mail.to + '?subject=' + su + '&body=' + body,
     };
     dlg.querySelectorAll('[data-mail]').forEach(a => { a.href = urls[a.dataset.mail]; });
+    if (ask) { ask.reset(); ask.hidden = true; ask.querySelectorAll('input,button').forEach(x => { x.disabled = false; }); ask.querySelector('.msg').textContent = ''; }
     dlg.showModal(); input.focus();
   }));
+  // Request access: the Apps Script web app emails Jeried, who approves; the password then goes to the visitor by email.
+  if (ask) {
+    const out = ask.querySelector('.msg'), send = ask.querySelector('[type=submit]'), f = ask.elements;
+    const tell = (t, kind = '') => { out.textContent = t; out.className = 'msg ' + kind; };
+    dlg.querySelector('[data-ask]').addEventListener('click', () => { ask.hidden = false; f.fullname.focus(); });
+    ask.addEventListener('submit', async e => {
+      e.preventDefault();
+      send.disabled = true; tell('Sending your request...');
+      try {
+        // text/plain keeps this a simple request, which Apps Script answers without a CORS preflight.
+        const res = await fetch('', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ name: f.fullname.value, email: f.email.value, company: f.company.value, website: f.website.value, pkg: cur.unlock }) });
+        const r = await res.json();
+        if (r.ok) {
+          ask.querySelectorAll('input,button').forEach(x => { x.disabled = true; });
+          return tell(r.duplicate ? 'You already have a request waiting for this demo. You will get an email at ' + f.email.value + ' once it is approved.'
+            : 'Request sent. You will get the password by email at ' + f.email.value + ' once it is approved.', 'ok');
+        }
+        tell(r.error === 'invalid' ? 'Check your name and email address, then try again.'
+          : r.error === 'busy' ? 'Too many requests today. Please try again tomorrow, or send your request by email.'
+          : 'Your request could not be sent. Please send it by email instead.', 'err');
+      } catch { tell('Your request could not be sent. Please send it by email instead.', 'err'); }
+      send.disabled = false;
+    });
+  }
   // Webmail can't take a mailto: link unless the visitor has set it up, so each service gets its own compose link.
   dlg.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     const text = b.dataset.copy === 'addr' ? mail.to : 'To: ' + mail.to + '\nSubject: ' + mail.su + '\n\n' + mail.body;
