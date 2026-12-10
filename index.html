@@ -74,7 +74,9 @@ main.wrap{padding-top:28px;padding-bottom:48px}
 #unlock .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #unlock .row .btn{justify-content:center;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 #unlock .row .btn:disabled{opacity:.6;cursor:progress}
-#unlock .switch{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mu)}
+#unlock .switch{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mu);text-align:center;line-height:1.7}
+#unlock .switch>span{display:block}
+#unlock .switch b{font-weight:inherit;white-space:nowrap}
 button.btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 #unlock .link{font:inherit;font-weight:700;color:#0b4f8a;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 #unlock .ask label{margin:12px 0 5px}#unlock .ask .sub+label{margin-top:0}#unlock .ask label span{font-weight:400;text-transform:none;letter-spacing:0}
@@ -207,8 +209,8 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="msg" role="status" aria-live="polite"></p>
 <div class="row"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Request access</button></div>
-<p class="switch">Already have a password? <button type="button" class="link" data-view="pw">Enter it</button>. Questions? Call Jeried Rosales at
-<button type="button" class="phone" data-phone title="Show phone number" aria-label="Show phone number"><span aria-hidden="true">+63 900 000 0000</span></button></p>
+<p class="switch"><span>Already have a password? <button type="button" class="link" data-view="pw">Enter it</button></span>
+<span>Questions? Call Jeried at <b><button type="button" class="phone" data-phone title="Show phone number" aria-label="Show phone number"><span aria-hidden="true">+63 900 000 0000</span></button></b></span></p>
 </form>
 <form class="pw" hidden>
 <p class="sub">Enter the password you received to unlock the download.</p>
@@ -216,8 +218,8 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <input id="unlock-pw" name="pw" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required>
 <p class="msg" role="status" aria-live="polite"></p>
 <div class="row"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Unlock &amp; download</button></div>
-<p class="switch">No password yet? <button type="button" class="link" data-view="ask">Request access</button>, or call Jeried Rosales at
-<button type="button" class="phone" data-phone title="Show phone number" aria-label="Show phone number"><span aria-hidden="true">+63 900 000 0000</span></button></p>
+<p class="switch"><span>No password yet? <button type="button" class="link" data-view="ask">Request access</button></span>
+<span>Or call Jeried Rosales at <b><button type="button" class="phone" data-phone title="Show phone number" aria-label="Show phone number"><span aria-hidden="true">+63 900 000 0000</span></button></b></span></p>
 </form>
 </div></dialog>
 <script>
