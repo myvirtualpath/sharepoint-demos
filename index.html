@@ -255,7 +255,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
       send.disabled = true; tell('Sending your request...');
       try {
         // text/plain keeps this a simple request, which Apps Script answers without a CORS preflight.
-        const res = await fetch('https://script.google.com/macros/s/AKfycbzal82jmRaFPadhrnbjecbxD_TM8wDZD8ZVEpzZ6cVPeg5RDVL5KKjTG6DoXNSzCOQ/exec', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        const res = await fetch('https://script.google.com/macros/s/AKfycbyrcTs0kYc0yDsmx3NGCHmsj_kdAIMvxyDfAhtLrQKteHWmC8BMaD987JjcNfaALW-F/exec', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ name: f.fullname.value, email: f.email.value, company: f.company.value, website: f.website.value, pkg: cur.unlock }) });
         const r = await res.json();
         if (r.ok) {
