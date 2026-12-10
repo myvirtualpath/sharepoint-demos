@@ -75,6 +75,13 @@ main.wrap{padding-top:28px;padding-bottom:48px}
 #unlock .row .btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 #unlock .row .btn:disabled{opacity:.6;cursor:progress}
 #unlock .req{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mu)}
+#unlock .req p{margin:0}
+#unlock .mail{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#unlock .mail a{font-size:12.5px;font-weight:600;color:var(--navy);text-decoration:none;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#faf8f3}
+#unlock .mail a:hover{border-color:var(--navy);background:#fff}
+#unlock .copy{font-size:12.5px}
+#unlock .copy b{color:var(--tx);font-weight:600}
+#unlock .copy button{font:inherit;font-size:12px;font-weight:600;color:#0b4f8a;background:none;border:0;padding:0;margin-left:10px;cursor:pointer;text-decoration:underline}
 button.btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 @media (max-width:640px){.filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px 18px;padding:0 24px 4px;scrollbar-width:none}.filters button{flex:none}}
 .demo .acts .btn{flex:1;justify-content:center;padding:9px 10px;white-space:nowrap}
@@ -194,7 +201,18 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <input id="unlock-pw" name="pw" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required>
 <p class="msg" role="status" aria-live="polite"></p>
 <div class="row"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Unlock &amp; download</button></div>
-<p class="req">No password yet? <a href="#">Request it by email</a>, or ask Jeried Rosales for it over the phone.</p>
+<div class="req">
+<p>No password yet? Request it by email, or ask Jeried Rosales for it over the phone.</p>
+<div class="mail" aria-label="Request the password with">
+<a data-mail="gmail" target="_blank" rel="noopener">Gmail</a>
+<a data-mail="outlook" target="_blank" rel="noopener">Outlook.com</a>
+<a data-mail="office" target="_blank" rel="noopener">Outlook (work or school)</a>
+<a data-mail="yahoo" target="_blank" rel="noopener">Yahoo Mail</a>
+<a data-mail="app">Email app</a>
+</div>
+<p class="copy">Using another service? Send your request to <b>myvirtualpath@gmail.com</b>.
+<button type="button" data-copy="addr">Copy address</button><button type="button" data-copy="text">Copy request</button></p>
+</div>
 </form>
 </dialog>
 <script>
@@ -211,12 +229,30 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
   // Password download: the package is published only encrypted; it is decrypted here, in the browser.
   const dlg = document.getElementById('unlock'), form = dlg.querySelector('form'), input = form.pw, msg = dlg.querySelector('.msg');
   const submit = form.querySelector('[type=submit]'); let cur;
+  const mail = { to: 'myvirtualpath@gmail.com', su: '', body: '' };
   const say = (t, kind = '') => { msg.textContent = t; msg.className = 'msg ' + kind; };
   document.querySelectorAll('[data-unlock]').forEach(b => b.addEventListener('click', () => {
     cur = b.dataset; dlg.querySelector('h2').textContent = 'Download ' + cur.name; form.reset(); say('');
-    dlg.querySelector('.req a').href = 'mailto:myvirtualpath@gmail.com?subject=' + encodeURIComponent('Password request: ' + cur.name)
-      + '&body=' + encodeURIComponent('Hi Jeried,\n\nPlease send me the download password for ' + cur.name + '.\n\nName:\nCompany:\nMicrosoft 365 tenant (optional):\n\nThank you.');
+    mail.su = 'Password request: ' + cur.name;
+    mail.body = 'Hi Jeried,\n\nPlease send me the download password for ' + cur.name + '.\n\nName:\nCompany:\nMicrosoft 365 tenant (optional):\n\nThank you.';
+    const to = encodeURIComponent(mail.to), su = encodeURIComponent(mail.su), body = encodeURIComponent(mail.body);
+    const urls = {
+      gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + su + '&body=' + body,
+      outlook: 'https://outlook.live.com/mail/0/deeplink/compose?to=' + to + '&subject=' + su + '&body=' + body,
+      office: 'https://outlook.office.com/mail/deeplink/compose?to=' + to + '&subject=' + su + '&body=' + body,
+      yahoo: 'https://compose.mail.yahoo.com/?to=' + to + '&subject=' + su + '&body=' + body,
+      app: 'mailto:' + mail.to + '?subject=' + su + '&body=' + body,
+    };
+    dlg.querySelectorAll('[data-mail]').forEach(a => { a.href = urls[a.dataset.mail]; });
     dlg.showModal(); input.focus();
+  }));
+  // Webmail can't take a mailto: link unless the visitor has set it up, so each service gets its own compose link.
+  dlg.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const text = b.dataset.copy === 'addr' ? mail.to : 'To: ' + mail.to + '\nSubject: ' + mail.su + '\n\n' + mail.body;
+    const label = b.textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { window.prompt('Copy this text:', text); return; }
+    setTimeout(() => { b.textContent = label; }, 1800);
   }));
   dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
   form.addEventListener('submit', async e => {
