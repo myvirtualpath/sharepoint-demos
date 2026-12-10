@@ -7,7 +7,7 @@ Live demos of SharePoint intranet concepts, built as single-file pages with mock
 
 ## Run M. Shapiro Connect in your own tenant
 
-Download [mshapiro-connect-demo.sppkg](https://myvirtualpath.github.io/sharepoint-demos/downloads/mshapiro-connect-demo.sppkg) (or use the download page: https://myvirtualpath.github.io/sharepoint-demos/), then:
+Download the package from the [download page](https://myvirtualpath.github.io/sharepoint-demos/#mshapiro) (password required), then:
 
 1. Upload it to your tenant app catalog (SharePoint admin center > More features > Apps > App Catalog) and select **Deploy**.
 2. On a test communication site, open **Settings > Add an app** and add **M. Shapiro Connect - SharePoint Intranet Demo**.
@@ -17,20 +17,20 @@ The evaluation runs for 12 days from the first install in your tenant, once per 
 
 ## Industry intranet demos
 
-Ten concept intranets, each with its own design. Each has a live demo and a SharePoint package (`downloads/<name>-intranet-demo.sppkg`) that installs the same way as M. Shapiro Connect, with the same 12-day, once-per-tenant evaluation. Add each app to its own site.
+Ten concept intranets, each with its own design. Each has a live demo and a password-protected SharePoint package that installs the same way as M. Shapiro Connect, with the same 12-day, once-per-tenant evaluation. Add each app to its own site.
 
 | Industry | Demo | Package |
 |---|---|---|
-| BPO | [Concentrix OneHub](https://myvirtualpath.github.io/sharepoint-demos/concentrix/) | [concentrix-intranet-demo.sppkg](https://myvirtualpath.github.io/sharepoint-demos/downloads/concentrix-intranet-demo.sppkg) |
-| Healthcare | [SLMC Clinical & Hospital Operations Intranet](https://myvirtualpath.github.io/sharepoint-demos/stlukes/) | [stlukes-intranet-demo.sppkg](https://myvirtualpath.github.io/sharepoint-demos/downloads/stlukes-intranet-demo.sppkg) |
-| Legal | [Baker McKenzie M&A Practice Hub](https://myvirtualpath.github.io/sharepoint-demos/baker/) | [baker-intranet-demo.sppkg](https://myvirtualpath.github.io/sharepoint-demos/downloads/baker-intranet-demo.sppkg) |
-| Banking | [BDO Branch Operations & Credit Compliance Portal](https://myvirtualpath.github.io/sharepoint-demos/bdo/) | [bdo-intranet-demo.sppkg](https://myvirtualpath.github.io/sharepoint-demos/downloads/bdo-intranet-demo.sppkg) |
-| Construction | [DMCI Engineering & Site Project Control Hub](https://myvirtualpath.github.io/sharepoint-demos/dmci/) | [dmci-intranet-demo.sppkg](https://myvirtualpath.github.io/sharepoint-demos/downloads/dmci-intranet-demo.sppkg) |
-| Manufacturing | [San Miguel Manufacturing & Supply Chain Operations Hub](https://myvirtualpath.github.io/sharepoint-demos/sanmiguel/) | [sanmiguel-intranet-demo.sppkg](https://myvirtualpath.github.io/sharepoint-demos/downloads/sanmiguel-intranet-demo.sppkg) |
-| Retail | [SM Retail Store Operations Hub](https://myvirtualpath.github.io/sharepoint-demos/smretail/) | [smretail-intranet-demo.sppkg](https://myvirtualpath.github.io/sharepoint-demos/downloads/smretail-intranet-demo.sppkg) |
-| Education | [Ateneo Loyola Schools Faculty & Research Portal](https://myvirtualpath.github.io/sharepoint-demos/ateneo/) | [ateneo-intranet-demo.sppkg](https://myvirtualpath.github.io/sharepoint-demos/downloads/ateneo-intranet-demo.sppkg) |
-| Government | [DICT Digital Government Services Portal](https://myvirtualpath.github.io/sharepoint-demos/dict/) | [dict-intranet-demo.sppkg](https://myvirtualpath.github.io/sharepoint-demos/downloads/dict-intranet-demo.sppkg) |
-| Consulting | [Accenture Engagement Hub](https://myvirtualpath.github.io/sharepoint-demos/accenture/) | [accenture-intranet-demo.sppkg](https://myvirtualpath.github.io/sharepoint-demos/downloads/accenture-intranet-demo.sppkg) |
+| BPO | [Concentrix OneHub](https://myvirtualpath.github.io/sharepoint-demos/concentrix/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#concentrix) |
+| Healthcare | [SLMC Clinical & Hospital Operations Intranet](https://myvirtualpath.github.io/sharepoint-demos/stlukes/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#stlukes) |
+| Legal | [Baker McKenzie M&A Practice Hub](https://myvirtualpath.github.io/sharepoint-demos/baker/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#baker) |
+| Banking | [BDO Branch Operations & Credit Compliance Portal](https://myvirtualpath.github.io/sharepoint-demos/bdo/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#bdo) |
+| Construction | [DMCI Engineering & Site Project Control Hub](https://myvirtualpath.github.io/sharepoint-demos/dmci/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#dmci) |
+| Manufacturing | [San Miguel Manufacturing & Supply Chain Operations Hub](https://myvirtualpath.github.io/sharepoint-demos/sanmiguel/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#sanmiguel) |
+| Retail | [SM Retail Store Operations Hub](https://myvirtualpath.github.io/sharepoint-demos/smretail/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#smretail) |
+| Education | [Ateneo Loyola Schools Faculty & Research Portal](https://myvirtualpath.github.io/sharepoint-demos/ateneo/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#ateneo) |
+| Government | [DICT Digital Government Services Portal](https://myvirtualpath.github.io/sharepoint-demos/dict/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#dict) |
+| Consulting | [Accenture Engagement Hub](https://myvirtualpath.github.io/sharepoint-demos/accenture/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#accenture) |
 
 All data is fictional. These are client demonstrations, not official systems of the companies shown.
 

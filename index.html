@@ -61,6 +61,21 @@ a{color:#0b4f8a}
 .demo .meta{margin-top:10px;font-size:12px}
 .empty{color:var(--mu);text-align:center;padding:24px}
 main.wrap{padding-top:28px;padding-bottom:48px}
+#unlock{border:0;border-radius:16px;padding:0;width:min(440px,calc(100vw - 32px));box-shadow:0 30px 80px rgba(0,25,53,.35);color:var(--tx)}
+#unlock::backdrop{background:rgba(0,25,53,.55);backdrop-filter:blur(2px)}
+#unlock form{padding:26px 26px 22px}
+#unlock h2{margin:0 0 4px;font-size:19px;color:var(--navy)}
+#unlock .sub{margin:0 0 16px;color:var(--mu);font-size:13.5px}
+#unlock label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+#unlock input{width:100%;font:600 16px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.08em;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-transform:uppercase}
+#unlock input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+#unlock .msg{min-height:20px;margin:10px 0 4px;font-size:13px;color:var(--mu)}
+#unlock .msg.err{color:#b42318}#unlock .msg.ok{color:#067647}
+#unlock .row{display:flex;justify-content:flex-end;gap:10px}
+#unlock .row .btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+#unlock .row .btn:disabled{opacity:.6;cursor:progress}
+#unlock .req{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mu)}
+button.btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 @media (max-width:640px){.filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px 18px;padding:0 24px 4px;scrollbar-width:none}.filters button{flex:none}}
 .demo .acts .btn{flex:1;justify-content:center;padding:9px 10px;white-space:nowrap}
 footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
@@ -98,67 +113,67 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <article class="demo" id="mshapiro" data-industry="Real estate">
 <a href="mshapiro-hub/" class="thumb"><img src="downloads/screenshots/screenshot-1-home.jpg" alt="M. Shapiro Connect home page" loading="lazy"><span>Open live demo &rarr;</span></a>
 <div class="body"><span class="tag">Real estate</span><h3>M. Shapiro Connect</h3><p>For a multi-state real estate operator: property operations, maintenance, vendors, approvals, SOPs, onboarding and an executive dashboard, with employee, executive and manager views.</p>
-<div class="acts"><a class="btn primary" href="downloads/mshapiro-connect-demo.sppkg" download><img src="jr-logo-256.png" alt=""> Download</a><a class="btn" href="mshapiro-hub/">Live demo</a></div>
+<div class="acts"><button type="button" class="btn primary" data-unlock="mshapiro-connect-demo.sppkg" data-name="M. Shapiro Connect"><img src="jr-logo-256.png" alt=""> Download</button><a class="btn" href="mshapiro-hub/">Live demo</a></div>
 <div class="meta">Version 1.0.3.0 &middot; 867 KB &middot; SPFx 1.24</div></div>
 </article>
 <article class="demo" id="concentrix" data-industry="BPO &amp; customer experience">
 <a href="concentrix/" class="thumb"><img src="downloads/screenshots/concentrix/1.jpg" alt="Concentrix OneHub home page" loading="lazy"><span>Open live demo &rarr;</span></a>
 <div class="body"><span class="tag">BPO &amp; customer experience</span><h3>Concentrix OneHub</h3><p>For a global customer-experience (BPO) company: live operations ticker, news, shift schedules, SOP lookup, quality and workforce KPIs, document library, Power Automate approvals, events and leadership directory.</p>
-<div class="acts"><a class="btn primary" href="downloads/concentrix-intranet-demo.sppkg" download><img src="jr-logo-256.png" alt=""> Download</a><a class="btn" href="concentrix/">Live demo</a></div>
+<div class="acts"><button type="button" class="btn primary" data-unlock="concentrix-intranet-demo.sppkg" data-name="Concentrix OneHub"><img src="jr-logo-256.png" alt=""> Download</button><a class="btn" href="concentrix/">Live demo</a></div>
 <div class="meta">Version 1.0.3.0 &middot; 650 KB &middot; SPFx 1.24</div></div>
 </article>
 <article class="demo" id="stlukes" data-industry="Healthcare">
 <a href="stlukes/" class="thumb"><img src="downloads/screenshots/stlukes/1.jpg" alt="SLMC Clinical &amp; Hospital Operations Intranet home page" loading="lazy"><span>Open live demo &rarr;</span></a>
 <div class="body"><span class="tag">Healthcare</span><h3>SLMC Clinical &amp; Hospital Operations Intranet</h3><p>For a hospital group: clinical news, hospital status and census, on-call roster, accreditation countdown, clinical protocols library, approvals timeline and staff directory.</p>
-<div class="acts"><a class="btn primary" href="downloads/stlukes-intranet-demo.sppkg" download><img src="jr-logo-256.png" alt=""> Download</a><a class="btn" href="stlukes/">Live demo</a></div>
+<div class="acts"><button type="button" class="btn primary" data-unlock="stlukes-intranet-demo.sppkg" data-name="SLMC Clinical &amp; Hospital Operations Intranet"><img src="jr-logo-256.png" alt=""> Download</button><a class="btn" href="stlukes/">Live demo</a></div>
 <div class="meta">Version 1.0.3.0 &middot; 591 KB &middot; SPFx 1.24</div></div>
 </article>
 <article class="demo" id="baker" data-industry="Legal">
 <a href="baker/" class="thumb"><img src="downloads/screenshots/baker/1.jpg" alt="Baker McKenzie M&amp;A Practice Hub home page" loading="lazy"><span>Open live demo &rarr;</span></a>
 <div class="body"><span class="tag">Legal</span><h3>Baker McKenzie M&amp;A Practice Hub</h3><p>For a law firm M&amp;A practice: editorial news desk, matter tracker, billable-hour KPIs, conflict-check and retention approvals, matter workspace, deal calendar and partner directory.</p>
-<div class="acts"><a class="btn primary" href="downloads/baker-intranet-demo.sppkg" download><img src="jr-logo-256.png" alt=""> Download</a><a class="btn" href="baker/">Live demo</a></div>
+<div class="acts"><button type="button" class="btn primary" data-unlock="baker-intranet-demo.sppkg" data-name="Baker McKenzie M&amp;A Practice Hub"><img src="jr-logo-256.png" alt=""> Download</button><a class="btn" href="baker/">Live demo</a></div>
 <div class="meta">Version 1.0.3.0 &middot; 577 KB &middot; SPFx 1.24</div></div>
 </article>
 <article class="demo" id="bdo" data-industry="Banking">
 <a href="bdo/" class="thumb"><img src="downloads/screenshots/bdo/1.jpg" alt="BDO Branch Operations &amp; Credit Compliance Portal home page" loading="lazy"><span>Open live demo &rarr;</span></a>
 <div class="body"><span class="tag">Banking</span><h3>BDO Branch Operations &amp; Credit Compliance Portal</h3><p>For a universal bank: treasury FX strip, regulatory advisories, loan-waiver and high-value wire approvals, compliance library, area dashboard and audit readiness.</p>
-<div class="acts"><a class="btn primary" href="downloads/bdo-intranet-demo.sppkg" download><img src="jr-logo-256.png" alt=""> Download</a><a class="btn" href="bdo/">Live demo</a></div>
+<div class="acts"><button type="button" class="btn primary" data-unlock="bdo-intranet-demo.sppkg" data-name="BDO Branch Operations &amp; Credit Compliance Portal"><img src="jr-logo-256.png" alt=""> Download</button><a class="btn" href="bdo/">Live demo</a></div>
 <div class="meta">Version 1.0.3.0 &middot; 643 KB &middot; SPFx 1.24</div></div>
 </article>
 <article class="demo" id="dmci" data-industry="Construction">
 <a href="dmci/" class="thumb"><img src="downloads/screenshots/dmci/1.jpg" alt="DMCI Engineering &amp; Site Project Control Hub home page" loading="lazy"><span>Open live demo &rarr;</span></a>
 <div class="body"><span class="tag">Construction</span><h3>DMCI Engineering &amp; Site Project Control Hub</h3><p>For a construction company: project selector, safety counter, site conditions, critical-path schedule, drawings register, submittals and permits, and S-curve analytics.</p>
-<div class="acts"><a class="btn primary" href="downloads/dmci-intranet-demo.sppkg" download><img src="jr-logo-256.png" alt=""> Download</a><a class="btn" href="dmci/">Live demo</a></div>
+<div class="acts"><button type="button" class="btn primary" data-unlock="dmci-intranet-demo.sppkg" data-name="DMCI Engineering &amp; Site Project Control Hub"><img src="jr-logo-256.png" alt=""> Download</button><a class="btn" href="dmci/">Live demo</a></div>
 <div class="meta">Version 1.0.3.0 &middot; 655 KB &middot; SPFx 1.24</div></div>
 </article>
 <article class="demo" id="sanmiguel" data-industry="Manufacturing">
 <a href="sanmiguel/" class="thumb"><img src="downloads/screenshots/sanmiguel/1.jpg" alt="San Miguel Manufacturing &amp; Supply Chain Operations Hub home page" loading="lazy"><span>Open live demo &rarr;</span></a>
 <div class="body"><span class="tag">Manufacturing</span><h3>San Miguel Manufacturing &amp; Supply Chain Operations Hub</h3><p>For a food and beverage manufacturer: live line OEE, cold-chain fleet tracking, batch release and work-order approvals, controlled SOPs and plant analytics.</p>
-<div class="acts"><a class="btn primary" href="downloads/sanmiguel-intranet-demo.sppkg" download><img src="jr-logo-256.png" alt=""> Download</a><a class="btn" href="sanmiguel/">Live demo</a></div>
+<div class="acts"><button type="button" class="btn primary" data-unlock="sanmiguel-intranet-demo.sppkg" data-name="San Miguel Manufacturing &amp; Supply Chain Operations Hub"><img src="jr-logo-256.png" alt=""> Download</button><a class="btn" href="sanmiguel/">Live demo</a></div>
 <div class="meta">Version 1.0.3.0 &middot; 595 KB &middot; SPFx 1.24</div></div>
 </article>
 <article class="demo" id="smretail" data-industry="Retail">
 <a href="smretail/" class="thumb"><img src="downloads/screenshots/smretail/1.jpg" alt="SM Retail Store Operations Hub home page" loading="lazy"><span>Open live demo &rarr;</span></a>
 <div class="body"><span class="tag">Retail</span><h3>SM Retail Store Operations Hub</h3><p>For a department store chain: campaign news, sale countdown, branch sales leaderboard, price-override and stock-transfer approvals, store documents and sales dashboard.</p>
-<div class="acts"><a class="btn primary" href="downloads/smretail-intranet-demo.sppkg" download><img src="jr-logo-256.png" alt=""> Download</a><a class="btn" href="smretail/">Live demo</a></div>
+<div class="acts"><button type="button" class="btn primary" data-unlock="smretail-intranet-demo.sppkg" data-name="SM Retail Store Operations Hub"><img src="jr-logo-256.png" alt=""> Download</button><a class="btn" href="smretail/">Live demo</a></div>
 <div class="meta">Version 1.0.3.0 &middot; 625 KB &middot; SPFx 1.24</div></div>
 </article>
 <article class="demo" id="ateneo" data-industry="Education">
 <a href="ateneo/" class="thumb"><img src="downloads/screenshots/ateneo/1.jpg" alt="Ateneo Loyola Schools Faculty &amp; Research Portal home page" loading="lazy"><span>Open live demo &rarr;</span></a>
 <div class="body"><span class="tag">Education</span><h3>Ateneo Loyola Schools Faculty &amp; Research Portal</h3><p>For a university: academic news, academic calendar, research grants pipeline, grade-change and grant endorsements, faculty documents and research dashboard.</p>
-<div class="acts"><a class="btn primary" href="downloads/ateneo-intranet-demo.sppkg" download><img src="jr-logo-256.png" alt=""> Download</a><a class="btn" href="ateneo/">Live demo</a></div>
+<div class="acts"><button type="button" class="btn primary" data-unlock="ateneo-intranet-demo.sppkg" data-name="Ateneo Loyola Schools Faculty &amp; Research Portal"><img src="jr-logo-256.png" alt=""> Download</button><a class="btn" href="ateneo/">Live demo</a></div>
 <div class="meta">Version 1.0.3.0 &middot; 548 KB &middot; SPFx 1.24</div></div>
 </article>
 <article class="demo" id="dict" data-industry="Government">
 <a href="dict/" class="thumb"><img src="downloads/screenshots/dict/1.jpg" alt="DICT Digital Government Services Portal home page" loading="lazy"><span>Open live demo &rarr;</span></a>
 <div class="body"><span class="tag">Government</span><h3>DICT Digital Government Services Portal</h3><p>For a government department: GovPH banner with accessibility controls, regional rollout tracker, issuances library, project clearances and incident reports, and regional dashboard.</p>
-<div class="acts"><a class="btn primary" href="downloads/dict-intranet-demo.sppkg" download><img src="jr-logo-256.png" alt=""> Download</a><a class="btn" href="dict/">Live demo</a></div>
+<div class="acts"><button type="button" class="btn primary" data-unlock="dict-intranet-demo.sppkg" data-name="DICT Digital Government Services Portal"><img src="jr-logo-256.png" alt=""> Download</button><a class="btn" href="dict/">Live demo</a></div>
 <div class="meta">Version 1.0.3.0 &middot; 616 KB &middot; SPFx 1.24</div></div>
 </article>
 <article class="demo" id="accenture" data-industry="Consulting">
 <a href="accenture/" class="thumb"><img src="downloads/screenshots/accenture/1.jpg" alt="Accenture Engagement Hub home page" loading="lazy"><span>Open live demo &rarr;</span></a>
 <div class="body"><span class="tag">Consulting</span><h3>Accenture Engagement Hub</h3><p>For a consulting firm: bold news hero, utilization and bench stats, engagement pipeline board, deal-review and staffing approvals, delivery assets and practice analytics.</p>
-<div class="acts"><a class="btn primary" href="downloads/accenture-intranet-demo.sppkg" download><img src="jr-logo-256.png" alt=""> Download</a><a class="btn" href="accenture/">Live demo</a></div>
+<div class="acts"><button type="button" class="btn primary" data-unlock="accenture-intranet-demo.sppkg" data-name="Accenture Engagement Hub"><img src="jr-logo-256.png" alt=""> Download</button><a class="btn" href="accenture/">Live demo</a></div>
 <div class="meta">Version 1.0.3.0 &middot; 572 KB &middot; SPFx 1.24</div></div>
 </article>
 <article class="demo" id="ottomate" data-industry="Technology &amp; automation">
@@ -170,6 +185,18 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 </div>
 <p class="empty" hidden>No demos for this industry yet.</p>
 </section>
+
+<dialog id="unlock" aria-labelledby="unlock-title">
+<form>
+<h2 id="unlock-title">Download</h2>
+<p class="sub">Each demo package has its own password. Enter it to unlock the download.</p>
+<label for="unlock-pw">Password</label>
+<input id="unlock-pw" name="pw" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+<p class="msg" role="status" aria-live="polite"></p>
+<div class="row"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Unlock &amp; download</button></div>
+<p class="req">No password yet? <a href="#">Request it by email</a>, or ask Jeried Rosales for it over the phone.</p>
+</form>
+</dialog>
 <script>
 (() => {
   const btns = document.querySelectorAll('.filters button'), cards = document.querySelectorAll('.demo');
@@ -180,6 +207,39 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
   };
   btns.forEach(b => b.addEventListener('click', () => { apply(b.dataset.filter); history.replaceState(null, '', b.dataset.filter ? '#industry=' + encodeURIComponent(b.dataset.filter) : location.pathname); }));
   const m = location.hash.match(/^#industry=(.+)$/); if (m) apply(decodeURIComponent(m[1]));
+
+  // Password download: the package is published only encrypted; it is decrypted here, in the browser.
+  const dlg = document.getElementById('unlock'), form = dlg.querySelector('form'), input = form.pw, msg = dlg.querySelector('.msg');
+  const submit = form.querySelector('[type=submit]'); let cur;
+  const say = (t, kind = '') => { msg.textContent = t; msg.className = 'msg ' + kind; };
+  document.querySelectorAll('[data-unlock]').forEach(b => b.addEventListener('click', () => {
+    cur = b.dataset; dlg.querySelector('h2').textContent = 'Download ' + cur.name; form.reset(); say('');
+    dlg.querySelector('.req a').href = 'mailto:myvirtualpath@gmail.com?subject=' + encodeURIComponent('Password request: ' + cur.name)
+      + '&body=' + encodeURIComponent('Hi Jeried,\n\nPlease send me the download password for ' + cur.name + '.\n\nName:\nCompany:\nMicrosoft 365 tenant (optional):\n\nThank you.');
+    dlg.showModal(); input.focus();
+  }));
+  dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const pw = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (pw.length !== 16) return say('Passwords have 16 letters and numbers, like ABCD-EFGH-JKMN-PQRS.', 'err');
+    submit.disabled = true; say('Unlocking...');
+    try {
+      const res = await fetch('downloads/' + cur.unlock + '.enc', { cache: 'no-store' });
+      if (!res.ok) throw new Error('fetch');
+      const buf = new Uint8Array(await res.arrayBuffer());
+      if (new TextDecoder().decode(buf.subarray(0, 4)) !== 'SPK1') throw new Error('format');
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: buf.subarray(4, 20), iterations: 600000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(20, 32) }, key, buf.subarray(32));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([plain], { type: 'application/octet-stream' })); a.download = cur.unlock;
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      say('Unlocked. Your download has started.', 'ok');
+    } catch (err) {
+      say(err.name === 'OperationError' ? 'That password does not match this demo. Check it and try again.' : 'The download could not be completed. Check your connection and try again.', 'err');
+    } finally { submit.disabled = false; }
+  });
 })();
 </script>
 
@@ -189,6 +249,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <h3>Install any demo</h3>
 <ol>
 <li>Open the SharePoint admin center &gt; More features &gt; Apps &gt; App Catalog.</li>
+<li>Select <b>Download</b> on a demo and enter its password. No password yet? Request one by email from the download window, or ask Jeried Rosales over the phone.</li>
 <li>Upload the .sppkg and select <b>Deploy</b>.</li>
 <li>On a test site, open Settings &gt; <b>Add an app</b> and add the demo (its name ends in <b>- SharePoint Intranet Demo</b>). Use one site per demo.</li>
 <li>Reload the site. The demo opens full screen.</li>
