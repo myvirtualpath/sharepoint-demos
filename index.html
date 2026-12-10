@@ -89,7 +89,7 @@ button.btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 #unlock .phone{font:inherit;font-weight:600;color:var(--tx);background:none;border:0;padding:0 2px;cursor:pointer;border-radius:4px}
 #unlock .phone span{filter:blur(4.5px);user-select:none;transition:filter .15s}
 #unlock .phone:hover span,#unlock .phone:focus-visible span{filter:blur(3px)}
-#unlock a.tel{font-weight:700;color:#0b4f8a;white-space:nowrap}
+#unlock img.tel{display:inline-block;vertical-align:-5px;margin-left:2px}
 @media (max-width:440px){#unlock .in{padding:22px 18px 18px}#unlock .row .btn{padding:12px 8px;font-size:13.5px;white-space:nowrap}}
 #unlock .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 #unlock .alt{margin-top:14px;font-size:13px;color:var(--mu)}
@@ -214,7 +214,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <p class="msg" role="status" aria-live="polite"></p>
 <div class="row"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Unlock &amp; download</button></div>
 <p class="switch">No password yet? <button type="button" class="link" data-view="ask">Request access</button>, or call Jeried Rosales at
-<button type="button" class="phone" data-phone="54.66.64.71.70.70.65.68.68.71.78.74.75" title="Show phone number" aria-label="Show phone number"><span aria-hidden="true">+63 900 000 0000</span></button></p>
+<button type="button" class="phone" data-phone title="Show phone number" aria-label="Show phone number"><span aria-hidden="true">+63 900 000 0000</span></button></p>
 </form>
 <form class="ask" hidden>
 <p class="sub">You'll get the password by email once Jeried Rosales approves your request.</p>
@@ -307,11 +307,11 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
     catch { window.prompt('Copy this text:', text); return; }
     setTimeout(() => { b.textContent = label; }, 1800);
   }));
+  // The phone number exists only as an image (assets/c.png), loaded on click, so crawlers never see it as text.
   dlg.querySelectorAll('[data-phone]').forEach(b => b.addEventListener('click', () => {
-    const n = b.dataset.phone.split('.').map((c, i) => String.fromCharCode(c - 11 - i)).join('');
-    const a = document.createElement('a');
-    a.href = 'tel:' + n; a.className = 'tel'; a.textContent = n.replace(/^(\+\d{2})(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4');
-    b.replaceWith(a); a.focus();
+    const img = new Image(116, 20);
+    img.src = 'assets/c.png'; img.className = 'tel'; img.alt = 'Phone number of Jeried Rosales';
+    b.replaceWith(img);
   }));
   dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
   form.addEventListener('submit', async e => {
