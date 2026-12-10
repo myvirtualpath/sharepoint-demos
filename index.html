@@ -46,8 +46,8 @@ a{color:#0b4f8a}
 .demo{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .2s,transform .2s}
 .demo:hover{box-shadow:0 14px 34px rgba(0,25,53,.12);transform:translateY(-2px)}
 .demo[hidden]{display:none}
-.demo .thumb{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#eef1f5}
-.demo .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
+.demo .thumb{position:relative;display:block;flex:none;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#eef1f5}
+.demo .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
 .demo:hover .thumb img{transform:scale(1.03)}
 .demo .thumb span{position:absolute;left:12px;bottom:12px;background:rgba(0,25,53,.88);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;opacity:0;transform:translateY(4px);transition:.2s}
 .demo:hover .thumb span,.demo .thumb:focus-visible span{opacity:1;transform:none}
@@ -71,11 +71,10 @@ main.wrap{padding-top:28px;padding-bottom:48px}
 #unlock input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
 #unlock .msg{min-height:20px;margin:10px 0 4px;font-size:13px;color:var(--mu)}
 #unlock .msg.err{color:#b42318}#unlock .msg.ok{color:#067647}
-#unlock .row{display:flex;justify-content:flex-end;gap:10px}
-#unlock .row .btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+#unlock .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#unlock .row .btn{justify-content:center;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 #unlock .row .btn:disabled{opacity:.6;cursor:progress}
-#unlock .req{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mu)}
-#unlock .req p{margin:0}
+#unlock .switch{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mu)}
 #unlock .mail{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 #unlock .mail a{font-size:12.5px;font-weight:600;color:var(--navy);text-decoration:none;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#faf8f3}
 #unlock .mail a:hover{border-color:var(--navy);background:#fff}
@@ -84,15 +83,20 @@ main.wrap{padding-top:28px;padding-bottom:48px}
 #unlock .copy button{font:inherit;font-size:12px;font-weight:600;color:#0b4f8a;background:none;border:0;padding:0;margin-left:10px;cursor:pointer;text-decoration:underline}
 button.btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 #unlock .link{font:inherit;font-weight:700;color:#0b4f8a;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
-#unlock .ask{margin-top:14px}
-#unlock .ask label{margin:10px 0 5px}#unlock .ask label span{font-weight:400;text-transform:none;letter-spacing:0}
+#unlock .ask label{margin:12px 0 5px}#unlock .ask .sub+label{margin-top:0}#unlock .ask label span{font-weight:400;text-transform:none;letter-spacing:0}
 #unlock .ask input{font-family:inherit;font-weight:400;font-size:15px;letter-spacing:0;text-transform:none;padding:10px 12px}
 #unlock .ask input:disabled{background:#f4f4f2;color:var(--mu)}
+#unlock .phone{font:inherit;font-weight:600;color:var(--tx);background:none;border:0;padding:0 2px;cursor:pointer;border-radius:4px}
+#unlock .phone span{filter:blur(4.5px);user-select:none;transition:filter .15s}
+#unlock .phone:hover span,#unlock .phone:focus-visible span{filter:blur(3px)}
+#unlock a.tel{font-weight:700;color:#0b4f8a;white-space:nowrap}
+@media (max-width:440px){#unlock .in{padding:22px 18px 18px}#unlock .row .btn{padding:12px 8px;font-size:13.5px;white-space:nowrap}}
 #unlock .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-#unlock .alt{margin-top:12px}
+#unlock .alt{margin-top:14px;font-size:13px;color:var(--mu)}
 #unlock .alt summary{cursor:pointer;font-weight:600;color:var(--navy)}
 @media (max-width:640px){.filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px 18px;padding:0 24px 4px;scrollbar-width:none}.filters button{flex:none}}
 .demo .acts .btn{flex:1;justify-content:center;padding:9px 10px;white-space:nowrap}
+@media (max-width:640px){.demo .thumb{aspect-ratio:16/8}.demo p{-webkit-line-clamp:2;margin-bottom:12px}.demo .body{padding:14px 16px 16px}}
 footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 </style>
 </head>
@@ -202,24 +206,24 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 </section>
 
 <dialog id="unlock" aria-labelledby="unlock-title"><div class="in">
-<form class="pw">
 <h2 id="unlock-title">Download</h2>
+<form class="pw">
 <p class="sub">Each demo package has its own password. Enter it to unlock the download.</p>
 <label for="unlock-pw">Password</label>
 <input id="unlock-pw" name="pw" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required>
 <p class="msg" role="status" aria-live="polite"></p>
 <div class="row"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Unlock &amp; download</button></div>
+<p class="switch">No password yet? <button type="button" class="link" data-view="ask">Request access</button>, or call Jeried Rosales at
+<button type="button" class="phone" data-phone="54.66.64.71.70.70.65.68.68.71.78.74.75" title="Show phone number" aria-label="Show phone number"><span aria-hidden="true">+63 900 000 0000</span></button></p>
 </form>
-<div class="req">
-<p>No password yet? <button type="button" class="link" data-ask>Request access</button> and you'll get it by email once approved, or ask Jeried Rosales for it over the phone.</p>
 <form class="ask" hidden>
+<p class="sub">You'll get the password by email once Jeried Rosales approves your request.</p>
 <label for="ask-name">Your name</label><input id="ask-name" name="fullname" autocomplete="name" maxlength="80" required>
 <label for="ask-email">Work email</label><input id="ask-email" name="email" type="email" autocomplete="email" maxlength="120" required>
 <label for="ask-company">Company <span>(optional)</span></label><input id="ask-company" name="company" autocomplete="organization" maxlength="120">
 <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="msg" role="status" aria-live="polite"></p>
-<div class="row"><button type="submit" class="btn primary">Send request</button></div>
-</form>
+<div class="row"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Send request</button></div>
 <details class="alt"><summary>Or send your request by email</summary>
 <div class="mail" aria-label="Request the password with">
 <a data-mail="gmail" target="_blank" rel="noopener">Gmail</a>
@@ -231,7 +235,8 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <p class="copy">Using another service? Send your request to <b>myvirtualpath@gmail.com</b>.
 <button type="button" data-copy="addr">Copy address</button><button type="button" data-copy="text">Copy request</button></p>
 </details>
-</div>
+<p class="switch">Already have a password? <button type="button" class="link" data-view="pw">Enter it</button></p>
+</form>
 </div></dialog>
 <script>
 (() => {
@@ -246,8 +251,11 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 
   // Password download: the package is published only encrypted; it is decrypted here, in the browser.
   const dlg = document.getElementById('unlock'), form = dlg.querySelector('form.pw'), input = form.pw, msg = form.querySelector('.msg');
-  const ask = dlg.querySelector('form.ask');
+  const ask = dlg.querySelector('form.ask'), f = ask.elements;
   const submit = form.querySelector('[type=submit]'); let cur;
+  // One view at a time keeps the window short: the password, or the access request.
+  const view = v => { form.hidden = v !== 'pw'; ask.hidden = v !== 'ask'; (v === 'pw' ? input : f.fullname).focus(); };
+  dlg.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => view(b.dataset.view)));
   const mail = { to: 'myvirtualpath@gmail.com', su: '', body: '' };
   const say = (t, kind = '') => { msg.textContent = t; msg.className = 'msg ' + kind; };
   document.querySelectorAll('[data-unlock]').forEach(b => b.addEventListener('click', () => {
@@ -263,14 +271,14 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
       app: 'mailto:' + mail.to + '?subject=' + su + '&body=' + body,
     };
     dlg.querySelectorAll('[data-mail]').forEach(a => { a.href = urls[a.dataset.mail]; });
-    if (ask) { ask.reset(); ask.hidden = true; ask.querySelectorAll('input,button').forEach(x => { x.disabled = false; }); ask.querySelector('.msg').textContent = ''; }
-    dlg.showModal(); input.focus();
+    ask.reset(); ask.querySelectorAll('input,button').forEach(x => { x.disabled = false; }); ask.querySelector('.msg').textContent = '';
+    ask.querySelector('details').open = false;
+    dlg.showModal(); view('pw');
   }));
   // Request access: the Apps Script web app emails Jeried, who approves; the password then goes to the visitor by email.
-  if (ask) {
-    const out = ask.querySelector('.msg'), send = ask.querySelector('[type=submit]'), f = ask.elements;
+  {
+    const out = ask.querySelector('.msg'), send = ask.querySelector('[type=submit]');
     const tell = (t, kind = '') => { out.textContent = t; out.className = 'msg ' + kind; };
-    dlg.querySelector('[data-ask]').addEventListener('click', () => { ask.hidden = false; f.fullname.focus(); });
     ask.addEventListener('submit', async e => {
       e.preventDefault();
       send.disabled = true; tell('Sending your request...');
@@ -280,7 +288,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
           body: JSON.stringify({ name: f.fullname.value, email: f.email.value, company: f.company.value, website: f.website.value, pkg: cur.unlock }) });
         const r = await res.json();
         if (r.ok) {
-          ask.querySelectorAll('input,button').forEach(x => { x.disabled = true; });
+          ask.querySelectorAll('input,[type=submit]').forEach(x => { x.disabled = true; });
           return tell(r.duplicate ? 'You already have a request waiting for this demo. You will get an email at ' + f.email.value + ' once it is approved.'
             : 'Request sent. You will get the password by email at ' + f.email.value + ' once it is approved.', 'ok');
         }
@@ -299,7 +307,13 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
     catch { window.prompt('Copy this text:', text); return; }
     setTimeout(() => { b.textContent = label; }, 1800);
   }));
-  dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  dlg.querySelectorAll('[data-phone]').forEach(b => b.addEventListener('click', () => {
+    const n = b.dataset.phone.split('.').map((c, i) => String.fromCharCode(c - 11 - i)).join('');
+    const a = document.createElement('a');
+    a.href = 'tel:' + n; a.className = 'tel'; a.textContent = n.replace(/^(\+\d{2})(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4');
+    b.replaceWith(a); a.focus();
+  }));
+  dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const pw = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -316,7 +330,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([plain], { type: 'application/octet-stream' })); a.download = cur.unlock;
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-      say('Unlocked. Your download has started.', 'ok');
+      dlg.close();
     } catch (err) {
       say(err.name === 'OperationError' ? 'That password does not match this demo. Check it and try again.' : 'The download could not be completed. Check your connection and try again.', 'err');
     } finally { submit.disabled = false; }
