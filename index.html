@@ -46,7 +46,7 @@ a{color:#0b4f8a}
 .demo{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .2s,transform .2s}
 .demo:hover{box-shadow:0 14px 34px rgba(0,25,53,.12);transform:translateY(-2px)}
 .demo[hidden]{display:none}
-.demo .thumb{position:relative;display:block;flex:none;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#eef1f5}
+.demo .thumb{position:relative;display:block;flex:none;aspect-ratio:16/10;contain:strict;overflow:hidden;border-bottom:1px solid var(--line);background:#eef1f5}
 .demo .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
 .demo:hover .thumb img{transform:scale(1.03)}
 .demo .thumb span{position:absolute;left:12px;bottom:12px;background:rgba(0,25,53,.88);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;opacity:0;transform:translateY(4px);transition:.2s}
@@ -54,7 +54,7 @@ a{color:#0b4f8a}
 .demo .body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
 .demo .tag{align-self:flex-start;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8a6a22;background:#f6efdf;padding:3px 9px;border-radius:999px}
 .demo h3{margin:10px 0 4px;font-size:17px;text-transform:none;letter-spacing:0;line-height:1.3}
-.demo p{margin:0 0 14px;color:var(--mu);font-size:13.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.demo p{margin:0 0 14px;color:var(--mu);font-size:13.5px;line-height:1.55;max-height:4.65em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .demo .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .demo .acts .btn{padding:8px 14px;font-size:13px;border-radius:8px}
 .demo .acts .btn img{width:18px;height:18px}
@@ -90,7 +90,7 @@ button.btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 #unlock .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media (max-width:640px){.filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px 18px;padding:0 24px 4px;scrollbar-width:none}.filters button{flex:none}}
 .demo .acts .btn{flex:1;justify-content:center;padding:9px 10px;white-space:nowrap}
-@media (max-width:640px){.demo .thumb{aspect-ratio:16/8}.demo p{-webkit-line-clamp:2;margin-bottom:12px}.demo .body{padding:14px 16px 16px}}
+@media (max-width:640px){.demo .thumb{aspect-ratio:16/8}.demo p{-webkit-line-clamp:2;max-height:3.1em;margin-bottom:12px}.demo .body{padding:14px 16px 16px}}
 footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 </style>
 </head>
@@ -227,7 +227,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
   // An out-of-date cached copy reloads itself once; the ?v= address is new to every cache, so the fresh page loads.
   fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => {
     v = v.trim();
-    if (!v || v === 'mxgza2lr' || sessionStorage.getItem('reloaded-' + v)) return;
+    if (!v || v === 'mxgzhtrt' || sessionStorage.getItem('reloaded-' + v)) return;
     sessionStorage.setItem('reloaded-' + v, '1');
     location.replace(location.pathname + '?v=' + v + location.hash);
   }).catch(() => {});
