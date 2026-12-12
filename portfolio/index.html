@@ -4,423 +4,211 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jeried Rosales · Senior SharePoint Solutions Developer</title>
-<meta name="description" content="Jeried Rosales builds SharePoint intranets and business systems on the Microsoft 365 you already own. 12 live intranet demos across 11 industries.">
+<meta name="description" content="Jeried Rosales builds SharePoint intranets and business systems on the Microsoft 365 you already own. Twelve live intranet demos.">
 <link rel="icon" type="image/png" href="../favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#001935;--navy2:#0b2b4a;--gold:#c09c50;--gold2:#e2c582;--tx:#0d1f33;--mu:#556274;--line:#e6e1d6;--bg:#f4f2ed;--r:14px}
+:root{--tx:#1d1d1f;--mu:#6e6e73;--soft:#f5f5f7;--line:#d2d2d7;--link:#0066cc;--gold:#b08a3e}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;font-family:Montserrat,'Segoe UI',system-ui,sans-serif;color:var(--tx);background:var(--bg);line-height:1.65}
-a{color:inherit}
-img{max-width:100%}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:8px;z-index:99}.skip:focus{left:8px}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--tx);background:#fff;line-height:1.47;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.025em;margin:0}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(0,25,53,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(192,156,80,.35)}
-nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
-nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
-nav .brand img{width:34px;height:34px}
-nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
-nav ul a{display:block;padding:8px 12px;border-radius:8px;color:#c9d3df;text-decoration:none;font-size:13.5px;font-weight:600}
-nav ul a:hover,nav ul a[aria-current="true"]{color:#fff;background:rgba(255,255,255,.08)}
-nav ul a[aria-current="true"]{box-shadow:inset 0 -2px 0 var(--gold)}
-nav .cta{padding:8px 16px;border-radius:9px;background:var(--gold);color:#1a1205;font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
-@media (max-width:860px){nav ul{display:none}nav .cta{margin-left:auto}}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+nav .wrap{display:flex;align-items:center;height:48px;gap:28px;font-size:12.5px}
+nav .brand{display:flex;align-items:center;gap:8px;color:var(--tx);font-weight:600;margin-right:auto}
+nav .brand img{width:22px;height:22px}
+nav a{color:var(--tx);opacity:.8}
+nav a:hover{opacity:1;text-decoration:none}
+@media (max-width:640px){nav .hide{display:none}}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font:inherit;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--navy);color:var(--navy);background:#fff;cursor:pointer;transition:filter .15s,transform .15s}
-.btn:hover{filter:brightness(.95);transform:translateY(-1px)}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1205}
-.btn.ghost{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+/* shared */
+section{padding:110px 0}
+.soft{background:var(--soft)}
+.center{text-align:center}
+.eyebrow{font-size:17px;font-weight:600;color:var(--gold);margin:0 0 6px}
+.big{font-size:clamp(40px,7vw,80px);font-weight:700;line-height:1.05}
+.h2{font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1.07}
+.lede{font-size:clamp(19px,2.2vw,24px);color:var(--mu);line-height:1.4;max-width:680px;margin:18px auto 0}
+.links{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-top:26px;font-size:19px}
+.links a::after,.more::after{content:" ›"}
+.pill{display:inline-block;background:var(--link);color:#fff;padding:11px 22px;border-radius:980px;font-size:17px}
+.pill:hover{background:#0077ed;text-decoration:none}
 
 /* hero */
-.hero{background:radial-gradient(ellipse at 20% 0%,#123a63 0,var(--navy2) 35%,var(--navy) 75%);color:#fff;padding:64px 0 0;overflow:hidden;border-bottom:3px solid var(--gold)}
-.hero .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
-.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;font-size:12px}
-.hero h1{margin:10px 0 6px;font-size:clamp(36px,5vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.01em}
-.hero .role{font-size:clamp(16px,1.8vw,19px);font-weight:600;color:var(--gold2);margin:0 0 18px}
-.hero .pitch{color:#c9d3df;font-size:16.5px;max-width:520px;margin:0 0 26px}
-.hero .pitch b{color:#fff}
-.hero .btns{display:flex;flex-wrap:wrap;gap:12px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:56px;background:rgba(255,255,255,.12);border-top:1px solid rgba(255,255,255,.12)}
-.stats div{background:var(--navy);padding:22px 20px}
-.stats b{display:block;font-size:30px;font-weight:800;color:#fff;line-height:1.1}
-.stats span{font-size:12.5px;color:#9fb0c3}
-@media (max-width:900px){.hero .grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+.hero{padding:96px 0 0;text-align:center;overflow:hidden}
+.hero .logo{width:72px;height:72px;margin:0 auto 22px}
+.device{max-width:1080px;margin:64px auto 0;padding:0 22px}
+.device .screen{border-radius:18px 18px 0 0;overflow:hidden;border:10px solid #1d1d1f;border-bottom:0;box-shadow:0 30px 80px rgba(0,0,0,.18);aspect-ratio:16/9;background:#eee}
+.device img{width:100%;height:100%;object-fit:cover;object-position:top}
 
-/* browser frame showcase */
-.frame{background:#0e2540;border:1px solid rgba(255,255,255,.14);border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden}
-.frame .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#0a1d33;border-bottom:1px solid rgba(255,255,255,.08)}
-.frame .bar i{width:10px;height:10px;border-radius:50%;background:#3a4d63}
-.frame .bar i:nth-child(1){background:#e06c5a}.frame .bar i:nth-child(2){background:#e2b04a}.frame .bar i:nth-child(3){background:#5cb87a}
-.frame .url{flex:1;margin-left:10px;background:#132f4f;border-radius:6px;padding:4px 10px;font-size:11.5px;color:#9fb0c3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.frame .screen{position:relative;display:block;aspect-ratio:16/10;background:#eef1f5;overflow:hidden}
-.frame .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .45s}
-.frame .screen img.out{opacity:0}
-.frame .screen span{position:absolute;right:12px;bottom:12px;background:rgba(0,25,53,.88);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px}
-.picker{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.picker button{font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#c9d3df;cursor:pointer}
-.picker button:hover{border-color:var(--gold)}
-.picker button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1205}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+.nums b{display:block;font-size:clamp(44px,6vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.nums span{color:var(--mu);font-size:17px}
 
-/* sections */
-section{padding:84px 0}
-.head{max-width:720px;margin-bottom:36px}
-.head h2{margin:8px 0 10px;font-size:clamp(26px,3vw,36px);line-height:1.2;color:var(--navy);font-weight:800}
-.head p{margin:0;color:var(--mu);font-size:16px}
-.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-
-/* featured case study */
-.case{display:grid;grid-template-columns:1.2fr 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:48px}
-.case .gallery{background:var(--navy);padding:22px}
-.case .main{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#eef1f5}
-.case .main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.case .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
-.case .thumbs button{padding:0;border:2px solid transparent;border-radius:7px;overflow:hidden;cursor:pointer;background:none;aspect-ratio:16/10;opacity:.6;transition:opacity .2s}
-.case .thumbs button[aria-pressed="true"]{border-color:var(--gold);opacity:1}
-.case .thumbs button:hover{opacity:1}
-.case .thumbs img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.case .cap{color:#c9d3df;font-size:13px;margin-top:10px;min-height:1.6em}
-.case .story{padding:30px 32px}
-.case .story h3{margin:8px 0 4px;font-size:24px;color:var(--navy);line-height:1.25}
-.case .story .sub{color:var(--mu);margin:0 0 18px;font-size:14.5px}
-.case dl{margin:0 0 20px;display:grid;gap:12px}
-.case dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8a6a22}
-.case dd{margin:2px 0 0;font-size:14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding:0;list-style:none}
-.tags li{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#f1ede4;color:#4a3a14}
-@media (max-width:900px){.case{grid-template-columns:1fr}}
-
-/* demo grid */
-.filters{display:flex;gap:6px;margin:0 0 22px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
-.filters button{flex:none;font:inherit;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--tx);cursor:pointer}
-.filters button:hover{border-color:var(--navy)}
-.filters button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.demos{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
-.demo{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left;font:inherit;color:inherit;padding:0;cursor:pointer;transition:box-shadow .2s,transform .2s}
-.demo:hover{box-shadow:0 14px 34px rgba(0,25,53,.12);transform:translateY(-3px)}
-.demo[hidden]{display:none}
-.demo .thumb{position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#eef1f5}
-.demo .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s}
-.demo:hover .thumb img{transform:scale(1.04)}
-.demo .thumb em{position:absolute;left:12px;bottom:12px;font-style:normal;background:rgba(0,25,53,.88);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;opacity:0;transform:translateY(4px);transition:.2s}
-.demo:hover .thumb em,.demo:focus-visible .thumb em{opacity:1;transform:none}
-.demo .body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px;width:100%}
-.tag{align-self:flex-start;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8a6a22;background:#f6efdf;padding:3px 9px;border-radius:999px}
-.demo h3{margin:10px 0 4px;font-size:16.5px;line-height:1.3;min-height:2.6em;color:var(--navy)}
-.demo p{margin:0;color:var(--mu);font-size:13.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-
-/* viewer dialog */
-dialog.viewer{width:min(1100px,94vw);max-height:92vh;padding:0;border:0;border-radius:18px;overflow:auto;box-shadow:0 40px 80px rgba(0,0,0,.4)}
-dialog.viewer::backdrop{background:rgba(0,15,32,.72);backdrop-filter:blur(3px)}
-.viewer .in{display:grid;grid-template-columns:1.5fr 1fr}
-.viewer .gallery{background:var(--navy);padding:20px}
-.viewer .story{padding:28px 28px 24px;position:relative}
-.viewer .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--navy)}
-.viewer h3{margin:10px 0 8px;font-size:22px;color:var(--navy);line-height:1.25;padding-right:36px}
-.viewer p{color:var(--mu);font-size:14.5px;margin:0 0 18px}
-.viewer .acts{display:flex;flex-wrap:wrap;gap:10px}
-.viewer .nav2{display:flex;justify-content:space-between;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
-.viewer .nav2 button{font:inherit;font-size:13px;font-weight:600;background:none;border:0;color:var(--navy);cursor:pointer;padding:4px 0}
-.viewer .nav2 button:hover{text-decoration:underline}
-@media (max-width:820px){.viewer .in{grid-template-columns:1fr}}
+/* work tiles: first and last span the full width, the rest pair up */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1240px;margin:56px auto 0;padding:0 12px}
+.tile{background:var(--soft);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-align:center;padding:48px 32px 0;border:0;font:inherit;color:inherit;cursor:pointer}
+.tile:first-child,.tile:last-child{grid-column:1/-1}
+.tile:first-child{background:#000;color:#f5f5f7}
+.tile .ind{font-size:14px;font-weight:600;color:var(--gold);margin:0 0 4px}
+.tile .ind,.tile .t,.tile .l{display:block}
+.tile .t{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.025em;font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.1}
+.tile:first-child .t{font-size:clamp(32px,4.5vw,56px)}
+.tile .l{color:var(--mu);font-size:17px;margin:8px auto 0;max-width:460px}
+.tile:first-child .l{color:#a1a1a6}
+.tile .more{display:block;color:var(--link);font-size:17px;margin-top:14px}
+.tile .shot{display:block;margin:36px auto 0;width:92%;aspect-ratio:16/10;border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 -4px 30px rgba(0,0,0,.08);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tile:first-child .shot,.tile:last-child .shot{width:80%;aspect-ratio:16/8}
+.tile .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.tile:hover .shot{transform:translateY(-6px)}
+@media (max-width:760px){.tiles{grid-template-columns:1fr}.tile{padding:40px 20px 0}.tile .shot,.tile:first-child .shot,.tile:last-child .shot{width:100%;aspect-ratio:16/10}}
 
 /* capabilities */
-.cap-wrap{display:grid;grid-template-columns:280px 1fr;gap:28px}
-.cap-tabs{display:flex;flex-direction:column;gap:6px}
-.cap-tabs button{font:inherit;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700;font-size:14px;color:var(--navy);display:flex;align-items:center;gap:12px}
-.cap-tabs button span{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:8px;background:#f1ede4;font-size:15px}
-.cap-tabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.cap-tabs button[aria-selected="true"] span{background:var(--gold)}
-.cap-panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:30px 32px}
-.cap-panel h3{margin:0 0 6px;font-size:22px;color:var(--navy)}
-.cap-panel>p{margin:0 0 20px;color:var(--mu)}
-.cap-panel .tags li{background:#fff;border:1px solid var(--line);font-size:13px;padding:6px 12px;color:var(--tx)}
-.cap-panel .see{font-size:13px;font-weight:700;color:#0b4f8a;text-decoration:none}
-.cap-panel .see:hover{text-decoration:underline}
-@media (max-width:820px){.cap-wrap{grid-template-columns:1fr}.cap-tabs{flex-direction:row;overflow-x:auto;padding-bottom:4px}.cap-tabs button{flex:none}}
-
-/* process */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s;list-style:none;padding:0;margin:0}
-.steps li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
-.steps li::before{counter-increment:s;content:"0" counter(s);font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.1em}
-.steps h3{margin:6px 0 6px;font-size:16px;color:var(--navy)}
-.steps p{margin:0;font-size:13.5px;color:var(--mu)}
-@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 40px;margin-top:64px}
+.caps h3{font-size:21px;font-weight:600;margin-bottom:8px}
+.caps p{margin:0;color:var(--mu);font-size:15px}
+@media (max-width:760px){.caps{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.caps,.nums{grid-template-columns:1fr}}
 
 /* experience */
-.timeline{list-style:none;margin:0;padding:0;position:relative}
-.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.timeline>li{position:relative;padding:0 0 30px 40px}
-.timeline>li::before{content:"";position:absolute;left:2px;top:6px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
-.timeline>li.now::before{background:var(--gold)}
-.timeline .when{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a6a22}
-.timeline h3{margin:2px 0 2px;font-size:18px;color:var(--navy)}
-.timeline .org{font-weight:600;color:var(--mu);font-size:14px;margin:0 0 8px}
-.timeline ul{margin:0;padding-left:18px;font-size:14px}
-.timeline ul li{margin-bottom:4px}
-.timeline details summary{cursor:pointer;font-size:13px;font-weight:700;color:#0b4f8a;margin-top:6px;list-style:none}
-.timeline details summary::-webkit-details-marker{display:none}
-.timeline details summary::after{content:" +"}
-.timeline details[open] summary::after{content:" −"}
-.exp-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
-.side{display:flex;flex-direction:column;gap:20px}
-.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
-.box h3{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
-.box p{margin:0 0 8px;font-size:14px}
-.box p:last-child{margin:0}
-.box small{color:var(--mu);display:block}
-@media (max-width:900px){.exp-grid{grid-template-columns:1fr}}
+.jobs{max-width:760px;margin:56px auto 0;list-style:none;padding:0}
+.jobs li{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.jobs li:last-child{border-bottom:1px solid var(--line)}
+.jobs .when{color:var(--mu);font-size:15px;padding-top:4px}
+.jobs h3{font-size:21px;font-weight:600}
+.jobs .org{color:var(--mu);margin:2px 0 8px;font-size:15px}
+.jobs p{margin:0;font-size:16px}
+@media (max-width:600px){.jobs li{grid-template-columns:1fr;gap:4px}}
 
 /* contact */
-.contact{background:radial-gradient(ellipse at 80% 0%,#123a63 0,var(--navy2) 35%,var(--navy) 75%);color:#fff;text-align:center;padding:90px 0}
-.contact h2{margin:10px auto 12px;font-size:clamp(28px,3.6vw,42px);font-weight:800;line-height:1.15;max-width:760px}
-.contact p{color:#c9d3df;max-width:600px;margin:0 auto 28px}
-.contact .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.contact .tel{height:22px;width:auto;vertical-align:middle;background:#fff;border-radius:4px;padding:2px 6px}
-footer{background:#000f20;color:#8b9bb0;font-size:13px;padding:22px 0}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
-footer a{color:#c9d3df}
+.tel{height:22px;width:auto;display:inline-block;vertical-align:middle}
+#phone{font:inherit;color:var(--link);background:none;border:0;padding:0;cursor:pointer}
+#phone:hover{text-decoration:underline}
+#phone::after{content:" ›"}
+footer{background:var(--soft);color:var(--mu);font-size:12px;padding:20px 0;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+footer a{color:var(--tx)}
+
+/* project viewer */
+dialog{width:min(1000px,94vw);max-height:92vh;padding:0;border:0;border-radius:22px;overflow:auto;box-shadow:0 40px 100px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(10px)}
+.v{padding:56px 48px 40px;text-align:center;position:relative}
+.v .x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);font-size:20px;line-height:1;cursor:pointer;color:var(--tx)}
+.v h3{font-size:clamp(28px,4vw,40px);font-weight:700}
+.v p{color:var(--mu);font-size:17px;max-width:600px;margin:10px auto 0}
+.v .eyebrow{font-size:15px;margin:0 0 4px}
+.v .links{font-size:17px}
+.v .main{margin:32px auto 0;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+.v .main img{width:100%;height:100%;object-fit:cover;object-position:top}
+.dots{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}
+.dots button[aria-pressed="true"]{background:var(--tx)}
+.v .steps{display:flex;justify-content:space-between;margin-top:28px;font-size:15px}
+.v .steps button{font:inherit;background:none;border:0;color:var(--link);cursor:pointer;padding:0}
+@media (max-width:600px){.v{padding:52px 18px 28px}}
 </style>
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
 
 <nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top"><img src="../jr-logo-256.png" alt="">Jeried Rosales</a>
-    <ul>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#capabilities">Capabilities</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#experience">Experience</a></li>
-    </ul>
-    <a class="cta" href="#contact">Hire me</a>
+    <a href="#work">Work</a>
+    <a class="hide" href="#capabilities">Capabilities</a>
+    <a class="hide" href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <div class="wrap grid">
-    <div>
-      <div class="eyebrow">SharePoint · Microsoft 365 · Power Platform</div>
-      <h1>Jeried Rosales</h1>
-      <p class="role">Senior SharePoint Solutions Developer</p>
-      <p class="pitch">I turn the Microsoft 365 you already pay for into intranets, portals and business systems people actually use. <b>No extra licences, no SaaS subscriptions.</b> Click through twelve working intranets below.</p>
-      <div class="btns">
-        <a class="btn gold" href="#work">See live demos</a>
-        <a class="btn ghost" href="#contact">Start a project</a>
-      </div>
-    </div>
-    <div>
-      <div class="frame">
-        <div class="bar"><i></i><i></i><i></i><div class="url" id="show-url">contoso.sharepoint.com/sites/intranet</div></div>
-        <a class="screen" id="show-link" href="../mshapiro-hub/"><img id="show-img" src="../downloads/screenshots/screenshot-1-home.jpg" alt="M. Shapiro Connect home page"><span>Open live demo &rarr;</span></a>
-      </div>
-      <div class="picker" id="picker" aria-label="Preview an industry"></div>
-    </div>
-  </div>
+<main id="top">
+<section class="hero">
   <div class="wrap">
-    <div class="stats">
-      <div><b>10+</b><span>years in Microsoft 365 &amp; web</span></div>
-      <div><b>12</b><span>live intranet demos</span></div>
-      <div><b>11</b><span>industries covered</span></div>
-      <div><b>$0</b><span>extra licensing on delivered systems</span></div>
-    </div>
+    <img class="logo" src="../jr-logo-256.png" alt="">
+    <p class="eyebrow">Senior SharePoint Solutions Developer</p>
+    <h1 class="big">Jeried Rosales.</h1>
+    <p class="lede">Intranets and business systems, built on the Microsoft 365 you already own. No extra licences.</p>
+    <div class="links"><a href="#work">See the work</a><a href="#contact">Get in touch</a></div>
   </div>
-</header>
+  <div class="device"><div class="screen"><img src="../downloads/screenshots/screenshot-1-home.jpg" alt="M. Shapiro Connect intranet home page"></div></div>
+</section>
 
-<main>
-<section id="work">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Selected work</div>
-      <h2>Working intranets, not mock-ups</h2>
-      <p>Every project below is a live site you can click through, and installs as a SharePoint app package in a test tenant. All data is fictional.</p>
-    </div>
-
-    <article class="case" aria-labelledby="case-title">
-      <div class="gallery">
-        <div class="main"><img id="case-img" src="../downloads/screenshots/screenshot-1-home.jpg" alt="M. Shapiro Connect home page"></div>
-        <div class="thumbs" id="case-thumbs"></div>
-        <div class="cap" id="case-cap">Home: news, quick links and role-based views</div>
-      </div>
-      <div class="story">
-        <span class="tag">Featured · Real estate</span>
-        <h3 id="case-title">M. Shapiro Connect</h3>
-        <p class="sub">A complete employee intranet for a multi-state real estate operator.</p>
-        <dl>
-          <div><dt>The challenge</dt><dd>Property, maintenance and vendor work lived in email and spreadsheets across several states, with no single place for SOPs, approvals or onboarding.</dd></div>
-          <div><dt>What I built</dt><dd>One SharePoint home with property operations, a property finder, maintenance and vendor tracking, approvals, an SOP centre, onboarding and an executive dashboard, with separate employee, manager and executive views and a dark mode.</dd></div>
-          <div><dt>Result</dt><dd>Ships as a single SPFx package that installs in any tenant in minutes, on standard Microsoft 365 licences.</dd></div>
-        </dl>
-        <ul class="tags"><li>SPFx</li><li>TypeScript</li><li>Power Automate</li><li>Power BI</li><li>Information architecture</li></ul>
-        <div class="btns" style="display:flex;flex-wrap:wrap;gap:10px">
-          <a class="btn gold" href="../mshapiro-hub/">Open live demo</a>
-          <a class="btn" href="../#mshapiro">Get the package</a>
-        </div>
-      </div>
-    </article>
-
-    <div class="filters" id="filters" role="group" aria-label="Filter by industry"></div>
-    <div class="demos" id="demos"></div>
+<section class="soft">
+  <div class="wrap nums">
+    <div><b>10+</b><span>years in Microsoft 365</span></div>
+    <div><b>12</b><span>live intranets</span></div>
+    <div><b>$0</b><span>extra licensing</span></div>
   </div>
 </section>
 
-<section id="capabilities" class="alt">
+<section id="work" style="padding-bottom:12px">
+  <div class="wrap center">
+    <h2 class="h2">The work.</h2>
+    <p class="lede">Twelve working intranets for twelve industries. Open any of them and click around.</p>
+  </div>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<section id="capabilities">
   <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Capabilities</div>
-      <h2>One developer, the whole Microsoft 365 stack</h2>
-      <p>From information architecture to the last JSON column format. Pick an area to see the tools and where it shows up in the demos.</p>
-    </div>
-    <div class="cap-wrap">
-      <div class="cap-tabs" role="tablist" id="cap-tabs" aria-label="Capability areas"></div>
-      <div class="cap-panel" role="tabpanel" id="cap-panel" tabindex="0"></div>
+    <div class="center"><h2 class="h2">Everything Microsoft 365.<br>One developer.</h2></div>
+    <div class="caps">
+      <div><h3>SharePoint</h3><p>Architecture, governance, SPFx, hub sites, document management, Teams and Viva.</p></div>
+      <div><h3>Power Platform</h3><p>Power Apps, Power Automate approvals, Power BI dashboards, Power Pages and Forms.</p></div>
+      <div><h3>Copilot readiness</h3><p>SharePoint agents, permissions cleanup, metadata and oversharing remediation.</p></div>
+      <div><h3>Migration</h3><p>File servers, Google Drive and Dropbox to SharePoint. Classic sites made modern.</p></div>
+      <div><h3>Compliance</h3><p>Client extranets, HIPAA and ISO-ready audit rooms, retention and DLP.</p></div>
+      <div><h3>Code</h3><p>TypeScript, REST, Microsoft Graph, PnP PowerShell and JSON formatting.</p></div>
     </div>
   </div>
 </section>
 
-<section id="process">
+<section id="experience" class="soft">
   <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">How I work</div>
-      <h2>From requirements to adoption</h2>
-      <p>I work directly with stakeholders and prototype fast, so you react to a working site instead of a document.</p>
-    </div>
-    <ol class="steps">
-      <li><h3>Discover</h3><p>Map teams, content and approvals. Find the spreadsheets and SaaS tools Microsoft 365 can replace.</p></li>
-      <li><h3>Prototype</h3><p>A clickable site within days, like the demos on this page, built on your own tenant's look.</p></li>
-      <li><h3>Build &amp; govern</h3><p>Permissions, metadata, retention and Copilot readiness designed in from the start, not bolted on.</p></li>
-      <li><h3>Launch &amp; adopt</h3><p>Training, knowledge-base articles and SOP agents so people keep using it after launch.</p></li>
+    <div class="center"><h2 class="h2">Experience.</h2></div>
+    <ol class="jobs">
+      <li><div class="when">2026 – Now</div><div><h3>SharePoint Developer</h3><p class="org">Independent consultant</p><p>A complete SharePoint intranet for a healthcare revenue-cycle company: portals, HR hub, LMS, bookings and Power BI trackers, replacing paid SaaS.</p></div></li>
+      <li><div class="when">2022 – 2026</div><div><h3>Microsoft Solutions Developer</h3><p class="org">Far Out Solutions LLC</p><p>Intranets, knowledge bases and IT/HR ticketing, automated with Teams, Power Apps and Power Automate.</p></div></li>
+      <li><div class="when">2015 – 2022</div><div><h3>IT Service Desk Analyst</h3><p class="org">Tata Consultancy Services</p><p>Microsoft 365 and SharePoint support at enterprise scale.</p></div></li>
+      <li><div class="when">2012 – 2015</div><div><h3>Website Designer</h3><p class="org">Hibu Philippines</p><p>Responsive client websites. Where the eye for design comes from.</p></div></li>
     </ol>
   </div>
 </section>
 
-<section id="experience" class="alt">
-  <div class="wrap exp-grid">
-    <div>
-      <div class="head">
-        <div class="eyebrow">Experience</div>
-        <h2>Ten years, from web design to enterprise SharePoint</h2>
-      </div>
-      <ol class="timeline">
-        <li class="now">
-          <div class="when">Mar 2026 – Present</div>
-          <h3>SharePoint Developer</h3>
-          <p class="org">Freelance / Independent Consultant</p>
-          <ul>
-            <li>Architected a complete SharePoint Online intranet and operations ecosystem for a healthcare revenue-cycle (RCM) organization, replacing paid SaaS with native Microsoft 365.</li>
-            <li>Built an employee portal, HR hub, LMS, project management tool, booking system, knowledge base and Power BI trackers.</li>
-          </ul>
-          <details><summary>More</summary><ul>
-            <li>Prepared the tenant for Microsoft 365 Copilot: permissions governance, data hygiene, metadata and custom SharePoint agents for SOP and policy retrieval.</li>
-            <li>Delivered an MSP project management system and secure client/partner extranets.</li>
-            <li>Migrated file servers, Google Drive and Dropbox to SharePoint Online, and modernized classic sites with SPFx and JSON formatting.</li>
-          </ul></details>
-        </li>
-        <li>
-          <div class="when">Sept 2022 – Mar 2026</div>
-          <h3>Microsoft Solutions Developer</h3>
-          <p class="org">Far Out Solutions LLC</p>
-          <ul>
-            <li>Built corporate intranets, employee portals, knowledge bases and IT/HR ticketing on SharePoint Online.</li>
-            <li>Automated end-to-end workflows across Teams, Power Apps, Power Automate and Power BI.</li>
-          </ul>
-          <details><summary>More</summary><ul>
-            <li>Set governance, information architecture, retention and permission structures for audit readiness.</li>
-            <li>Modernized legacy processes with cross-functional teams.</li>
-          </ul></details>
-        </li>
-        <li>
-          <div class="when">2015 – Dec 2022</div>
-          <h3>IT Service Desk Analyst</h3>
-          <p class="org">Tata Consultancy Services Philippines</p>
-          <ul>
-            <li>Tier 1/2 support for enterprise Microsoft 365, specializing in SharePoint, collaboration tools and access.</li>
-            <li>Wrote and standardized knowledge-base articles that sped up resolution and self-service.</li>
-          </ul>
-        </li>
-        <li>
-          <div class="when">2012 – 2015</div>
-          <h3>Website Designer</h3>
-          <p class="org">Hibu Philippines</p>
-          <ul>
-            <li>Designed and built responsive client websites: the visual and UX foundation behind every intranet on this page.</li>
-          </ul>
-        </li>
-      </ol>
-    </div>
-    <div class="side">
-      <div class="box">
-        <h3>Solutions delivered</h3>
-        <ul class="tags" style="margin:0">
-          <li>Corporate intranet</li><li>Employee centre</li><li>HR &amp; onboarding hub</li><li>Contract &amp; vendor management</li><li>IT/HR/Facilities ticketing</li><li>Asset tracker</li><li>Policy acknowledgment</li><li>LMS</li><li>Online bookings</li><li>SharePoint agents</li><li>Client extranets</li><li>HIPAA/ISO compliance rooms</li><li>DMS with retention</li><li>Migrations</li><li>RCM dashboards</li><li>MSP project management</li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>Industries</h3>
-        <p>Healthcare RCM, managed service providers, and corporate teams, plus concept intranets for banking, legal, BPO, construction, manufacturing, retail, education, government and consulting.</p>
-      </div>
-      <div class="box">
-        <h3>Education</h3>
-        <p><b>BS Computer Science</b><small>Systems Technology Institute</small></p>
-        <p><b>BFA, Theater Arts</b><small>ADM School of Humanities: why the demos tell a story</small></p>
-      </div>
-      <div class="box">
-        <h3>Business tools</h3>
-        <p>ConnectWise PSA, Autotask PSA, Datto RMM, SysAid</p>
-      </div>
-    </div>
+<section id="contact" class="center">
+  <div class="wrap">
+    <h2 class="h2">Let's build yours.</h2>
+    <p class="lede">Tell me what your team runs on today. I'll show you what it could be in SharePoint.</p>
+    <p style="margin-top:30px"><a class="pill" href="mailto:iamjeriedr@gmail.com?subject=SharePoint%20project">Email me</a></p>
+    <div class="links"><a href="https://www.linkedin.com/in/jeriedrosales" target="_blank" rel="noopener">LinkedIn</a><button type="button" id="phone">Phone</button><a href="../">Demo downloads</a></div>
   </div>
 </section>
 </main>
 
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="eyebrow">Let's talk</div>
-    <h2>Need an intranet or a business system on Microsoft 365?</h2>
-    <p>Tell me what your team runs on today. I'll show you what it could look like in SharePoint, usually with a working prototype.</p>
-    <div class="btns">
-      <a class="btn gold" href="mailto:iamjeriedr@gmail.com?subject=SharePoint%20project">Email me</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/jeriedrosales" target="_blank" rel="noopener">LinkedIn</a>
-      <button type="button" class="btn ghost" id="phone">Show phone number</button>
-      <a class="btn ghost" href="../">All demo downloads</a>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
-    <span>Designed and developed by Jeried Rosales, SharePoint Developer · Pampanga, Philippines</span>
+    <span>Designed and developed by Jeried Rosales, SharePoint Developer. Pampanga, Philippines.</span>
     <span>Demos use fictional data and are not official systems of the companies shown. <a href="../legal/">Privacy &amp; terms</a></span>
   </div>
 </footer>
 
-<dialog class="viewer" id="viewer" aria-labelledby="v-title">
-  <div class="in">
-    <div class="gallery">
-      <div class="case" style="display:block;border:0;margin:0;background:none">
-        <div class="main"><img id="v-img" src="" alt=""></div>
-        <div class="thumbs" id="v-thumbs"></div>
-      </div>
-    </div>
-    <div class="story">
-      <button class="x" type="button" data-close aria-label="Close">&times;</button>
-      <span class="tag" id="v-tag"></span>
-      <h3 id="v-title"></h3>
-      <p id="v-about"></p>
-      <ul class="tags" id="v-tags"></ul>
-      <div class="acts">
-        <a class="btn gold" id="v-live" href="#">Open live demo</a>
-        <a class="btn" id="v-pkg" href="#">Get the package</a>
-      </div>
-      <div class="nav2"><button type="button" id="v-prev">&larr; Previous</button><button type="button" id="v-next">Next &rarr;</button></div>
-    </div>
+<dialog id="viewer" aria-labelledby="v-title">
+  <div class="v">
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <p class="eyebrow" id="v-ind"></p>
+    <h3 id="v-title"></h3>
+    <p id="v-about"></p>
+    <div class="links"><a id="v-live" href="#">Open live demo</a><a id="v-pkg" href="#">Get the package</a></div>
+    <div class="main"><img id="v-img" alt=""></div>
+    <div class="dots" id="v-dots"></div>
+    <div class="steps"><button type="button" id="v-prev">‹ Previous</button><button type="button" id="v-next">Next ›</button></div>
   </div>
 </dialog>
 
@@ -428,123 +216,52 @@ footer a{color:#c9d3df}
 const S = '../downloads/screenshots/';
 const five = s => [1,2,3,4,5].map(n => `${S}${s}/${n}.jpg`);
 const DEMOS = [
-  {id:'mshapiro', name:'M. Shapiro Connect', ind:'Real estate', live:'mshapiro-hub', shots:null, tags:['Property finder','Executive dashboard','Role-based views'], about:'For a multi-state real estate operator: property operations, maintenance, vendors, approvals, SOPs, onboarding and an executive dashboard, with employee, executive and manager views.'},
-  {id:'concentrix', name:'Concentrix OneHub', ind:'BPO', live:'concentrix', shots:five('concentrix'), tags:['Live ops ticker','Shift schedules','Power Automate approvals'], about:'For a global customer-experience company: live operations ticker, news, shift schedules, SOP lookup, quality and workforce KPIs, document library, approvals, events and leadership directory.'},
-  {id:'stlukes', name:'SLMC Clinical & Hospital Operations', ind:'Healthcare', live:'stlukes', shots:five('stlukes'), tags:['Census & on-call','Accreditation','Protocols library'], about:'For a hospital group: clinical news, hospital status and census, on-call roster, accreditation countdown, clinical protocols library, approvals timeline and staff directory.'},
-  {id:'baker', name:'Baker McKenzie M&A Practice Hub', ind:'Legal', live:'baker', shots:five('baker'), tags:['Matter tracker','Conflict checks','Billable KPIs'], about:'For a law firm M&A practice: editorial news desk, matter tracker, billable-hour KPIs, conflict-check and retention approvals, matter workspace, deal calendar and partner directory.'},
-  {id:'bdo', name:'BDO Branch Operations & Compliance', ind:'Banking', live:'bdo', shots:five('bdo'), tags:['Compliance library','Wire approvals','Audit readiness'], about:'For a universal bank: treasury FX strip, regulatory advisories, loan-waiver and high-value wire approvals, compliance library, area dashboard and audit readiness.'},
-  {id:'dmci', name:'DMCI Project Control Hub', ind:'Construction', live:'dmci', shots:five('dmci'), tags:['Safety counter','Drawings register','S-curve analytics'], about:'For a construction company: project selector, safety counter, site conditions, critical-path schedule, drawings register, submittals and permits, and S-curve analytics.'},
-  {id:'sanmiguel', name:'San Miguel Operations Hub', ind:'Manufacturing', live:'sanmiguel', shots:five('sanmiguel'), tags:['Line OEE','Batch release','Controlled SOPs'], about:'For a food and beverage manufacturer: live line OEE, cold-chain fleet tracking, batch release and work-order approvals, controlled SOPs and plant analytics.'},
-  {id:'smretail', name:'SM Retail Store Operations Hub', ind:'Retail', live:'smretail', shots:five('smretail'), tags:['Sales leaderboard','Stock transfers','Campaigns'], about:'For a department store chain: campaign news, sale countdown, branch sales leaderboard, price-override and stock-transfer approvals, store documents and sales dashboard.'},
-  {id:'ateneo', name:'Ateneo Faculty & Research Portal', ind:'Education', live:'ateneo', shots:five('ateneo'), tags:['Academic calendar','Grants pipeline','Endorsements'], about:'For a university: academic news, academic calendar, research grants pipeline, grade-change and grant endorsements, faculty documents and research dashboard.'},
-  {id:'dict', name:'DICT Digital Government Services', ind:'Government', live:'dict', shots:five('dict'), tags:['Accessibility controls','Issuances library','Rollout tracker'], about:'For a government department: GovPH banner with accessibility controls, regional rollout tracker, issuances library, project clearances, incident reports and regional dashboard.'},
-  {id:'accenture', name:'Accenture Engagement Hub', ind:'Consulting', live:'accenture', shots:five('accenture'), tags:['Utilization','Pipeline board','Staffing approvals'], about:'For a consulting firm: news hero, utilization and bench stats, engagement pipeline board, deal-review and staffing approvals, delivery assets and practice analytics.'},
-  {id:'ottomate', name:'OttoMate Hub', ind:'Tech', live:'ottomate-hub', shots:[S+'ottomate-home.jpg'], tags:['Automation CoE','Client health','SOP centre'], about:'A home-site hub for an automation and IT services company: news, quick links, live tickets and client health, an Automation CoE, knowledge base, SOP centre and departments.'},
+  {id:'mshapiro', name:'M. Shapiro Connect', ind:'Real estate', live:'mshapiro-hub', line:'Every property, every team, one home.', shots:['screenshot-1-home','screenshot-2-executive-dashboard','screenshot-3-property-finder','screenshot-4-departments','screenshot-5-dark-mode'].map(f => S + f + '.jpg'), about:'For a multi-state real estate operator: property operations, maintenance, vendors, approvals, SOPs, onboarding and an executive dashboard, with employee, manager and executive views.'},
+  {id:'concentrix', name:'Concentrix OneHub', ind:'BPO', live:'concentrix', line:'Live ops for the floor.', shots:five('concentrix'), about:'Live operations ticker, shift schedules, SOP lookup, quality and workforce KPIs, approvals and leadership directory.'},
+  {id:'stlukes', name:'SLMC Clinical Operations', ind:'Healthcare', live:'stlukes', line:'Census, on-call and protocols.', shots:five('stlukes'), about:'Clinical news, hospital status and census, on-call roster, accreditation countdown, protocols library and staff directory.'},
+  {id:'baker', name:'Baker McKenzie M&A Hub', ind:'Legal', live:'baker', line:'Every matter, in order.', shots:five('baker'), about:'News desk, matter tracker, billable-hour KPIs, conflict-check approvals, matter workspace and deal calendar.'},
+  {id:'bdo', name:'BDO Branch Operations', ind:'Banking', live:'bdo', line:'Compliance, built in.', shots:five('bdo'), about:'Treasury FX strip, regulatory advisories, loan-waiver and wire approvals, compliance library and audit readiness.'},
+  {id:'dmci', name:'DMCI Project Control', ind:'Construction', live:'dmci', line:'From drawings to done.', shots:five('dmci'), about:'Project selector, safety counter, site conditions, critical-path schedule, drawings register and S-curve analytics.'},
+  {id:'sanmiguel', name:'San Miguel Operations', ind:'Manufacturing', live:'sanmiguel', line:'Every line, every batch.', shots:five('sanmiguel'), about:'Live line OEE, cold-chain tracking, batch release and work-order approvals, controlled SOPs and plant analytics.'},
+  {id:'smretail', name:'SM Retail Store Ops', ind:'Retail', live:'smretail', line:'Every store, in step.', shots:five('smretail'), about:'Campaign news, sale countdown, branch sales leaderboard, price-override and stock-transfer approvals.'},
+  {id:'ateneo', name:'Ateneo Faculty Portal', ind:'Education', live:'ateneo', line:'Teaching and research, together.', shots:five('ateneo'), about:'Academic news and calendar, research grants pipeline, grade-change and grant endorsements, research dashboard.'},
+  {id:'dict', name:'DICT Digital Services', ind:'Government', live:'dict', line:'Accessible by design.', shots:five('dict'), about:'GovPH banner with accessibility controls, regional rollout tracker, issuances library and incident reports.'},
+  {id:'accenture', name:'Accenture Engagement Hub', ind:'Consulting', live:'accenture', line:'The whole pipeline, at a glance.', shots:five('accenture'), about:'Utilization and bench stats, engagement pipeline board, deal-review and staffing approvals, practice analytics.'},
+  {id:'ottomate', name:'OttoMate Hub', ind:'Technology', live:'ottomate-hub', line:'Automation, centered.', shots:[S + 'ottomate-home.jpg'], about:'News, live tickets and client health, an Automation CoE, knowledge base, SOP centre and departments.'},
 ];
-const CASE = ['screenshot-1-home','screenshot-2-executive-dashboard','screenshot-3-property-finder','screenshot-4-departments','screenshot-5-dark-mode'].map(f => S + f + '.jpg');
-DEMOS[0].shots = CASE;
-const CASE_CAP = ['Home: news, quick links and role-based views','Executive dashboard','Property finder','Departments','Dark mode'];
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $ = id => document.getElementById(id);
 
-// Thumbnail strip that drives a main image; returns a setter.
-function strip(box, shots, main, alt, onPick) {
-  box.innerHTML = shots.map((s, i) => `<button type="button" aria-pressed="${i === 0}" aria-label="Screen ${i + 1}"><img src="${s}" alt="" loading="lazy"></button>`).join('');
-  box.hidden = shots.length < 2;
-  const btns = [...box.children];
-  const pick = i => { main.src = shots[i]; main.alt = `${alt}, screen ${i + 1}`; btns.forEach((b, j) => b.setAttribute('aria-pressed', i === j)); onPick && onPick(i); };
-  btns.forEach((b, i) => b.addEventListener('click', () => pick(i)));
-  pick(0);
-}
+$('tiles').innerHTML = DEMOS.map((d, i) => `<button type="button" class="tile" data-i="${i}">
+  <span class="ind">${esc(d.ind)}</span><span class="t">${esc(d.name)}</span><span class="l">${esc(d.line)}</span><span class="more">Learn more</span>
+  <span class="shot"><img src="${d.shots[0]}" alt="" loading="lazy"></span></button>`).join('');
 
-// Hero showcase: industry picker swaps the browser frame, auto-rotates until the visitor picks one.
-const SHOW = DEMOS;
-const picker = $('picker');
-picker.innerHTML = SHOW.map((d, i) => `<button type="button" aria-pressed="${i === 0}">${esc(d.ind)}</button>`).join('');
-let showI = 0, auto = setInterval(() => show((showI + 1) % SHOW.length), 3800);
-function show(i) {
-  showI = i;
-  const d = SHOW[i], img = $('show-img');
-  img.classList.add('out');
-  setTimeout(() => { img.src = d.shots[0]; img.alt = d.name + ' home page'; img.classList.remove('out'); }, 220);
-  $('show-link').href = `../${d.live}/`;
-  $('show-url').textContent = `contoso.sharepoint.com/sites/${d.live.replace('-hub', '')}`;
-  [...picker.children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
-}
-[...picker.children].forEach((b, i) => b.addEventListener('click', () => { clearInterval(auto); show(i); }));
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) clearInterval(auto);
-
-// Featured case study gallery
-strip($('case-thumbs'), CASE, $('case-img'), 'M. Shapiro Connect', i => $('case-cap').textContent = CASE_CAP[i]);
-
-// Demo grid + filter
-const inds = ['All', ...new Set(DEMOS.map(d => d.ind))];
-$('filters').innerHTML = inds.map((x, i) => `<button type="button" aria-pressed="${i === 0}">${x}</button>`).join('');
-$('demos').innerHTML = DEMOS.map((d, i) => `<button type="button" class="demo" data-i="${i}" data-ind="${d.ind}">
-  <span class="thumb"><img src="${d.shots[0]}" alt="" loading="lazy"><em>View project &rarr;</em></span>
-  <span class="body"><span class="tag">${esc(d.ind)}</span><h3>${esc(d.name)}</h3><p>${esc(d.about)}</p></span></button>`).join('');
-[...$('filters').children].forEach(b => b.addEventListener('click', () => {
-  [...$('filters').children].forEach(x => x.setAttribute('aria-pressed', x === b));
-  document.querySelectorAll('.demo').forEach(c => c.hidden = b.textContent !== 'All' && c.dataset.ind !== b.textContent);
-}));
-
-// Project viewer dialog
 const dlg = $('viewer'); let cur = 0;
+function shot(d, i) {
+  $('v-img').src = d.shots[i]; $('v-img').alt = `${d.name}, screen ${i + 1}`;
+  [...$('v-dots').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+}
 function openDemo(i) {
   cur = (i + DEMOS.length) % DEMOS.length;
   const d = DEMOS[cur];
-  $('v-tag').textContent = d.ind; $('v-title').textContent = d.name; $('v-about').textContent = d.about;
-  $('v-tags').innerHTML = d.tags.map(t => `<li>${esc(t)}</li>`).join('');
+  $('v-ind').textContent = d.ind; $('v-title').textContent = d.name; $('v-about').textContent = d.about;
   $('v-live').href = `../${d.live}/`; $('v-pkg').href = `../#${d.id}`;
-  strip($('v-thumbs'), d.shots, $('v-img'), d.name);
+  $('v-dots').innerHTML = d.shots.length > 1 ? d.shots.map((_, j) => `<button type="button" aria-label="Screen ${j + 1}"></button>`).join('') : '';
+  [...$('v-dots').children].forEach((b, j) => b.onclick = () => shot(d, j));
+  shot(d, 0);
   if (!dlg.open) dlg.showModal();
 }
-document.querySelectorAll('.demo').forEach(c => c.addEventListener('click', () => openDemo(+c.dataset.i)));
+document.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => openDemo(+t.dataset.i)));
 $('v-prev').onclick = () => openDemo(cur - 1);
 $('v-next').onclick = () => openDemo(cur + 1);
 dlg.querySelector('[data-close]').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') openDemo(cur - 1); if (e.key === 'ArrowRight') openDemo(cur + 1); });
 
-// Capabilities tabs (from the resume), each linked to demos that show it.
-const CAPS = [
-  {ic:'▦', t:'SharePoint & collaboration', d:'Architecture, governance and the sites people open every morning.', k:['SharePoint Online','SPFx','Hub sites & site designs','Information architecture','Document management','Permissions & security','Teams integration','Microsoft Lists','Viva','OneDrive'], see:['concentrix','baker']},
-  {ic:'✦', t:'AI & Copilot readiness', d:'Getting content clean and safe before Copilot reads it.', k:['Custom SharePoint agents','Copilot governance','Oversharing remediation','Data hygiene','Metadata & content readiness'], see:['ottomate']},
-  {ic:'⚡', t:'Power Platform & automation', d:'Approvals, apps and dashboards that replace spreadsheets and email chains.', k:['Power Apps (canvas & model-driven)','Power Automate','Approval workflows','Power BI','Power Pages','Microsoft Forms','Bookings'], see:['bdo','sanmiguel']},
-  {ic:'⇄', t:'Migration & compliance', d:'Moving old content in, and keeping regulated content in line.', k:['File server / Google Drive / Dropbox migrations','Classic-to-modern','Client & partner extranets','HIPAA/ISO-ready audit rooms','Retention & DLP'], see:['stlukes','dict']},
-  {ic:'☁', t:'Microsoft 365 administration', d:'The platform underneath, set up so it stays manageable.', k:['Microsoft 365 admin','Entra ID','Exchange Online','Planner','Knowledge management','Adoption & training'], see:['accenture']},
-  {ic:'</>', t:'Development & customization', d:'Code where configuration runs out.', k:['TypeScript','JavaScript','HTML5 & CSS3','JSON column & view formatting','REST API','Microsoft Graph','PnP PowerShell'], see:['dmci','smretail']},
-];
-const tabs = $('cap-tabs'), panel = $('cap-panel');
-tabs.innerHTML = CAPS.map((c, i) => `<button type="button" role="tab" id="cap-t${i}" aria-controls="cap-panel" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}"><span aria-hidden="true">${c.ic}</span>${esc(c.t)}</button>`).join('');
-function cap(i) {
-  const c = CAPS[i];
-  [...tabs.children].forEach((b, j) => { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; });
-  panel.setAttribute('aria-labelledby', 'cap-t' + i);
-  const links = c.see.map(id => { const n = DEMOS.findIndex(d => d.id === id); return `<a href="#work" class="see" data-open="${n}">${esc(DEMOS[n].name)} &rarr;</a>`; }).join(' &nbsp; ');
-  panel.innerHTML = `<h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><ul class="tags">${c.k.map(k => `<li>${esc(k)}</li>`).join('')}</ul><div><b style="font-size:13px">See it in:</b> ${links}</div>`;
-  panel.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDemo(+a.dataset.open); }));
-}
-[...tabs.children].forEach((b, i) => {
-  b.addEventListener('click', () => cap(i));
-  b.addEventListener('keydown', e => {
-    const n = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
-    if (n) { e.preventDefault(); const j = (i + n + CAPS.length) % CAPS.length; cap(j); tabs.children[j].focus(); }
-  });
-});
-cap(0);
-
-// Highlight the nav link for the section in view.
-const links = [...document.querySelectorAll('nav ul a')];
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id));
-}), {rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('main section').forEach(s => io.observe(s));
-
 // Phone number is only an image, loaded on click, as on the demos page.
 $('phone').addEventListener('click', e => {
   const img = new Image(); img.src = '../assets/c.png'; img.className = 'tel'; img.alt = 'Phone number of Jeried Rosales';
-  e.currentTarget.replaceChildren(img);
+  e.currentTarget.replaceWith(img);
 });
 </script>
 </body>
