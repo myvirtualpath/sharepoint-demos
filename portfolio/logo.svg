@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JR">
+  <rect width="64" height="64" fill="#14161c"/>
+  <!-- J in white, R in orange: same split as the name in the hero -->
+  <path d="M27 14V39a7.5 7.5 0 0 1-15 0" fill="none" stroke="#fff" stroke-width="7"/>
+  <path d="M37.5 50V17.5H45a7.25 7.25 0 0 1 0 14.5h-7.5" fill="none" stroke="#ff6a1f" stroke-width="7"/>
+  <path d="M41 30h8.5l7.5 20h-8.5z" fill="#ff6a1f"/>
+</svg>
