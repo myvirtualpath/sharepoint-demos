@@ -79,11 +79,11 @@ section{padding:0 0 140px}
 .btn.fill:hover{background:#ff8445}
 @media (max-width:860px){.hero .foot{grid-template-columns:1fr}.hero .rule{width:70%}}
 
-/* work mosaic: rows alternate wide/narrow */
-.mosaic{display:grid;grid-template-columns:repeat(12,1fr);gap:56px 28px;margin-top:72px}
-.tile{grid-column:span 7;display:flex;flex-direction:column;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left}
-.tile.n{grid-column:span 5}
-.tile .img{position:relative;display:block;container-type:inline-size;height:clamp(320px,36vw,520px);overflow:hidden;background:var(--ink2)}
+/* work: full-width scroll carousel; first card lines up with the content edge */
+.mosaic{display:flex;gap:28px;margin:72px -10vw 0;padding:0 10vw;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 10vw;scrollbar-width:none;overscroll-behavior-x:contain}
+.mosaic::-webkit-scrollbar{display:none}
+.tile{flex:0 0 38vw;scroll-snap-align:start;display:flex;flex-direction:column;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left}
+.tile .img{position:relative;display:block;container-type:inline-size;aspect-ratio:16/11;overflow:hidden;background:var(--ink2)}
 .tile .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;filter:brightness(.62) saturate(.85);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s}
 .tile:hover .img img,.tile:focus-visible .img img{transform:scale(1.035);filter:none}
 .tile .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,28,0) 40%,rgba(20,22,28,.9) 100%)}
@@ -93,7 +93,6 @@ section{padding:0 0 140px}
 .tile .cap{display:flex;justify-content:space-between;gap:20px;padding:16px 0 14px;border-bottom:1px solid var(--rule-d)}
 .tile .cap b{font-size:18px;font-weight:700;letter-spacing:-.03em}
 .tile .cap span{color:var(--fog);font-size:14px;text-align:right}
-@media (max-width:860px){.mosaic{grid-template-columns:1fr}.tile,.tile.n{grid-column:1/-1}.tile .img{height:clamp(240px,62vw,420px)}}
 
 /* rows: skills */
 .rows{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--rule-l)}
@@ -173,10 +172,14 @@ dialog::backdrop{background:rgba(8,9,12,.78);backdrop-filter:blur(6px)}
 #unlock .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
 /* ===== Tablet ===== */
-.tabbar,.swipe{display:none}
-html[data-device=tablet] .mosaic{grid-template-columns:1fr 1fr;gap:40px 24px}
-html[data-device=tablet] .tile,html[data-device=tablet] .tile.n{grid-column:auto}
-html[data-device=tablet] .tile .img{height:clamp(240px,30vw,380px)}
+.tabbar{display:none}
+.swipe{display:flex;justify-content:space-between;align-items:center;margin-top:24px;color:var(--fog)}
+.swipe b{color:var(--lime);font-weight:400}
+.swipe .arrows{display:flex;gap:8px}
+.swipe button{width:48px;height:48px;border:1px solid var(--rule-d);background:none;color:var(--paper);font-size:18px;cursor:pointer}
+.swipe button:hover:not(:disabled){background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.swipe button:disabled{opacity:.3;cursor:default}
+html[data-device=tablet] .tile{flex-basis:58vw}
 html[data-device=tablet] .tile .cap{flex-direction:column;gap:2px}
 html[data-device=tablet] .tile .cap span{text-align:left}
 html[data-device=tablet] .jobs li{grid-template-columns:150px minmax(0,1fr);gap:8px 32px}
@@ -203,20 +206,16 @@ html[data-device=phone] .facts{display:grid;grid-template-columns:repeat(3,auto)
 html[data-device=phone] .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 html[data-device=phone] .btn{justify-content:center;height:52px;padding:0 12px}
 /* work: swipe carousel that runs to the screen edges */
-html[data-device=phone] .mosaic{display:flex;gap:14px;margin:32px -10vw 0;padding:0 10vw;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 10vw;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-html[data-device=phone] .mosaic::-webkit-scrollbar{display:none}
-html[data-device=phone] .tile,html[data-device=phone] .tile.n{flex:0 0 100%;scroll-snap-align:start}
-html[data-device=phone] .tile .img{height:auto;aspect-ratio:4/5}
-html[data-device=phone] .tile .big{font-size:min(14cqw,72px);left:16px;right:16px;bottom:16px}
+html[data-device=phone] .mosaic{gap:14px;margin-top:32px}
+html[data-device=phone] .tile{flex-basis:80vw}
+html[data-device=phone] .tile .img{aspect-ratio:4/5}
+html[data-device=phone] .tile .big{font-size:min(11cqw,72px);left:16px;right:16px;bottom:16px}
 html[data-device=phone] .tile .tag{top:12px;left:12px;font-size:11px}
 html[data-device=phone] .tile .go{top:12px;right:12px}
 html[data-device=phone] .tile .cap{flex-direction:column;gap:2px;border:0}
 html[data-device=phone] .tile .cap span{text-align:left}
-html[data-device=phone] .swipe{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--fog)}
-html[data-device=phone] .swipe b{color:var(--lime);font-weight:400}
-html[data-device=phone] .swipe .arrows{display:flex;gap:8px}
-html[data-device=phone] .swipe button{width:44px;height:44px;border:1px solid var(--rule-d);background:none;color:var(--paper);font-size:18px}
-html[data-device=phone] .swipe button:disabled{opacity:.3}
+html[data-device=phone] .swipe{margin-top:18px}
+html[data-device=phone] .swipe button{width:44px;height:44px}
 /* skills, experience, contact */
 html[data-device=phone] .rows{margin-top:32px}
 html[data-device=phone] .rows li{padding:20px 0;gap:6px}
@@ -286,7 +285,7 @@ html[data-device=phone] .tabbar{display:grid;grid-template-columns:repeat(4,1fr)
     <div class="marker mono"><b>Selected work</b><span>Live demos and SPFx packages</span></div>
     <h2 class="title">Twelve <em>intranets.</em></h2>
     <div class="mosaic" id="mosaic"></div>
-    <div class="swipe mono"><span><b id="sw-now">01</b> / 12 &nbsp;Swipe</span><span class="arrows"><button type="button" id="sw-prev" aria-label="Previous project">&larr;</button><button type="button" id="sw-next" aria-label="Next project">&rarr;</button></span></div>
+    <div class="swipe mono"><span><b id="sw-now">01</b> / 12 &nbsp;Scroll</span><span class="arrows"><button type="button" id="sw-prev" aria-label="Previous project">&larr;</button><button type="button" id="sw-next" aria-label="Next project">&rarr;</button></span></div>
   </div>
 </section>
 
@@ -407,10 +406,8 @@ const DEMOS = [
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $ = id => document.getElementById(id);
 
-// Rows alternate 7/5 then 5/7 columns, so the mosaic never settles into a plain grid.
 $('mosaic').innerHTML = DEMOS.map((d, i) => {
-  const narrow = Math.floor(i / 2) % 2 ? i % 2 === 0 : i % 2 === 1;
-  return `<button type="button" class="tile${narrow ? ' n' : ''}" data-i="${i}">
+  return `<button type="button" class="tile" data-i="${i}">
     <span class="img"><img src="${d.shots[0]}" alt="${esc(d.name)} home page" loading="lazy">
       <span class="tag mono">${esc(d.ind)} / Live</span><span class="go" aria-hidden="true">↗</span>
       <span class="big" aria-hidden="true">${esc(d.ind)}</span></span>
@@ -448,8 +445,10 @@ dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') openDemo(cur -
   let i = 0;
   const go = k => m.scrollTo({ left: Math.max(0, Math.min(n - 1, k)) * step(), behavior: 'smooth' });
   const update = () => {
+    // i: card at the left edge (for the arrows); the counter shows 12 once the end is reached.
     i = Math.min(n - 1, Math.round(m.scrollLeft / step()));
-    now.textContent = String(i + 1).padStart(2, '0'); prev.disabled = i === 0; next.disabled = i === n - 1;
+    const atEnd = m.scrollLeft >= m.scrollWidth - m.clientWidth - 2, shown = atEnd ? n - 1 : i;
+    now.textContent = String(shown + 1).padStart(2, '0'); prev.disabled = i === 0; next.disabled = atEnd;
   };
   m.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
   prev.onclick = () => go(i - 1);
