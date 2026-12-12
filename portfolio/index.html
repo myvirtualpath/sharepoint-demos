@@ -137,6 +137,31 @@ dialog::backdrop{background:rgba(8,9,12,.78);backdrop-filter:blur(6px)}
 .v .step button{background:none;border:0;color:var(--fog);cursor:pointer;padding:0}
 .v .step button:hover{color:var(--paper)}
 @media (max-width:640px){.v{padding:20px}}
+/* package download: same request / password flow as the demos page */
+#unlock{width:min(460px,calc(100vw - 32px));padding:0;border:1px solid var(--rule-d);background:var(--ink);color:var(--paper)}
+#unlock .in{padding:26px 26px 22px}
+#unlock .top{display:flex;justify-content:space-between;align-items:center;color:var(--lime);padding-bottom:14px;border-bottom:1px solid var(--rule-d)}
+#unlock h2{font-size:28px;font-weight:600;letter-spacing:-.05em;line-height:1.05;margin:20px 0 8px}
+#unlock .sub{color:var(--fog);font-size:14.5px;margin:0 0 16px}
+#unlock label{display:block;color:var(--fog);margin:14px 0 6px}
+#unlock label span{text-transform:none;letter-spacing:0}
+#unlock input{width:100%;font:inherit;font-size:16px;padding:12px 14px;background:var(--ink2);color:var(--paper);border:1px solid var(--rule-d);border-radius:0}
+#unlock input:focus{outline:2px solid var(--lime);outline-offset:0;border-color:var(--lime)}
+#unlock input:disabled{opacity:.55}
+#unlock #unlock-pw{font-family:"IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+#unlock .msg{min-height:20px;margin:12px 0 4px;font-size:14px;color:var(--fog)}
+#unlock .msg.err{color:#ff8a7a}#unlock .msg.ok{color:var(--lime)}
+#unlock .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+#unlock .row .btn{justify-content:center;padding:0 10px}
+#unlock .row .btn:disabled{opacity:.6;cursor:progress}
+#unlock .switch{margin:20px 0 0;padding-top:14px;border-top:1px solid var(--rule-d);font-size:14px;color:var(--fog);line-height:1.8}
+#unlock .switch>span{display:block}
+#unlock .link{font:inherit;color:var(--paper);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
+#unlock .phone{font:inherit;color:var(--paper);background:none;border:0;padding:0 2px;cursor:pointer}
+#unlock .phone span{filter:blur(4.5px);user-select:none}
+#unlock img.tel{display:inline-block;vertical-align:-6px;background:#fff;padding:2px 4px;height:24px;width:auto}
+#unlock .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
 </style>
 </head>
 <body>
@@ -237,17 +262,42 @@ dialog::backdrop{background:rgba(8,9,12,.78);backdrop-filter:blur(6px)}
     <div class="pic"><img id="v-img" alt=""></div>
     <div class="bar">
       <div class="thumbs" id="v-thumbs"></div>
-      <div class="btns"><a class="btn fill" id="v-live" href="#" target="_blank" rel="noopener">Open live demo <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a><a class="btn" id="v-pkg" href="#">Get the package</a></div>
+      <div class="btns"><a class="btn fill" id="v-live" href="#" target="_blank" rel="noopener">Open live demo <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a><button class="btn" id="v-pkg" type="button">Get the package</button></div>
     </div>
     <div class="step mono"><button type="button" id="v-prev">Previous</button><button type="button" id="v-next">Next</button></div>
   </div>
 </dialog>
 
+<dialog id="unlock" aria-labelledby="unlock-title"><div class="in">
+<div class="top mono"><span>SharePoint package</span><button class="x" type="button" data-close aria-label="Close" style="width:36px;height:36px;border:1px solid var(--rule-d);background:none;color:var(--paper);font-size:20px;cursor:pointer">&times;</button></div>
+<h2 id="unlock-title">Download</h2>
+<form class="ask">
+<p class="sub">Each demo package has its own password. Request it here and you'll get it by email once Jeried Rosales approves.</p>
+<label class="mono" for="ask-name">Your name</label><input id="ask-name" name="fullname" autocomplete="name" maxlength="80" required>
+<label class="mono" for="ask-email">Work email</label><input id="ask-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+<label class="mono" for="ask-company">Company <span>(optional)</span></label><input id="ask-company" name="company" autocomplete="organization" maxlength="120">
+<input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="msg" role="status" aria-live="polite"></p>
+<div class="row"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn fill">Request access</button></div>
+<p class="switch"><span>Already have a password? <button type="button" class="link" data-view="pw">Enter it</button></span>
+<span>Questions? Call Jeried at <button type="button" class="phone" data-phone title="Show phone number" aria-label="Show phone number"><span aria-hidden="true">+63 900 000 0000</span></button></span></p>
+</form>
+<form class="pw" hidden>
+<p class="sub">Enter the password you received to unlock the download.</p>
+<label class="mono" for="unlock-pw">Password</label>
+<input id="unlock-pw" name="pw" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+<p class="msg" role="status" aria-live="polite"></p>
+<div class="row"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn fill">Unlock &amp; download</button></div>
+<p class="switch"><span>No password yet? <button type="button" class="link" data-view="ask">Request access</button></span>
+<span>Or call Jeried Rosales at <button type="button" class="phone" data-phone title="Show phone number" aria-label="Show phone number"><span aria-hidden="true">+63 900 000 0000</span></button></span></p>
+</form>
+</div></dialog>
+
 <script>
 const S = '../downloads/screenshots/';
 const five = s => [1,2,3,4,5].map(n => `${S}${s}/${n}.jpg`);
 const DEMOS = [
-  {id:'mshapiro', name:'M. Shapiro Connect', ind:'Real estate', live:'mshapiro-hub', line:'Property operations intranet', shots:['screenshot-1-home','screenshot-2-executive-dashboard','screenshot-3-property-finder','screenshot-4-departments','screenshot-5-dark-mode'].map(f => S + f + '.jpg'), about:'Property operations, maintenance, vendors, approvals, SOPs, onboarding and an executive dashboard, with separate views for employees, managers and executives.'},
+  {id:'mshapiro', name:'M. Shapiro Connect', ind:'Real estate', live:'mshapiro-hub', pkg:'mshapiro-connect-demo.sppkg', line:'Property operations intranet', shots:['screenshot-1-home','screenshot-2-executive-dashboard','screenshot-3-property-finder','screenshot-4-departments','screenshot-5-dark-mode'].map(f => S + f + '.jpg'), about:'Property operations, maintenance, vendors, approvals, SOPs, onboarding and an executive dashboard, with separate views for employees, managers and executives.'},
   {id:'concentrix', name:'Concentrix OneHub', ind:'BPO', live:'concentrix', line:'Contact-centre operations hub', shots:five('concentrix'), about:'Live operations ticker, shift schedules, SOP lookup, quality and workforce KPIs, approvals and a leadership directory.'},
   {id:'stlukes', name:'SLMC Clinical Operations', ind:'Healthcare', live:'stlukes', line:'Hospital operations intranet', shots:five('stlukes'), about:'Clinical news, hospital status and census, on-call roster, accreditation countdown, protocols library and staff directory.'},
   {id:'baker', name:'Baker McKenzie M&A Hub', ind:'Legal', live:'baker', line:'Law firm practice hub', shots:five('baker'), about:'News desk, matter tracker, billable-hour KPIs, conflict-check approvals, matter workspace and deal calendar.'},
@@ -258,7 +308,7 @@ const DEMOS = [
   {id:'ateneo', name:'Ateneo Faculty Portal', ind:'Education', live:'ateneo', line:'Faculty and research portal', shots:five('ateneo'), about:'Academic news and calendar, research grants pipeline, grade-change and grant endorsements, research dashboard.'},
   {id:'dict', name:'DICT Digital Services', ind:'Government', live:'dict', line:'Government services portal', shots:five('dict'), about:'GovPH banner with accessibility controls, regional rollout tracker, issuances library and incident reports.'},
   {id:'accenture', name:'Accenture Engagement Hub', ind:'Consulting', live:'accenture', line:'Consulting engagement hub', shots:five('accenture'), about:'Utilization and bench stats, engagement pipeline board, deal-review and staffing approvals, practice analytics.'},
-  {id:'ottomate', name:'OttoMate Hub', ind:'Technology', live:'ottomate-hub', line:'IT services and automation hub', shots:[S + 'ottomate-home.jpg'], about:'News, live tickets and client health, an automation centre of excellence, knowledge base, SOP centre and departments.'},
+  {id:'ottomate', name:'OttoMate Hub', ind:'Technology', live:'ottomate-hub', pkg:'ottomate-hub-intranet-demo.sppkg', line:'IT services and automation hub', shots:[S + 'ottomate-home.jpg'], about:'News, live tickets and client health, an automation centre of excellence, knowledge base, SOP centre and departments.'},
 ];
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $ = id => document.getElementById(id);
@@ -282,13 +332,14 @@ function openDemo(i) {
   cur = (i + DEMOS.length) % DEMOS.length;
   const d = DEMOS[cur];
   $('v-ind').textContent = `${d.ind} / ${d.line}`; $('v-title').textContent = d.name; $('v-about').textContent = d.about;
-  $('v-live').href = `../${d.live}/`; $('v-pkg').href = `../#${d.id}`;
+  $('v-live').href = `../${d.live}/`;
   $('v-thumbs').innerHTML = d.shots.length > 1 ? d.shots.map((s, j) => `<button type="button" aria-label="Screen ${j + 1}"><img src="${s}" alt=""></button>`).join('') : '';
   [...$('v-thumbs').children].forEach((b, j) => b.onclick = () => shot(d, j));
   shot(d, 0);
   if (!dlg.open) dlg.showModal();
 }
 document.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => openDemo(+t.dataset.i)));
+$('v-pkg').onclick = () => { const d = DEMOS[cur]; dlg.close(); openPackage({ name: d.name, pkg: d.pkg || `${d.id}-intranet-demo.sppkg` }); };
 $('v-prev').onclick = () => openDemo(cur - 1);
 $('v-next').onclick = () => openDemo(cur + 1);
 dlg.querySelector('[data-close]').onclick = () => dlg.close();
@@ -300,6 +351,72 @@ $('phone').addEventListener('click', e => {
   const img = new Image(); img.src = '../assets/c.png'; img.className = 'tel'; img.alt = 'Phone number of Jeried Rosales';
   e.currentTarget.replaceWith(img);
 });
+
+// Package download, same as the demos page: request a password (Apps Script emails Jeried to approve),
+// or enter one to decrypt the published .enc package in the browser.
+(() => {
+  const dlg = $('unlock'), form = dlg.querySelector('form.pw'), input = form.pw, msg = form.querySelector('.msg');
+  const ask = dlg.querySelector('form.ask'), f = ask.elements, submit = form.querySelector('[type=submit]');
+  let cur;
+  const view = v => { form.hidden = v !== 'pw'; ask.hidden = v !== 'ask'; (v === 'pw' ? input : f.fullname).focus(); };
+  dlg.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => view(b.dataset.view)));
+  const say = (t, kind = '') => { msg.textContent = t; msg.className = 'msg ' + kind; };
+  window.openPackage = d => {
+    cur = d; $('unlock-title').textContent = 'Download ' + d.name; form.reset(); say('');
+    ask.reset(); ask.querySelectorAll('input,button').forEach(x => { x.disabled = false; }); ask.querySelector('.msg').textContent = '';
+    dlg.showModal(); view('ask');
+  };
+  const out = ask.querySelector('.msg'), send = ask.querySelector('[type=submit]');
+  const tell = (t, kind = '') => { out.textContent = t; out.className = 'msg ' + kind; };
+  ask.addEventListener('submit', async e => {
+    e.preventDefault();
+    send.disabled = true; tell('Sending your request...');
+    try {
+      // text/plain keeps this a simple request, which Apps Script answers without a CORS preflight.
+      const res = await fetch('https://script.google.com/macros/s/AKfycbyrcTs0kYc0yDsmx3NGCHmsj_kdAIMvxyDfAhtLrQKteHWmC8BMaD987JjcNfaALW-F/exec', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ name: f.fullname.value, email: f.email.value, company: f.company.value, website: f.website.value, pkg: cur.pkg }) });
+      const r = await res.json();
+      if (r.ok) {
+        ask.querySelectorAll('input,[type=submit]').forEach(x => { x.disabled = true; });
+        send.disabled = true;
+        return tell(r.duplicate ? 'You already have a request waiting for this demo. You will get an email at ' + f.email.value + ' once it is approved.'
+          : 'Request sent. You will get the password by email at ' + f.email.value + ' once it is approved.', 'ok');
+      }
+      tell(r.error === 'invalid' ? 'Check your name and email address, then try again.'
+        : r.error === 'busy' ? 'Too many requests today. Please try again tomorrow, or call Jeried Rosales.'
+        : 'Your request could not be sent. Please try again, or call Jeried Rosales.', 'err');
+    } catch { tell('Your request could not be sent. Check your connection and try again, or call Jeried Rosales.', 'err'); }
+    send.disabled = false;
+  });
+  dlg.querySelectorAll('[data-phone]').forEach(b => b.addEventListener('click', () => {
+    dlg.querySelectorAll('[data-phone]').forEach(p => {
+      const img = new Image(116, 20); img.src = '../assets/c.png'; img.className = 'tel'; img.alt = 'Phone number of Jeried Rosales';
+      p.replaceWith(img);
+    });
+  }));
+  dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const pw = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (pw.length !== 16) return say('Passwords have 16 letters and numbers, like ABCD-EFGH-JKMN-PQRS.', 'err');
+    submit.disabled = true; say('Unlocking...');
+    try {
+      const res = await fetch('../downloads/' + cur.pkg + '.enc', { cache: 'no-store' });
+      if (!res.ok) throw new Error('fetch');
+      const buf = new Uint8Array(await res.arrayBuffer());
+      if (new TextDecoder().decode(buf.subarray(0, 4)) !== 'SPK1') throw new Error('format');
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: buf.subarray(4, 20), iterations: 600000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(20, 32) }, key, buf.subarray(32));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([plain], { type: 'application/octet-stream' })); a.download = cur.pkg;
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      dlg.close();
+    } catch (err) {
+      say(err.name === 'OperationError' ? 'That password does not match this demo. Check it and try again.' : 'The download could not be completed. Check your connection and try again.', 'err');
+    } finally { submit.disabled = false; }
+  });
+})();
 </script>
 </body>
 </html>
