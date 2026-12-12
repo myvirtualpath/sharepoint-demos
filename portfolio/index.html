@@ -3,191 +3,235 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jeried Rosales · Senior SharePoint Solutions Developer</title>
-<meta name="description" content="Jeried Rosales builds SharePoint intranets and business systems on the Microsoft 365 you already own. Twelve live intranet demos.">
+<title>Jeried Rosales, SharePoint Developer</title>
+<meta name="description" content="Jeried Rosales builds SharePoint intranets people actually use, on the Microsoft 365 you already own. Twelve live intranets to click through.">
 <link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--tx:#1d1d1f;--mu:#6e6e73;--soft:#f5f5f7;--line:#d2d2d7;--link:#0066cc;--gold:#b08a3e}
+:root{--ink:#141821;--slate:#5a6372;--mist:#eef1f5;--rule:#dde2e9;--brass:#a8823a;--blue:#1f5fbf}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:52px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--tx);background:#fff;line-height:1.47;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
-h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.025em;margin:0}
-a{color:var(--link);text-decoration:none}
-a:hover{text-decoration:underline}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
 img{display:block;max-width:100%}
-:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
-.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+@media (max-width:640px){.wrap{padding:0 20px}}
 
 /* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
-nav .wrap{display:flex;align-items:center;height:48px;gap:28px;font-size:12.5px}
-nav .brand{display:flex;align-items:center;gap:8px;color:var(--tx);font-weight:600;margin-right:auto}
-nav .brand img{width:22px;height:22px}
-nav a{color:var(--tx);opacity:.8}
-nav a:hover{opacity:1;text-decoration:none}
-@media (max-width:640px){nav .hide{display:none}}
-
-/* shared */
-section{padding:110px 0}
-.soft{background:var(--soft)}
-.center{text-align:center}
-.eyebrow{font-size:17px;font-weight:600;color:var(--gold);margin:0 0 6px}
-.big{font-size:clamp(40px,7vw,80px);font-weight:700;line-height:1.05}
-.h2{font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1.07}
-.lede{font-size:clamp(19px,2.2vw,24px);color:var(--mu);line-height:1.4;max-width:680px;margin:18px auto 0}
-.links{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-top:26px;font-size:19px}
-.links a::after,.more::after{content:" ›"}
-.pill{display:inline-block;background:var(--link);color:#fff;padding:11px 22px;border-radius:980px;font-size:17px}
-.pill:hover{background:#0077ed;text-decoration:none}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+nav .wrap{display:flex;align-items:center;gap:32px;height:64px;font-size:15px}
+nav .me{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;margin-right:auto}
+nav .me img{width:28px;height:28px}
+nav a:not(.me){text-decoration:none;color:var(--slate)}
+nav a:not(.me):hover{color:var(--ink)}
+nav .talk{color:var(--ink)!important;font-weight:600;border:1.5px solid var(--ink);padding:7px 16px;border-radius:99px}
+nav .talk:hover{background:var(--ink);color:#fff!important}
+@media (max-width:700px){nav .opt{display:none}}
 
 /* hero */
-.hero{padding:96px 0 0;text-align:center;overflow:hidden}
-.hero .logo{width:72px;height:72px;margin:0 auto 22px}
-.device{max-width:1080px;margin:64px auto 0;padding:0 22px}
-.device .screen{border-radius:18px 18px 0 0;overflow:hidden;border:10px solid #1d1d1f;border-bottom:0;box-shadow:0 30px 80px rgba(0,0,0,.18);aspect-ratio:16/9;background:#eee}
-.device img{width:100%;height:100%;object-fit:cover;object-position:top}
+.hero{padding:88px 0 0}
+.hero h1{font-size:clamp(44px,6vw,80px);font-weight:600;line-height:1;letter-spacing:-.04em}
+.hero .role{font-size:clamp(20px,2.2vw,26px);color:var(--slate);margin-top:14px;letter-spacing:-.01em}
+.hero .sub{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-end;justify-content:space-between;margin-top:40px}
+.hero .sub p{max-width:30em;color:var(--slate);font-size:19px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:99px;background:var(--ink);color:#fff;font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#2a3142}
+.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--mist)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
 
-/* numbers */
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
-.nums b{display:block;font-size:clamp(44px,6vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
-.nums span{color:var(--mu);font-size:17px}
+/* the wall: every intranet, drifting past */
+.wall{margin-top:72px;overflow:hidden;padding:8px 0 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.wall ul{display:flex;gap:28px;width:max-content;list-style:none;margin:0;padding:0;animation:drift 90s linear infinite}
+.wall:hover ul,.wall:focus-within ul{animation-play-state:paused}
+@keyframes drift{to{transform:translateX(calc(-50% - 14px))}}
+.wall button{display:block;width:440px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.wall .pic{aspect-ratio:16/10;border-radius:14px;overflow:hidden;box-shadow:0 1px 0 var(--rule),0 24px 48px -20px rgba(20,24,33,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.wall button:hover .pic{transform:translateY(-6px)}
+.wall img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wall .cap{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:15px}
+.wall .cap b{font-weight:600}
+.wall .cap span{color:var(--slate)}
+@media (max-width:640px){.wall button{width:300px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wall{overflow-x:auto}.wall ul{animation:none}}
 
-/* work tiles: first and last span the full width, the rest pair up */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1240px;margin:56px auto 0;padding:0 12px}
-.tile{background:var(--soft);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-align:center;padding:48px 32px 0;border:0;font:inherit;color:inherit;cursor:pointer}
-.tile:first-child,.tile:last-child{grid-column:1/-1}
-.tile:first-child{background:#000;color:#f5f5f7}
-.tile .ind{font-size:14px;font-weight:600;color:var(--gold);margin:0 0 4px}
-.tile .ind,.tile .t,.tile .l{display:block}
-.tile .t{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.025em;font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.1}
-.tile:first-child .t{font-size:clamp(32px,4.5vw,56px)}
-.tile .l{color:var(--mu);font-size:17px;margin:8px auto 0;max-width:460px}
-.tile:first-child .l{color:#a1a1a6}
-.tile .more{display:block;color:var(--link);font-size:17px;margin-top:14px}
-.tile .shot{display:block;margin:36px auto 0;width:92%;aspect-ratio:16/10;border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 -4px 30px rgba(0,0,0,.08);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.tile:first-child .shot,.tile:last-child .shot{width:80%;aspect-ratio:16/8}
-.tile .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
-.tile:hover .shot{transform:translateY(-6px)}
-@media (max-width:760px){.tiles{grid-template-columns:1fr}.tile{padding:40px 20px 0}.tile .shot,.tile:first-child .shot,.tile:last-child .shot{width:100%;aspect-ratio:16/10}}
+/* proof line */
+.proof{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.proof .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.proof p{padding:28px 0;font-size:17px;color:var(--slate)}
+.proof p+p{padding-left:32px;border-left:1px solid var(--rule)}
+.proof b{color:var(--ink);font-weight:600}
+@media (max-width:760px){.proof .wrap{grid-template-columns:1fr}.proof p+p{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
 
-/* capabilities */
-.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 40px;margin-top:64px}
-.caps h3{font-size:21px;font-weight:600;margin-bottom:8px}
-.caps p{margin:0;color:var(--mu);font-size:15px}
-@media (max-width:760px){.caps{grid-template-columns:1fr 1fr}}
-@media (max-width:480px){.caps,.nums{grid-template-columns:1fr}}
+/* sections */
+section{padding:128px 0}
+.title{font-size:clamp(34px,4.4vw,56px);font-weight:600;letter-spacing:-.035em;line-height:1.05;max-width:14em}
+.intro{color:var(--slate);font-size:19px;max-width:34em;margin-top:18px}
+
+/* work index with a sticky preview */
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;margin-top:64px;align-items:start}
+.index{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.index button{display:grid;grid-template-columns:120px 1fr;gap:4px 20px;width:100%;padding:20px 0;border:0;border-bottom:1px solid var(--rule);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.index .ind{color:var(--slate);font-size:14px;padding-top:7px}
+.index .name{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.25;transition:color .2s}
+.index .line{grid-column:2;color:var(--slate);font-size:15px}
+@media (min-width:901px){.index button[aria-current="true"] .name,.index button:hover .name{color:var(--blue)}}
+.preview{position:sticky;top:96px}
+.preview .pic{aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--mist);box-shadow:0 1px 0 var(--rule),0 30px 60px -24px rgba(20,24,33,.4)}
+.preview img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .25s}
+.preview p{margin-top:20px;color:var(--slate);max-width:36em}
+.preview .btns{margin-top:22px}
+.index .thumb{display:none}
+@media (max-width:900px){
+  .work{grid-template-columns:1fr;gap:0}
+  .preview{display:none}
+  .index button{grid-template-columns:1fr}
+  .index .line{grid-column:1}
+  .index .ind{padding:0}
+  .index .thumb{display:block;margin-top:14px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;box-shadow:0 1px 0 var(--rule),0 16px 32px -18px rgba(20,24,33,.35)}
+  .index .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+}
+
+/* skills */
+.skills{background:var(--mist)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 48px;margin-top:64px}
+.grid3 h3{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-bottom:10px}
+.grid3 p{color:var(--slate);font-size:16px}
+@media (max-width:860px){.grid3{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid3{grid-template-columns:1fr}}
 
 /* experience */
-.jobs{max-width:760px;margin:56px auto 0;list-style:none;padding:0}
-.jobs li{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
-.jobs li:last-child{border-bottom:1px solid var(--line)}
-.jobs .when{color:var(--mu);font-size:15px;padding-top:4px}
-.jobs h3{font-size:21px;font-weight:600}
-.jobs .org{color:var(--mu);margin:2px 0 8px;font-size:15px}
-.jobs p{margin:0;font-size:16px}
-@media (max-width:600px){.jobs li{grid-template-columns:1fr;gap:4px}}
+.jobs{list-style:none;margin:64px 0 0;padding:0;border-top:1px solid var(--ink)}
+.jobs li{display:grid;grid-template-columns:200px 1fr 1.3fr;gap:24px 48px;padding:32px 0;border-bottom:1px solid var(--rule)}
+.jobs .when{color:var(--slate);font-variant-numeric:tabular-nums}
+.jobs h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.jobs .org{color:var(--slate);font-size:15px;margin-top:2px}
+.jobs p.what{color:var(--ink);font-size:16px}
+@media (max-width:860px){.jobs li{grid-template-columns:1fr;gap:6px}}
 
 /* contact */
-.tel{height:22px;width:auto;display:inline-block;vertical-align:middle}
-#phone{font:inherit;color:var(--link);background:none;border:0;padding:0;cursor:pointer}
-#phone:hover{text-decoration:underline}
-#phone::after{content:" ›"}
-footer{background:var(--soft);color:var(--mu);font-size:12px;padding:20px 0;border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
-footer a{color:var(--tx)}
+.contact{background:var(--ink);color:#fff}
+.contact .title{color:#fff}
+.contact .intro{color:#aab2c0}
+.mail{display:inline-block;margin-top:48px;font-size:clamp(26px,4.2vw,52px);font-weight:600;letter-spacing:-.03em;text-decoration:none;border-bottom:2px solid var(--brass);padding-bottom:4px}
+.mail:hover{color:#e9d3a3}
+.more{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;font-size:16px}
+.more a,.more button{color:#aab2c0;text-decoration:none;font:inherit;background:none;border:0;padding:0;cursor:pointer}
+.more a:hover,.more button:hover{color:#fff}
+.tel{height:24px;width:auto;border-radius:4px;background:#fff;padding:2px 6px}
+footer{background:var(--ink);color:#7d8696;font-size:13px;border-top:1px solid #262c38}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding-top:24px;padding-bottom:24px}
+footer a{color:#aab2c0}
 
 /* project viewer */
-dialog{width:min(1000px,94vw);max-height:92vh;padding:0;border:0;border-radius:22px;overflow:auto;box-shadow:0 40px 100px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(10px)}
-.v{padding:56px 48px 40px;text-align:center;position:relative}
-.v .x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);font-size:20px;line-height:1;cursor:pointer;color:var(--tx)}
-.v h3{font-size:clamp(28px,4vw,40px);font-weight:700}
-.v p{color:var(--mu);font-size:17px;max-width:600px;margin:10px auto 0}
-.v .eyebrow{font-size:15px;margin:0 0 4px}
-.v .links{font-size:17px}
-.v .main{margin:32px auto 0;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
-.v .main img{width:100%;height:100%;object-fit:cover;object-position:top}
-.dots{display:flex;gap:10px;justify-content:center;margin-top:18px}
-.dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}
-.dots button[aria-pressed="true"]{background:var(--tx)}
-.v .steps{display:flex;justify-content:space-between;margin-top:28px;font-size:15px}
-.v .steps button{font:inherit;background:none;border:0;color:var(--link);cursor:pointer;padding:0}
-@media (max-width:600px){.v{padding:52px 18px 28px}}
+dialog{width:min(1080px,94vw);max-height:92vh;padding:0;border:0;border-radius:20px;overflow:auto;color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(20,24,33,.6);backdrop-filter:blur(8px)}
+.v{padding:40px 44px 36px}
+.v header{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+.v .ind{color:var(--slate);font-size:15px}
+.v h3{font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-top:4px}
+.v .about{color:var(--slate);max-width:44em;margin-top:12px}
+.v .x{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--mist);font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+.v .pic{margin-top:28px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--mist);box-shadow:0 0 0 1px var(--rule)}
+.v .pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.v .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-top:24px}
+.dots{display:flex;gap:8px}
+.dots button{width:44px;height:28px;padding:0;border:0;border-radius:6px;overflow:hidden;cursor:pointer;opacity:.45;box-shadow:0 0 0 1px var(--rule)}
+.dots button[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+.dots img{width:100%;height:100%;object-fit:cover;object-position:top}
+.v .step{display:flex;justify-content:space-between;margin-top:28px;padding-top:20px;border-top:1px solid var(--rule)}
+.v .step button{font:inherit;background:none;border:0;cursor:pointer;color:var(--slate);padding:0}
+.v .step button:hover{color:var(--ink)}
+@media (max-width:640px){.v{padding:28px 20px}}
 </style>
 </head>
 <body>
 
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="../jr-logo-256.png" alt="">Jeried Rosales</a>
-    <a href="#work">Work</a>
-    <a class="hide" href="#capabilities">Capabilities</a>
-    <a class="hide" href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
+    <a class="me" href="#top"><img src="../jr-logo-256.png" alt="">Jeried Rosales</a>
+    <a class="opt" href="#work">Work</a>
+    <a class="opt" href="#skills">Skills</a>
+    <a class="opt" href="#experience">Experience</a>
+    <a class="talk" href="#contact">Contact</a>
   </div>
 </nav>
 
 <main id="top">
-<section class="hero">
+<section class="hero" style="padding-bottom:0">
   <div class="wrap">
-    <img class="logo" src="../jr-logo-256.png" alt="">
-    <p class="eyebrow">Senior SharePoint Solutions Developer</p>
-    <h1 class="big">Jeried Rosales.</h1>
-    <p class="lede">Intranets and business systems, built on the Microsoft 365 you already own. No extra licences.</p>
-    <div class="links"><a href="#work">See the work</a><a href="#contact">Get in touch</a></div>
+    <h1>Jeried Rosales</h1>
+    <p class="role">Senior SharePoint Solutions Developer</p>
+    <div class="sub">
+      <p>SharePoint Online, Power Platform and Microsoft 365. Intranets, portals and business systems for healthcare, managed service providers and corporate teams. Based in Pampanga, Philippines.</p>
+      <div class="btns"><a class="btn" href="#work">View work</a><a class="btn line" href="#contact">Contact</a></div>
+    </div>
   </div>
-  <div class="device"><div class="screen"><img src="../downloads/screenshots/screenshot-1-home.jpg" alt="M. Shapiro Connect intranet home page"></div></div>
+  <div class="wall" aria-label="All twelve intranets"><ul id="wall"></ul></div>
 </section>
 
-<section class="soft">
-  <div class="wrap nums">
-    <div><b>10+</b><span>years in Microsoft 365</span></div>
-    <div><b>12</b><span>live intranets</span></div>
-    <div><b>$0</b><span>extra licensing</span></div>
-  </div>
-</section>
-
-<section id="work" style="padding-bottom:12px">
-  <div class="wrap center">
-    <h2 class="h2">The work.</h2>
-    <p class="lede">Twelve working intranets for twelve industries. Open any of them and click around.</p>
-  </div>
-  <div class="tiles" id="tiles"></div>
-</section>
-
-<section id="capabilities">
+<div class="proof">
   <div class="wrap">
-    <div class="center"><h2 class="h2">Everything Microsoft 365.<br>One developer.</h2></div>
-    <div class="caps">
-      <div><h3>SharePoint</h3><p>Architecture, governance, SPFx, hub sites, document management, Teams and Viva.</p></div>
-      <div><h3>Power Platform</h3><p>Power Apps, Power Automate approvals, Power BI dashboards, Power Pages and Forms.</p></div>
-      <div><h3>Copilot readiness</h3><p>SharePoint agents, permissions cleanup, metadata and oversharing remediation.</p></div>
-      <div><h3>Migration</h3><p>File servers, Google Drive and Dropbox to SharePoint. Classic sites made modern.</p></div>
-      <div><h3>Compliance</h3><p>Client extranets, HIPAA and ISO-ready audit rooms, retention and DLP.</p></div>
-      <div><h3>Code</h3><p>TypeScript, REST, Microsoft Graph, PnP PowerShell and JSON formatting.</p></div>
+    <p><b>10+ years</b> Microsoft 365 and web</p>
+    <p><b>12</b> live intranet demos</p>
+    <p><b>Native</b> Microsoft 365, no add-on licences</p>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <h2 class="title">Work</h2>
+    <p class="intro">Intranet demos built as SharePoint Framework (SPFx) packages. Each can be opened live or installed in a test tenant. Data is fictional.</p>
+    <div class="work">
+      <ol class="index" id="index"></ol>
+      <div class="preview" aria-live="polite">
+        <div class="pic"><img id="p-img" src="" alt=""></div>
+        <p id="p-about"></p>
+        <div class="btns"><a class="btn" id="p-live" href="#">Open live demo</a><button class="btn line" type="button" id="p-more">See all screens</button></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="experience" class="soft">
+<section id="skills" class="skills">
   <div class="wrap">
-    <div class="center"><h2 class="h2">Experience.</h2></div>
+    <h2 class="title">Skills</h2>
+    <div class="grid3">
+      <div><h3>SharePoint</h3><p>Site architecture, hub sites, SPFx web parts, document management, permissions, Teams and Viva.</p></div>
+      <div><h3>Power Platform</h3><p>Power Apps, Power Automate approvals, Power BI dashboards, Power Pages, Forms and Bookings.</p></div>
+      <div><h3>Copilot readiness</h3><p>Custom SharePoint agents, Copilot governance, permissions, metadata and oversharing remediation.</p></div>
+      <div><h3>Migration</h3><p>File servers, Google Drive and Dropbox moved into SharePoint. Classic sites rebuilt as modern ones.</p></div>
+      <div><h3>Compliance</h3><p>Client and partner extranets, HIPAA and ISO-ready audit rooms, retention and data loss prevention.</p></div>
+      <div><h3>Code</h3><p>TypeScript, REST, Microsoft Graph, PnP PowerShell, and JSON formatting for lists and views.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="title">Experience</h2>
     <ol class="jobs">
-      <li><div class="when">2026 – Now</div><div><h3>SharePoint Developer</h3><p class="org">Independent consultant</p><p>A complete SharePoint intranet for a healthcare revenue-cycle company: portals, HR hub, LMS, bookings and Power BI trackers, replacing paid SaaS.</p></div></li>
-      <li><div class="when">2022 – 2026</div><div><h3>Microsoft Solutions Developer</h3><p class="org">Far Out Solutions LLC</p><p>Intranets, knowledge bases and IT/HR ticketing, automated with Teams, Power Apps and Power Automate.</p></div></li>
-      <li><div class="when">2015 – 2022</div><div><h3>IT Service Desk Analyst</h3><p class="org">Tata Consultancy Services</p><p>Microsoft 365 and SharePoint support at enterprise scale.</p></div></li>
-      <li><div class="when">2012 – 2015</div><div><h3>Website Designer</h3><p class="org">Hibu Philippines</p><p>Responsive client websites. Where the eye for design comes from.</p></div></li>
+      <li><p class="when">2026 to now</p><div><h3>SharePoint Developer</h3><p class="org">Independent consultant</p></div><p class="what">SharePoint Online intranet and business systems for a healthcare revenue-cycle organization: employee portal, HR hub, LMS, bookings and Power BI dashboards. MSP project management and client extranets.</p></li>
+      <li><p class="when">2022 to 2026</p><div><h3>Microsoft Solutions Developer</h3><p class="org">Far Out Solutions LLC</p></div><p class="what">Intranets, knowledge bases and IT and HR ticketing, automated with Teams, Power Apps and Power Automate.</p></li>
+      <li><p class="when">2015 to 2022</p><div><h3>IT Service Desk Analyst</h3><p class="org">Tata Consultancy Services</p></div><p class="what">Tier 1 and 2 support for enterprise Microsoft 365 and SharePoint. Wrote and maintained knowledge-base articles.</p></li>
+      <li><p class="when">2012 to 2015</p><div><h3>Website Designer</h3><p class="org">Hibu Philippines</p></div><p class="what">Designed and maintained responsive client websites.</p></li>
     </ol>
   </div>
 </section>
 
-<section id="contact" class="center">
+<section id="contact" class="contact">
   <div class="wrap">
-    <h2 class="h2">Let's build yours.</h2>
-    <p class="lede">Tell me what your team runs on today. I'll show you what it could be in SharePoint.</p>
-    <p style="margin-top:30px"><a class="pill" href="mailto:iamjeriedr@gmail.com?subject=SharePoint%20project">Email me</a></p>
-    <div class="links"><a href="https://www.linkedin.com/in/jeriedrosales" target="_blank" rel="noopener">LinkedIn</a><button type="button" id="phone">Phone</button><a href="../">Demo downloads</a></div>
+    <h2 class="title">Contact</h2>
+    <p class="intro">Available for SharePoint and Microsoft 365 projects.</p>
+    <a class="mail" href="mailto:iamjeriedr@gmail.com?subject=SharePoint%20project">iamjeriedr@gmail.com</a>
+    <div class="more">
+      <a href="https://www.linkedin.com/in/jeriedrosales" target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" id="phone">Show phone number</button>
+      <a href="../">Download the demo packages</a>
+    </div>
   </div>
 </section>
 </main>
@@ -195,20 +239,23 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(10px)}
 <footer>
   <div class="wrap">
     <span>Designed and developed by Jeried Rosales, SharePoint Developer. Pampanga, Philippines.</span>
-    <span>Demos use fictional data and are not official systems of the companies shown. <a href="../legal/">Privacy &amp; terms</a></span>
+    <span>Demo data is fictional; these are not official systems of the companies shown. <a href="../legal/">Privacy and terms</a></span>
   </div>
 </footer>
 
 <dialog id="viewer" aria-labelledby="v-title">
   <div class="v">
-    <button class="x" type="button" data-close aria-label="Close">&times;</button>
-    <p class="eyebrow" id="v-ind"></p>
-    <h3 id="v-title"></h3>
-    <p id="v-about"></p>
-    <div class="links"><a id="v-live" href="#">Open live demo</a><a id="v-pkg" href="#">Get the package</a></div>
-    <div class="main"><img id="v-img" alt=""></div>
-    <div class="dots" id="v-dots"></div>
-    <div class="steps"><button type="button" id="v-prev">‹ Previous</button><button type="button" id="v-next">Next ›</button></div>
+    <header>
+      <div><p class="ind" id="v-ind"></p><h3 id="v-title"></h3></div>
+      <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    </header>
+    <p class="about" id="v-about"></p>
+    <div class="pic"><img id="v-img" alt=""></div>
+    <div class="bar">
+      <div class="dots" id="v-dots"></div>
+      <div class="btns"><a class="btn" id="v-live" href="#">Open live demo</a><a class="btn line" id="v-pkg" href="#">Get the package</a></div>
+    </div>
+    <div class="step"><button type="button" id="v-prev">Previous project</button><button type="button" id="v-next">Next project</button></div>
   </div>
 </dialog>
 
@@ -216,29 +263,50 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(10px)}
 const S = '../downloads/screenshots/';
 const five = s => [1,2,3,4,5].map(n => `${S}${s}/${n}.jpg`);
 const DEMOS = [
-  {id:'mshapiro', name:'M. Shapiro Connect', ind:'Real estate', live:'mshapiro-hub', line:'Every property, every team, one home.', shots:['screenshot-1-home','screenshot-2-executive-dashboard','screenshot-3-property-finder','screenshot-4-departments','screenshot-5-dark-mode'].map(f => S + f + '.jpg'), about:'For a multi-state real estate operator: property operations, maintenance, vendors, approvals, SOPs, onboarding and an executive dashboard, with employee, manager and executive views.'},
-  {id:'concentrix', name:'Concentrix OneHub', ind:'BPO', live:'concentrix', line:'Live ops for the floor.', shots:five('concentrix'), about:'Live operations ticker, shift schedules, SOP lookup, quality and workforce KPIs, approvals and leadership directory.'},
-  {id:'stlukes', name:'SLMC Clinical Operations', ind:'Healthcare', live:'stlukes', line:'Census, on-call and protocols.', shots:five('stlukes'), about:'Clinical news, hospital status and census, on-call roster, accreditation countdown, protocols library and staff directory.'},
-  {id:'baker', name:'Baker McKenzie M&A Hub', ind:'Legal', live:'baker', line:'Every matter, in order.', shots:five('baker'), about:'News desk, matter tracker, billable-hour KPIs, conflict-check approvals, matter workspace and deal calendar.'},
-  {id:'bdo', name:'BDO Branch Operations', ind:'Banking', live:'bdo', line:'Compliance, built in.', shots:five('bdo'), about:'Treasury FX strip, regulatory advisories, loan-waiver and wire approvals, compliance library and audit readiness.'},
-  {id:'dmci', name:'DMCI Project Control', ind:'Construction', live:'dmci', line:'From drawings to done.', shots:five('dmci'), about:'Project selector, safety counter, site conditions, critical-path schedule, drawings register and S-curve analytics.'},
-  {id:'sanmiguel', name:'San Miguel Operations', ind:'Manufacturing', live:'sanmiguel', line:'Every line, every batch.', shots:five('sanmiguel'), about:'Live line OEE, cold-chain tracking, batch release and work-order approvals, controlled SOPs and plant analytics.'},
-  {id:'smretail', name:'SM Retail Store Ops', ind:'Retail', live:'smretail', line:'Every store, in step.', shots:five('smretail'), about:'Campaign news, sale countdown, branch sales leaderboard, price-override and stock-transfer approvals.'},
-  {id:'ateneo', name:'Ateneo Faculty Portal', ind:'Education', live:'ateneo', line:'Teaching and research, together.', shots:five('ateneo'), about:'Academic news and calendar, research grants pipeline, grade-change and grant endorsements, research dashboard.'},
-  {id:'dict', name:'DICT Digital Services', ind:'Government', live:'dict', line:'Accessible by design.', shots:five('dict'), about:'GovPH banner with accessibility controls, regional rollout tracker, issuances library and incident reports.'},
-  {id:'accenture', name:'Accenture Engagement Hub', ind:'Consulting', live:'accenture', line:'The whole pipeline, at a glance.', shots:five('accenture'), about:'Utilization and bench stats, engagement pipeline board, deal-review and staffing approvals, practice analytics.'},
-  {id:'ottomate', name:'OttoMate Hub', ind:'Technology', live:'ottomate-hub', line:'Automation, centered.', shots:[S + 'ottomate-home.jpg'], about:'News, live tickets and client health, an Automation CoE, knowledge base, SOP centre and departments.'},
+  {id:'mshapiro', name:'M. Shapiro Connect', ind:'Real estate', live:'mshapiro-hub', line:'Property operations intranet', shots:['screenshot-1-home','screenshot-2-executive-dashboard','screenshot-3-property-finder','screenshot-4-departments','screenshot-5-dark-mode'].map(f => S + f + '.jpg'), about:'Property operations, maintenance, vendors, approvals, SOPs, onboarding and an executive dashboard, with separate views for employees, managers and executives.'},
+  {id:'concentrix', name:'Concentrix OneHub', ind:'BPO', live:'concentrix', line:'Contact-centre operations hub', shots:five('concentrix'), about:'Live operations ticker, shift schedules, SOP lookup, quality and workforce KPIs, approvals and a leadership directory.'},
+  {id:'stlukes', name:'SLMC Clinical Operations', ind:'Healthcare', live:'stlukes', line:'Hospital operations intranet', shots:five('stlukes'), about:'Clinical news, hospital status and census, on-call roster, accreditation countdown, protocols library and staff directory.'},
+  {id:'baker', name:'Baker McKenzie M&A Hub', ind:'Legal', live:'baker', line:'Law firm practice hub', shots:five('baker'), about:'News desk, matter tracker, billable-hour KPIs, conflict-check approvals, matter workspace and deal calendar.'},
+  {id:'bdo', name:'BDO Branch Operations', ind:'Banking', live:'bdo', line:'Branch operations and compliance portal', shots:five('bdo'), about:'Treasury FX strip, regulatory advisories, loan-waiver and wire approvals, compliance library and audit readiness.'},
+  {id:'dmci', name:'DMCI Project Control', ind:'Construction', live:'dmci', line:'Construction project control hub', shots:five('dmci'), about:'Project selector, safety counter, site conditions, critical-path schedule, drawings register and S-curve analytics.'},
+  {id:'sanmiguel', name:'San Miguel Operations', ind:'Manufacturing', live:'sanmiguel', line:'Manufacturing operations hub', shots:five('sanmiguel'), about:'Live line OEE, cold-chain tracking, batch release and work-order approvals, controlled SOPs and plant analytics.'},
+  {id:'smretail', name:'SM Retail Store Ops', ind:'Retail', live:'smretail', line:'Store operations hub', shots:five('smretail'), about:'Campaign news, sale countdown, branch sales leaderboard, price-override and stock-transfer approvals.'},
+  {id:'ateneo', name:'Ateneo Faculty Portal', ind:'Education', live:'ateneo', line:'Faculty and research portal', shots:five('ateneo'), about:'Academic news and calendar, research grants pipeline, grade-change and grant endorsements, research dashboard.'},
+  {id:'dict', name:'DICT Digital Services', ind:'Government', live:'dict', line:'Government services portal', shots:five('dict'), about:'GovPH banner with accessibility controls, regional rollout tracker, issuances library and incident reports.'},
+  {id:'accenture', name:'Accenture Engagement Hub', ind:'Consulting', live:'accenture', line:'Consulting engagement hub', shots:five('accenture'), about:'Utilization and bench stats, engagement pipeline board, deal-review and staffing approvals, practice analytics.'},
+  {id:'ottomate', name:'OttoMate Hub', ind:'Technology', live:'ottomate-hub', line:'IT services and automation hub', shots:[S + 'ottomate-home.jpg'], about:'News, live tickets and client health, an automation centre of excellence, knowledge base, SOP centre and departments.'},
 ];
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $ = id => document.getElementById(id);
 
-$('tiles').innerHTML = DEMOS.map((d, i) => `<button type="button" class="tile" data-i="${i}">
-  <span class="ind">${esc(d.ind)}</span><span class="t">${esc(d.name)}</span><span class="l">${esc(d.line)}</span><span class="more">Learn more</span>
-  <span class="shot"><img src="${d.shots[0]}" alt="" loading="lazy"></span></button>`).join('');
+// Hero wall: the list twice, so the drift loops seamlessly. The copy is hidden from assistive tech and the tab order.
+const card = (d, i, copy) => `<li${copy ? ' aria-hidden="true"' : ''}><button type="button" data-i="${i}"${copy ? ' tabindex="-1"' : ''}>
+  <span class="pic"><img src="${d.shots[0]}" alt="${copy ? '' : esc(d.name) + ' home page'}" loading="lazy"></span>
+  <span class="cap"><b>${esc(d.name)}</b><span>${esc(d.ind)}</span></span></button></li>`;
+$('wall').innerHTML = DEMOS.map((d, i) => card(d, i)).join('') + DEMOS.map((d, i) => card(d, i, true)).join('');
+
+// Work index: hovering or focusing a row swaps the sticky preview; clicking opens the full viewer.
+$('index').innerHTML = DEMOS.map((d, i) => `<li><button type="button" data-i="${i}">
+  <span class="ind">${esc(d.ind)}</span><span class="name">${esc(d.name)}</span><span class="line">${esc(d.line)}</span>
+  <span class="thumb"><img src="${d.shots[0]}" alt="" loading="lazy"></span></button></li>`).join('');
+let sel = 0;
+function preview(i) {
+  sel = i; const d = DEMOS[i];
+  $('p-img').src = d.shots[0]; $('p-img').alt = d.name + ' home page';
+  $('p-about').textContent = d.about; $('p-live').href = `../${d.live}/`;
+  document.querySelectorAll('#index button').forEach((b, j) => b.setAttribute('aria-current', i === j));
+}
+document.querySelectorAll('#index button').forEach(b => {
+  const i = +b.dataset.i;
+  b.addEventListener('mouseenter', () => preview(i));
+  b.addEventListener('focus', () => preview(i));
+});
+preview(0);
+$('p-more').onclick = () => openDemo(sel);
 
 const dlg = $('viewer'); let cur = 0;
 function shot(d, i) {
-  $('v-img').src = d.shots[i]; $('v-img').alt = `${d.name}, screen ${i + 1}`;
+  $('v-img').src = d.shots[i]; $('v-img').alt = `${d.name}, screen ${i + 1} of ${d.shots.length}`;
   [...$('v-dots').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
 }
 function openDemo(i) {
@@ -246,12 +314,12 @@ function openDemo(i) {
   const d = DEMOS[cur];
   $('v-ind').textContent = d.ind; $('v-title').textContent = d.name; $('v-about').textContent = d.about;
   $('v-live').href = `../${d.live}/`; $('v-pkg').href = `../#${d.id}`;
-  $('v-dots').innerHTML = d.shots.length > 1 ? d.shots.map((_, j) => `<button type="button" aria-label="Screen ${j + 1}"></button>`).join('') : '';
+  $('v-dots').innerHTML = d.shots.length > 1 ? d.shots.map((s, j) => `<button type="button" aria-label="Screen ${j + 1}"><img src="${s}" alt=""></button>`).join('') : '';
   [...$('v-dots').children].forEach((b, j) => b.onclick = () => shot(d, j));
   shot(d, 0);
   if (!dlg.open) dlg.showModal();
 }
-document.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => openDemo(+t.dataset.i)));
+document.querySelectorAll('#wall button, #index button').forEach(b => b.addEventListener('click', () => openDemo(+b.dataset.i)));
 $('v-prev').onclick = () => openDemo(cur - 1);
 $('v-next').onclick = () => openDemo(cur + 1);
 dlg.querySelector('[data-close]').onclick = () => dlg.close();
