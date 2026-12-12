@@ -4,258 +4,234 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jeried Rosales, SharePoint Developer</title>
-<meta name="description" content="Jeried Rosales builds SharePoint intranets people actually use, on the Microsoft 365 you already own. Twelve live intranets to click through.">
+<meta name="description" content="Jeried Rosales, Senior SharePoint Solutions Developer. SharePoint Online, Power Platform and Microsoft 365. Twelve live intranet demos.">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#141821;--slate:#5a6372;--mist:#eef1f5;--rule:#dde2e9;--brass:#a8823a;--blue:#1f5fbf}
+:root{--ink:#14161c;--ink2:#1c1f27;--paper:#fff;--fog:#a3a9b8;--grey:#5b6170;--rule-d:#2b2f3a;--rule-l:#e3e5ea;--gold:#c9a24f}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:Inter,system-ui,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 a{color:inherit}
 img{display:block;max-width:100%}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
-@media (max-width:640px){.wrap{padding:0 20px}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+@media (max-width:700px){.wrap{padding:0 20px}}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
 
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-nav .wrap{display:flex;align-items:center;gap:32px;height:64px;font-size:15px}
-nav .me{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;margin-right:auto}
-nav .me img{width:28px;height:28px}
-nav a:not(.me){text-decoration:none;color:var(--slate)}
-nav a:not(.me):hover{color:var(--ink)}
-nav .talk{color:var(--ink)!important;font-weight:600;border:1.5px solid var(--ink);padding:7px 16px;border-radius:99px}
-nav .talk:hover{background:var(--ink);color:#fff!important}
-@media (max-width:700px){nav .opt{display:none}}
+/* light planes */
+.light{background:var(--paper);color:var(--ink)}
+
+/* header */
+.head{position:sticky;top:0;z-index:30;background:rgba(20,22,28,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule-d)}
+.head .wrap{display:flex;align-items:center;gap:36px;height:72px}
+.head .logo{margin-right:auto;display:block}
+.head .logo img{width:34px;height:34px}
+.head a.mono{text-decoration:none;color:var(--fog)}
+.head a.mono:hover{color:var(--paper)}
+@media (max-width:700px){.head .opt{display:none}}
+
+/* section marker: label left, meta right, rule under */
+.marker{display:flex;justify-content:space-between;gap:20px;padding:22px 0 18px;border-bottom:1px solid var(--rule-d);color:var(--fog)}
+.marker b{font-weight:400;color:var(--gold)}
+.light .marker{border-color:var(--rule-l);color:var(--grey)}
+.light .marker b{color:#8a6a22}
+section{padding:0 0 140px}
+.title{font-size:clamp(48px,7vw,104px);font-weight:600;letter-spacing:-.065em;line-height:.92;margin:72px 0 0}
 
 /* hero */
-.hero{padding:88px 0 0}
-.hero h1{font-size:clamp(44px,6vw,80px);font-weight:600;line-height:1;letter-spacing:-.04em}
-.hero .role{font-size:clamp(20px,2.2vw,26px);color:var(--slate);margin-top:14px;letter-spacing:-.01em}
-.hero .sub{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-end;justify-content:space-between;margin-top:40px}
-.hero .sub p{max-width:30em;color:var(--slate);font-size:19px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:99px;background:var(--ink);color:#fff;font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{background:#2a3142}
-.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn.line:hover{background:var(--mist)}
+.hero{padding-bottom:0;min-height:calc(100svh - 72px);display:flex;flex-direction:column}
+.hero .wrap{flex:1;display:flex;flex-direction:column;width:100%}
+.hero h1{font-size:clamp(64px,13.5vw,200px);font-weight:600;letter-spacing:-.075em;line-height:.84;text-transform:uppercase;margin-top:clamp(40px,7vh,96px)}
+.hero h1 span{display:block}
+.hero .rule{height:1px;background:var(--gold);margin:clamp(32px,5vh,56px) 0 0;width:42%;align-self:flex-end}
+.hero .foot{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-top:auto;padding:48px 0 40px}
+.hero .lede{font-size:clamp(20px,1.9vw,26px);letter-spacing:-.025em;line-height:1.3;max-width:22em}
+.hero .lede span{color:var(--fog)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--fog);margin-bottom:28px}
+.facts b{color:var(--paper);font-weight:600}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:14px;height:50px;padding:0 22px;text-decoration:none;border:1px solid var(--paper);color:var(--paper);background:none;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.btn:hover{background:rgba(255,255,255,.08)}
+.btn.fill{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.fill:hover{background:#d8b465}
+@media (max-width:860px){.hero .foot{grid-template-columns:1fr}.hero .rule{width:70%}}
 
-/* the wall: every intranet, drifting past */
-.wall{margin-top:72px;overflow:hidden;padding:8px 0 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.wall ul{display:flex;gap:28px;width:max-content;list-style:none;margin:0;padding:0;animation:drift 90s linear infinite}
-.wall:hover ul,.wall:focus-within ul{animation-play-state:paused}
-@keyframes drift{to{transform:translateX(calc(-50% - 14px))}}
-.wall button{display:block;width:440px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.wall .pic{aspect-ratio:16/10;border-radius:14px;overflow:hidden;box-shadow:0 1px 0 var(--rule),0 24px 48px -20px rgba(20,24,33,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.wall button:hover .pic{transform:translateY(-6px)}
-.wall img{width:100%;height:100%;object-fit:cover;object-position:top}
-.wall .cap{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:15px}
-.wall .cap b{font-weight:600}
-.wall .cap span{color:var(--slate)}
-@media (max-width:640px){.wall button{width:300px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wall{overflow-x:auto}.wall ul{animation:none}}
+/* work mosaic: rows alternate wide/narrow */
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);gap:56px 28px;margin-top:72px}
+.tile{grid-column:span 7;display:flex;flex-direction:column;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left}
+.tile.n{grid-column:span 5}
+.tile .img{position:relative;display:block;height:clamp(320px,36vw,520px);overflow:hidden;background:var(--ink2)}
+.tile .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;filter:brightness(.62) saturate(.85);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s}
+.tile:hover .img img,.tile:focus-visible .img img{transform:scale(1.035);filter:none}
+.tile .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,28,0) 40%,rgba(20,22,28,.9) 100%)}
+.tile .tag{position:absolute;z-index:1;top:16px;left:16px;background:var(--ink);color:var(--paper);padding:6px 10px}
+.tile .go{position:absolute;z-index:1;top:16px;right:16px;width:36px;height:36px;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-size:18px}
+.tile .big{position:absolute;z-index:1;left:24px;right:24px;bottom:18px;font-size:clamp(40px,5.6vw,84px);font-weight:600;letter-spacing:-.07em;line-height:.88;text-transform:uppercase}
+.tile.n .big{font-size:clamp(36px,4.2vw,64px)}
+.tile .cap{display:flex;justify-content:space-between;gap:20px;padding:16px 0 14px;border-bottom:1px solid var(--rule-d)}
+.tile .cap b{font-size:18px;font-weight:700;letter-spacing:-.03em}
+.tile .cap span{color:var(--fog);font-size:14px;text-align:right}
+@media (max-width:860px){.tile,.tile.n{grid-column:1/-1}.tile .img{height:clamp(240px,62vw,420px)}}
 
-/* proof line */
-.proof{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.proof .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
-.proof p{padding:28px 0;font-size:17px;color:var(--slate)}
-.proof p+p{padding-left:32px;border-left:1px solid var(--rule)}
-.proof b{color:var(--ink);font-weight:600}
-@media (max-width:760px){.proof .wrap{grid-template-columns:1fr}.proof p+p{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
-
-/* sections */
-section{padding:128px 0}
-.title{font-size:clamp(34px,4.4vw,56px);font-weight:600;letter-spacing:-.035em;line-height:1.05;max-width:14em}
-.intro{color:var(--slate);font-size:19px;max-width:34em;margin-top:18px}
-
-/* work index with a sticky preview */
-.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;margin-top:64px;align-items:start}
-.index{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.index button{display:grid;grid-template-columns:120px 1fr;gap:4px 20px;width:100%;padding:20px 0;border:0;border-bottom:1px solid var(--rule);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.index .ind{color:var(--slate);font-size:14px;padding-top:7px}
-.index .name{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.25;transition:color .2s}
-.index .line{grid-column:2;color:var(--slate);font-size:15px}
-@media (min-width:901px){.index button[aria-current="true"] .name,.index button:hover .name{color:var(--blue)}}
-.preview{position:sticky;top:96px}
-.preview .pic{aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--mist);box-shadow:0 1px 0 var(--rule),0 30px 60px -24px rgba(20,24,33,.4)}
-.preview img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .25s}
-.preview p{margin-top:20px;color:var(--slate);max-width:36em}
-.preview .btns{margin-top:22px}
-.index .thumb{display:none}
-@media (max-width:900px){
-  .work{grid-template-columns:1fr;gap:0}
-  .preview{display:none}
-  .index button{grid-template-columns:1fr}
-  .index .line{grid-column:1}
-  .index .ind{padding:0}
-  .index .thumb{display:block;margin-top:14px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;box-shadow:0 1px 0 var(--rule),0 16px 32px -18px rgba(20,24,33,.35)}
-  .index .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
-}
-
-/* skills */
-.skills{background:var(--mist)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 48px;margin-top:64px}
-.grid3 h3{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-bottom:10px}
-.grid3 p{color:var(--slate);font-size:16px}
-@media (max-width:860px){.grid3{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.grid3{grid-template-columns:1fr}}
+/* rows: skills */
+.rows{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--rule-l)}
+.rows li{display:grid;grid-template-columns:1fr minmax(0,26em);gap:16px 48px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--rule-l)}
+.rows h3{font-size:clamp(30px,3.4vw,48px);font-weight:500;letter-spacing:-.055em;line-height:1.05}
+.rows p{color:var(--grey);font-size:16px}
+@media (max-width:760px){.rows li{grid-template-columns:1fr}}
 
 /* experience */
-.jobs{list-style:none;margin:64px 0 0;padding:0;border-top:1px solid var(--ink)}
-.jobs li{display:grid;grid-template-columns:200px 1fr 1.3fr;gap:24px 48px;padding:32px 0;border-bottom:1px solid var(--rule)}
-.jobs .when{color:var(--slate);font-variant-numeric:tabular-nums}
-.jobs h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
-.jobs .org{color:var(--slate);font-size:15px;margin-top:2px}
-.jobs p.what{color:var(--ink);font-size:16px}
-@media (max-width:860px){.jobs li{grid-template-columns:1fr;gap:6px}}
+.jobs{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--rule-d)}
+.jobs li{display:grid;grid-template-columns:190px minmax(0,1fr) minmax(0,26em);gap:12px 48px;padding:30px 0;border-bottom:1px solid var(--rule-d)}
+.jobs .when{color:var(--gold);padding-top:8px}
+.jobs h3{font-size:clamp(26px,2.6vw,36px);font-weight:600;letter-spacing:-.05em;line-height:1.1}
+.jobs .org{color:var(--fog);margin-top:4px}
+.jobs p.what{color:var(--fog);font-size:16px;padding-top:6px}
+@media (max-width:900px){.jobs li{grid-template-columns:1fr}.jobs .when{padding:0}}
 
 /* contact */
-.contact{background:var(--ink);color:#fff}
-.contact .title{color:#fff}
-.contact .intro{color:#aab2c0}
-.mail{display:inline-block;margin-top:48px;font-size:clamp(26px,4.2vw,52px);font-weight:600;letter-spacing:-.03em;text-decoration:none;border-bottom:2px solid var(--brass);padding-bottom:4px}
-.mail:hover{color:#e9d3a3}
-.more{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;font-size:16px}
-.more a,.more button{color:#aab2c0;text-decoration:none;font:inherit;background:none;border:0;padding:0;cursor:pointer}
-.more a:hover,.more button:hover{color:#fff}
-.tel{height:24px;width:auto;border-radius:4px;background:#fff;padding:2px 6px}
-footer{background:var(--ink);color:#7d8696;font-size:13px;border-top:1px solid #262c38}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding-top:24px;padding-bottom:24px}
-footer a{color:#aab2c0}
+.contact{padding-bottom:96px}
+.contact .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end;margin-top:72px}
+.contact .title{margin:0}
+.contact p{color:var(--grey);font-size:19px;max-width:26em}
+.biglink{display:inline-flex;align-items:center;gap:14px;margin-top:22px;font-size:clamp(32px,3.6vw,48px);font-weight:500;letter-spacing:-.05em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px}
+.biglink:hover{border-color:var(--gold)}
+.small{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;color:var(--grey)}
+.small a,.small button{color:var(--ink);text-decoration:none;font:inherit;background:none;border:0;padding:0;cursor:pointer;text-transform:inherit;letter-spacing:inherit}
+.small a:hover,.small button:hover{text-decoration:underline}
+.tel{height:22px;width:auto}
+@media (max-width:860px){.contact .grid{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--rule-d);color:var(--fog)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;padding-top:24px;padding-bottom:28px}
+footer a{color:var(--paper)}
 
 /* project viewer */
-dialog{width:min(1080px,94vw);max-height:92vh;padding:0;border:0;border-radius:20px;overflow:auto;color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.4)}
-dialog::backdrop{background:rgba(20,24,33,.6);backdrop-filter:blur(8px)}
-.v{padding:40px 44px 36px}
-.v header{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
-.v .ind{color:var(--slate);font-size:15px}
-.v h3{font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-top:4px}
-.v .about{color:var(--slate);max-width:44em;margin-top:12px}
-.v .x{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--mist);font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
-.v .pic{margin-top:28px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--mist);box-shadow:0 0 0 1px var(--rule)}
+dialog{width:min(1160px,94vw);max-height:92vh;padding:0;border:1px solid var(--rule-d);background:var(--ink);color:var(--paper);overflow:auto}
+dialog::backdrop{background:rgba(8,9,12,.78);backdrop-filter:blur(6px)}
+.v{padding:28px 32px 32px}
+.v .top{display:flex;justify-content:space-between;align-items:center;color:var(--fog);padding-bottom:16px;border-bottom:1px solid var(--rule-d)}
+.v .x{width:40px;height:40px;border:1px solid var(--rule-d);background:none;color:var(--paper);font-size:22px;cursor:pointer}
+.v h3{font-size:clamp(36px,4.6vw,64px);font-weight:600;letter-spacing:-.065em;line-height:.95;text-transform:uppercase;margin-top:28px}
+.v .about{color:var(--fog);max-width:44em;margin-top:14px}
+.v .pic{margin-top:28px;aspect-ratio:16/10;overflow:hidden;background:var(--ink2)}
 .v .pic img{width:100%;height:100%;object-fit:cover;object-position:top}
-.v .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-top:24px}
-.dots{display:flex;gap:8px}
-.dots button{width:44px;height:28px;padding:0;border:0;border-radius:6px;overflow:hidden;cursor:pointer;opacity:.45;box-shadow:0 0 0 1px var(--rule)}
-.dots button[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 2px var(--ink)}
-.dots img{width:100%;height:100%;object-fit:cover;object-position:top}
-.v .step{display:flex;justify-content:space-between;margin-top:28px;padding-top:20px;border-top:1px solid var(--rule)}
-.v .step button{font:inherit;background:none;border:0;cursor:pointer;color:var(--slate);padding:0}
-.v .step button:hover{color:var(--ink)}
-@media (max-width:640px){.v{padding:28px 20px}}
+.v .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-top:20px}
+.thumbs{display:flex;gap:8px}
+.thumbs button{width:64px;height:40px;padding:0;border:1px solid var(--rule-d);overflow:hidden;cursor:pointer;opacity:.5;background:none}
+.thumbs button[aria-pressed="true"]{opacity:1;border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover;object-position:top}
+.v .step{display:flex;justify-content:space-between;margin-top:24px;padding-top:16px;border-top:1px solid var(--rule-d)}
+.v .step button{background:none;border:0;color:var(--fog);cursor:pointer;padding:0}
+.v .step button:hover{color:var(--paper)}
+@media (max-width:640px){.v{padding:20px}}
 </style>
 </head>
 <body>
 
-<nav aria-label="Main">
+<header class="head">
   <div class="wrap">
-    <a class="me" href="#top" aria-label="Jeried Rosales, back to top"><img src="../jr-logo-256.png" alt=""></a>
-    <a class="opt" href="#work">Work</a>
-    <a class="opt" href="#skills">Skills</a>
-    <a class="opt" href="#experience">Experience</a>
-    <a class="talk" href="#contact">Contact</a>
+    <a class="logo" href="#top" aria-label="Jeried Rosales, back to top"><img src="../jr-logo-256.png" alt=""></a>
+    <a class="mono opt" href="#work">Work</a>
+    <a class="mono opt" href="#skills">Skills</a>
+    <a class="mono opt" href="#experience">Experience</a>
+    <a class="mono" href="#contact">Contact</a>
   </div>
-</nav>
+</header>
 
 <main id="top">
-<section class="hero" style="padding-bottom:0">
+<section class="hero">
   <div class="wrap">
-    <h1>Jeried Rosales</h1>
-    <p class="role">Senior SharePoint Solutions Developer</p>
-    <div class="sub">
-      <p>SharePoint Online, Power Platform and Microsoft 365. Intranets, portals and business systems for healthcare, managed service providers and corporate teams. Based in Pampanga, Philippines.</p>
-      <div class="btns"><a class="btn" href="#work">View work</a><a class="btn line" href="#contact">Contact</a></div>
-    </div>
-  </div>
-  <div class="wall" aria-label="All twelve intranets"><ul id="wall"></ul></div>
-</section>
-
-<div class="proof">
-  <div class="wrap">
-    <p><b>10+ years</b> Microsoft 365 and web</p>
-    <p><b>12</b> live intranet demos</p>
-    <p><b>Native</b> Microsoft 365, no add-on licences</p>
-  </div>
-</div>
-
-<section id="work">
-  <div class="wrap">
-    <h2 class="title">Work</h2>
-    <p class="intro">Intranet demos built as SharePoint Framework (SPFx) packages. Each can be opened live or installed in a test tenant. Data is fictional.</p>
-    <div class="work">
-      <ol class="index" id="index"></ol>
-      <div class="preview" aria-live="polite">
-        <div class="pic"><img id="p-img" src="" alt=""></div>
-        <p id="p-about"></p>
-        <div class="btns"><a class="btn" id="p-live" href="#">Open live demo</a><button class="btn line" type="button" id="p-more">See all screens</button></div>
+    <div class="marker mono"><b>SharePoint developer</b><span>Pampanga, PH / Remote</span></div>
+    <h1><span>Jeried</span><span>Rosales</span></h1>
+    <div class="rule"></div>
+    <div class="foot">
+      <p class="lede">Senior SharePoint Solutions Developer. <span>SharePoint Online, Power Platform and Microsoft 365 for healthcare, managed service providers and corporate teams.</span></p>
+      <div>
+        <div class="facts mono"><span><b>10+</b> years</span><span><b>12</b> live demos</span><span><b>0</b> add-on licences</span></div>
+        <div class="btns"><a class="btn fill" href="#work">View work</a><a class="btn" href="#contact">Contact</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="skills" class="skills">
+<section id="work">
   <div class="wrap">
-    <h2 class="title">Skills</h2>
-    <div class="grid3">
-      <div><h3>SharePoint</h3><p>Site architecture, hub sites, SPFx web parts, document management, permissions, Teams and Viva.</p></div>
-      <div><h3>Power Platform</h3><p>Power Apps, Power Automate approvals, Power BI dashboards, Power Pages, Forms and Bookings.</p></div>
-      <div><h3>Copilot readiness</h3><p>Custom SharePoint agents, Copilot governance, permissions, metadata and oversharing remediation.</p></div>
-      <div><h3>Migration</h3><p>File servers, Google Drive and Dropbox moved into SharePoint. Classic sites rebuilt as modern ones.</p></div>
-      <div><h3>Compliance</h3><p>Client and partner extranets, HIPAA and ISO-ready audit rooms, retention and data loss prevention.</p></div>
-      <div><h3>Code</h3><p>TypeScript, REST, Microsoft Graph, PnP PowerShell, and JSON formatting for lists and views.</p></div>
-    </div>
+    <div class="marker mono"><b>Selected work</b><span>Live demos and SPFx packages</span></div>
+    <h2 class="title">Twelve intranets.</h2>
+    <div class="mosaic" id="mosaic"></div>
+  </div>
+</section>
+
+<section id="skills" class="light">
+  <div class="wrap">
+    <div class="marker mono"><b>Skills</b><span>Microsoft 365</span></div>
+    <h2 class="title">What I work on.</h2>
+    <ul class="rows">
+      <li><h3>SharePoint</h3><p>Site architecture, hub sites, SPFx web parts, document management, permissions, Teams and Viva.</p></li>
+      <li><h3>Power Platform</h3><p>Power Apps, Power Automate approvals, Power BI dashboards, Power Pages, Forms and Bookings.</p></li>
+      <li><h3>Copilot readiness</h3><p>Custom SharePoint agents, Copilot governance, permissions, metadata and oversharing remediation.</p></li>
+      <li><h3>Migration</h3><p>File servers, Google Drive and Dropbox to SharePoint Online. Classic-to-modern upgrades.</p></li>
+      <li><h3>Compliance</h3><p>Client and partner extranets, HIPAA and ISO-ready audit rooms, retention and DLP policies.</p></li>
+      <li><h3>Development</h3><p>TypeScript, REST, Microsoft Graph, PnP PowerShell, and JSON column and view formatting.</p></li>
+    </ul>
   </div>
 </section>
 
 <section id="experience">
   <div class="wrap">
-    <h2 class="title">Experience</h2>
+    <div class="marker mono"><b>Experience</b><span>2012 to now</span></div>
+    <h2 class="title">Experience.</h2>
     <ol class="jobs">
-      <li><p class="when">2026 to now</p><div><h3>SharePoint Developer</h3><p class="org">Independent consultant</p></div><p class="what">SharePoint Online intranet and business systems for a healthcare revenue-cycle organization: employee portal, HR hub, LMS, bookings and Power BI dashboards. MSP project management and client extranets.</p></li>
-      <li><p class="when">2022 to 2026</p><div><h3>Microsoft Solutions Developer</h3><p class="org">Far Out Solutions LLC</p></div><p class="what">Intranets, knowledge bases and IT and HR ticketing, automated with Teams, Power Apps and Power Automate.</p></li>
-      <li><p class="when">2015 to 2022</p><div><h3>IT Service Desk Analyst</h3><p class="org">Tata Consultancy Services</p></div><p class="what">Tier 1 and 2 support for enterprise Microsoft 365 and SharePoint. Wrote and maintained knowledge-base articles.</p></li>
-      <li><p class="when">2012 to 2015</p><div><h3>Website Designer</h3><p class="org">Hibu Philippines</p></div><p class="what">Designed and maintained responsive client websites.</p></li>
+      <li><p class="when mono">Mar 2026 – Now</p><div><h3>SharePoint Developer</h3><p class="org">Independent consultant</p></div><p class="what">SharePoint Online intranet and business systems for a healthcare revenue-cycle organization: employee portal, HR hub, LMS, bookings and Power BI dashboards. MSP project management and client extranets.</p></li>
+      <li><p class="when mono">2022 – 2026</p><div><h3>Microsoft Solutions Developer</h3><p class="org">Far Out Solutions LLC</p></div><p class="what">Intranets, knowledge bases and IT and HR ticketing, automated with Teams, Power Apps and Power Automate.</p></li>
+      <li><p class="when mono">2015 – 2022</p><div><h3>IT Service Desk Analyst</h3><p class="org">Tata Consultancy Services</p></div><p class="what">Tier 1 and 2 support for enterprise Microsoft 365 and SharePoint. Wrote and maintained knowledge-base articles.</p></li>
+      <li><p class="when mono">2012 – 2015</p><div><h3>Website Designer</h3><p class="org">Hibu Philippines</p></div><p class="what">Designed and maintained responsive client websites.</p></li>
     </ol>
   </div>
 </section>
 
-<section id="contact" class="contact">
+<section id="contact" class="light contact">
   <div class="wrap">
-    <h2 class="title">Contact</h2>
-    <p class="intro">Available for SharePoint and Microsoft 365 projects.</p>
-    <a class="mail" href="mailto:iamjeriedr@gmail.com?subject=SharePoint%20project">iamjeriedr@gmail.com</a>
-    <div class="more">
-      <a href="https://www.linkedin.com/in/jeriedrosales" target="_blank" rel="noopener">LinkedIn</a>
-      <button type="button" id="phone">Show phone number</button>
-      <a href="../">Download the demo packages</a>
+    <div class="marker mono"><b>Contact</b><span>Available for projects</span></div>
+    <div class="grid">
+      <h2 class="title">Contact.</h2>
+      <div>
+        <p>Available for SharePoint and Microsoft 365 projects.</p>
+        <a class="biglink" href="mailto:iamjeriedr@gmail.com?subject=SharePoint%20project">Email me <span aria-hidden="true">↗</span></a>
+        <div class="small mono">
+          <a href="https://www.linkedin.com/in/jeriedrosales" target="_blank" rel="noopener">LinkedIn</a>
+          <button type="button" id="phone">Phone</button>
+          <a href="../">Demo packages</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>Designed and developed by Jeried Rosales, SharePoint Developer. Pampanga, Philippines.</span>
-    <span>Demo data is fictional; these are not official systems of the companies shown. <a href="../legal/">Privacy and terms</a></span>
+  <div class="wrap mono">
+    <span>Designed and developed by Jeried Rosales, SharePoint Developer</span>
+    <span>Demo data is fictional. <a href="../legal/">Privacy and terms</a></span>
   </div>
 </footer>
 
 <dialog id="viewer" aria-labelledby="v-title">
   <div class="v">
-    <header>
-      <div><p class="ind" id="v-ind"></p><h3 id="v-title"></h3></div>
-      <button class="x" type="button" data-close aria-label="Close">&times;</button>
-    </header>
+    <div class="top mono"><span id="v-ind"></span><button class="x" type="button" data-close aria-label="Close">&times;</button></div>
+    <h3 id="v-title"></h3>
     <p class="about" id="v-about"></p>
     <div class="pic"><img id="v-img" alt=""></div>
     <div class="bar">
-      <div class="dots" id="v-dots"></div>
-      <div class="btns"><a class="btn" id="v-live" href="#">Open live demo</a><a class="btn line" id="v-pkg" href="#">Get the package</a></div>
+      <div class="thumbs" id="v-thumbs"></div>
+      <div class="btns"><a class="btn fill" id="v-live" href="#">Open live demo</a><a class="btn" id="v-pkg" href="#">Get the package</a></div>
     </div>
-    <div class="step"><button type="button" id="v-prev">Previous project</button><button type="button" id="v-next">Next project</button></div>
+    <div class="step mono"><button type="button" id="v-prev">Previous</button><button type="button" id="v-next">Next</button></div>
   </div>
 </dialog>
 
@@ -279,47 +255,32 @@ const DEMOS = [
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $ = id => document.getElementById(id);
 
-// Hero wall: the list twice, so the drift loops seamlessly. The copy is hidden from assistive tech and the tab order.
-const card = (d, i, copy) => `<li${copy ? ' aria-hidden="true"' : ''}><button type="button" data-i="${i}"${copy ? ' tabindex="-1"' : ''}>
-  <span class="pic"><img src="${d.shots[0]}" alt="${copy ? '' : esc(d.name) + ' home page'}" loading="lazy"></span>
-  <span class="cap"><b>${esc(d.name)}</b><span>${esc(d.ind)}</span></span></button></li>`;
-$('wall').innerHTML = DEMOS.map((d, i) => card(d, i)).join('') + DEMOS.map((d, i) => card(d, i, true)).join('');
-
-// Work index: hovering or focusing a row swaps the sticky preview; clicking opens the full viewer.
-$('index').innerHTML = DEMOS.map((d, i) => `<li><button type="button" data-i="${i}">
-  <span class="ind">${esc(d.ind)}</span><span class="name">${esc(d.name)}</span><span class="line">${esc(d.line)}</span>
-  <span class="thumb"><img src="${d.shots[0]}" alt="" loading="lazy"></span></button></li>`).join('');
-let sel = 0;
-function preview(i) {
-  sel = i; const d = DEMOS[i];
-  $('p-img').src = d.shots[0]; $('p-img').alt = d.name + ' home page';
-  $('p-about').textContent = d.about; $('p-live').href = `../${d.live}/`;
-  document.querySelectorAll('#index button').forEach((b, j) => b.setAttribute('aria-current', i === j));
-}
-document.querySelectorAll('#index button').forEach(b => {
-  const i = +b.dataset.i;
-  b.addEventListener('mouseenter', () => preview(i));
-  b.addEventListener('focus', () => preview(i));
-});
-preview(0);
-$('p-more').onclick = () => openDemo(sel);
+// Rows alternate 7/5 then 5/7 columns, so the mosaic never settles into a plain grid.
+$('mosaic').innerHTML = DEMOS.map((d, i) => {
+  const narrow = Math.floor(i / 2) % 2 ? i % 2 === 0 : i % 2 === 1;
+  return `<button type="button" class="tile${narrow ? ' n' : ''}" data-i="${i}">
+    <span class="img"><img src="${d.shots[0]}" alt="${esc(d.name)} home page" loading="lazy">
+      <span class="tag mono">${esc(d.ind)} / Live</span><span class="go" aria-hidden="true">↗</span>
+      <span class="big" aria-hidden="true">${esc(d.ind)}</span></span>
+    <span class="cap"><b>${esc(d.name)}</b><span>${esc(d.line)}</span></span></button>`;
+}).join('');
 
 const dlg = $('viewer'); let cur = 0;
 function shot(d, i) {
   $('v-img').src = d.shots[i]; $('v-img').alt = `${d.name}, screen ${i + 1} of ${d.shots.length}`;
-  [...$('v-dots').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  [...$('v-thumbs').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
 }
 function openDemo(i) {
   cur = (i + DEMOS.length) % DEMOS.length;
   const d = DEMOS[cur];
-  $('v-ind').textContent = d.ind; $('v-title').textContent = d.name; $('v-about').textContent = d.about;
+  $('v-ind').textContent = `${d.ind} / ${d.line}`; $('v-title').textContent = d.name; $('v-about').textContent = d.about;
   $('v-live').href = `../${d.live}/`; $('v-pkg').href = `../#${d.id}`;
-  $('v-dots').innerHTML = d.shots.length > 1 ? d.shots.map((s, j) => `<button type="button" aria-label="Screen ${j + 1}"><img src="${s}" alt=""></button>`).join('') : '';
-  [...$('v-dots').children].forEach((b, j) => b.onclick = () => shot(d, j));
+  $('v-thumbs').innerHTML = d.shots.length > 1 ? d.shots.map((s, j) => `<button type="button" aria-label="Screen ${j + 1}"><img src="${s}" alt=""></button>`).join('') : '';
+  [...$('v-thumbs').children].forEach((b, j) => b.onclick = () => shot(d, j));
   shot(d, 0);
   if (!dlg.open) dlg.showModal();
 }
-document.querySelectorAll('#wall button, #index button').forEach(b => b.addEventListener('click', () => openDemo(+b.dataset.i)));
+document.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => openDemo(+t.dataset.i)));
 $('v-prev').onclick = () => openDemo(cur - 1);
 $('v-next').onclick = () => openDemo(cur + 1);
 dlg.querySelector('[data-close]').onclick = () => dlg.close();
