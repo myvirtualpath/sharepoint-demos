@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// Pick the layout from screen size and input type; re-check on resize and rotation.
+(() => {
+  const d = document.documentElement, coarse = matchMedia('(pointer:coarse)');
+  const set = () => {
+    const w = innerWidth, short = Math.min(screen.width, screen.height);
+    d.dataset.device = w <= 640 || (coarse.matches && short <= 500 && w <= 950) ? 'phone'
+      : w <= 1024 || (coarse.matches && w <= 1366 && short > 500) ? 'tablet' : 'desktop';
+  };
+  set(); addEventListener('resize', set); addEventListener('orientationchange', set);
+})();
+</script>
 <title>Jeried Rosales, SharePoint Developer</title>
 <meta name="description" content="Jeried Rosales, Senior SharePoint Solutions Developer. SharePoint Online, Power Platform and Microsoft 365. Twelve live intranet demos.">
 <link rel="icon" type="image/png" href="../favicon.png">
@@ -160,6 +172,85 @@ dialog::backdrop{background:rgba(8,9,12,.78);backdrop-filter:blur(6px)}
 #unlock img.tel{display:inline-block;vertical-align:-6px;background:#fff;padding:2px 4px;height:24px;width:auto}
 #unlock .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
+/* ===== Tablet ===== */
+.tabbar,.swipe{display:none}
+html[data-device=tablet] .mosaic{grid-template-columns:1fr 1fr;gap:40px 24px}
+html[data-device=tablet] .tile,html[data-device=tablet] .tile.n{grid-column:auto}
+html[data-device=tablet] .tile .img{height:clamp(240px,30vw,380px)}
+html[data-device=tablet] .tile .cap{flex-direction:column;gap:2px}
+html[data-device=tablet] .tile .cap span{text-align:left}
+html[data-device=tablet] .jobs li{grid-template-columns:150px minmax(0,1fr);gap:8px 32px}
+html[data-device=tablet] .jobs p.what{grid-column:2}
+html[data-device=tablet] section{padding-bottom:110px}
+
+/* ===== Phone ===== */
+html[data-device=phone]{scroll-padding-top:64px}
+html[data-device=phone] body{padding-bottom:calc(64px + env(safe-area-inset-bottom));font-size:16px}
+html[data-device=phone] .head .wrap{height:60px}
+html[data-device=phone] .head a.mono{display:none}
+html[data-device=phone] section{padding-bottom:88px}
+html[data-device=phone] .marker{padding:16px 0 12px;font-size:11px}
+html[data-device=phone] .title{font-size:clamp(40px,12vw,64px);margin-top:40px}
+/* hero fills the screen between header and tab bar */
+html[data-device=phone] .hero{min-height:calc(100svh - 60px - 64px - env(safe-area-inset-bottom))}
+html[data-device=phone] .hero h1{font-size:min(17.5vw,20vh);margin-top:9vh;line-height:.86}
+html[data-device=phone] .hero h1 span+span{margin-left:0}
+html[data-device=phone] .hero .rule{width:60%;margin-top:28px}
+html[data-device=phone] .hero .foot{grid-template-columns:1fr;gap:24px;padding:32px 0 28px}
+html[data-device=phone] .hero .dot{width:18px;height:18px;margin-bottom:16px}
+html[data-device=phone] .hero .lede{font-size:18px}
+html[data-device=phone] .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;font-size:11px;margin-bottom:20px}
+html[data-device=phone] .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html[data-device=phone] .btn{justify-content:center;height:52px;padding:0 12px}
+/* work: swipe carousel that runs to the screen edges */
+html[data-device=phone] .mosaic{display:flex;gap:14px;margin:32px -10vw 0;padding:0 10vw;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 10vw;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html[data-device=phone] .mosaic::-webkit-scrollbar{display:none}
+html[data-device=phone] .tile,html[data-device=phone] .tile.n{flex:0 0 100%;scroll-snap-align:start}
+html[data-device=phone] .tile .img{height:auto;aspect-ratio:4/5}
+html[data-device=phone] .tile .big{font-size:min(14cqw,72px);left:16px;right:16px;bottom:16px}
+html[data-device=phone] .tile .tag{top:12px;left:12px;font-size:11px}
+html[data-device=phone] .tile .go{top:12px;right:12px}
+html[data-device=phone] .tile .cap{flex-direction:column;gap:2px;border:0}
+html[data-device=phone] .tile .cap span{text-align:left}
+html[data-device=phone] .swipe{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--fog)}
+html[data-device=phone] .swipe b{color:var(--lime);font-weight:400}
+html[data-device=phone] .swipe .arrows{display:flex;gap:8px}
+html[data-device=phone] .swipe button{width:44px;height:44px;border:1px solid var(--rule-d);background:none;color:var(--paper);font-size:18px}
+html[data-device=phone] .swipe button:disabled{opacity:.3}
+/* skills, experience, contact */
+html[data-device=phone] .rows{margin-top:32px}
+html[data-device=phone] .rows li{padding:20px 0;gap:6px}
+html[data-device=phone] .rows h3{font-size:28px}
+html[data-device=phone] .rows p{font-size:15px}
+html[data-device=phone] .jobs{margin-top:32px}
+html[data-device=phone] .jobs li{padding:22px 0;gap:4px}
+html[data-device=phone] .jobs h3{font-size:24px}
+html[data-device=phone] .jobs p.what{font-size:15px}
+html[data-device=phone] .contact .grid{margin-top:40px;gap:20px}
+html[data-device=phone] .contact p{font-size:17px}
+html[data-device=phone] .biglink{font-size:34px}
+html[data-device=phone] .small{gap:14px 22px}
+html[data-device=phone] footer .wrap{font-size:11px;flex-direction:column}
+/* full-screen sheets for the viewer and download form */
+html[data-device=phone] dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0}
+html[data-device=phone] .v{padding:16px 20px calc(20px + env(safe-area-inset-bottom))}
+html[data-device=phone] .v h3{font-size:36px;margin-top:20px}
+html[data-device=phone] .v .about{font-size:15px}
+html[data-device=phone] .v .pic{margin:20px -20px 0}
+html[data-device=phone] .v .pic img{max-height:none;width:100%}
+html[data-device=phone] .v .bar{flex-direction:column;align-items:stretch}
+html[data-device=phone] .thumbs{overflow-x:auto;scrollbar-width:none}
+html[data-device=phone] .thumbs button{flex:none;width:72px;height:46px}
+html[data-device=phone] #unlock{width:100vw}
+html[data-device=phone] #unlock .in{padding:16px 20px calc(24px + env(safe-area-inset-bottom))}
+/* bottom tab bar */
+html[data-device=phone] .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:40;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);background:rgba(20,22,28,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--rule-d)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:64px;text-decoration:none;color:var(--fog);font-size:10.5px}
+.tabbar a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rule-d)}
+.tabbar a[aria-current="true"]{color:var(--paper)}
+.tabbar a[aria-current="true"]::before{background:var(--lime)}
+.tabbar a.cta{color:var(--orange)}
+
 </style>
 </head>
 <body>
@@ -195,6 +286,7 @@ dialog::backdrop{background:rgba(8,9,12,.78);backdrop-filter:blur(6px)}
     <div class="marker mono"><b>Selected work</b><span>Live demos and SPFx packages</span></div>
     <h2 class="title">Twelve <em>intranets.</em></h2>
     <div class="mosaic" id="mosaic"></div>
+    <div class="swipe mono"><span><b id="sw-now">01</b> / 12 &nbsp;Swipe</span><span class="arrows"><button type="button" id="sw-prev" aria-label="Previous project">&larr;</button><button type="button" id="sw-next" aria-label="Next project">&rarr;</button></span></div>
   </div>
 </section>
 
@@ -251,6 +343,10 @@ dialog::backdrop{background:rgba(8,9,12,.78);backdrop-filter:blur(6px)}
     <span>Demo data is fictional. <a href="../legal/">Privacy and terms</a></span>
   </div>
 </footer>
+<nav class="tabbar mono" aria-label="Sections">
+  <a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a class="cta" href="#contact">Contact</a>
+</nav>
+
 
 <dialog id="viewer" aria-labelledby="v-title">
   <div class="v">
@@ -343,6 +439,31 @@ $('v-next').onclick = () => openDemo(cur + 1);
 dlg.querySelector('[data-close]').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') openDemo(cur - 1); if (e.key === 'ArrowRight') openDemo(cur + 1); });
+
+
+// Phone: swipe counter and arrows for the work carousel.
+(() => {
+  const m = $('mosaic'), n = DEMOS.length, now = $('sw-now'), prev = $('sw-prev'), next = $('sw-next');
+  const step = () => m.firstElementChild.offsetWidth + parseFloat(getComputedStyle(m).columnGap || 0);
+  let i = 0;
+  const go = k => m.scrollTo({ left: Math.max(0, Math.min(n - 1, k)) * step(), behavior: 'smooth' });
+  const update = () => {
+    i = Math.min(n - 1, Math.round(m.scrollLeft / step()));
+    now.textContent = String(i + 1).padStart(2, '0'); prev.disabled = i === 0; next.disabled = i === n - 1;
+  };
+  m.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  prev.onclick = () => go(i - 1);
+  next.onclick = () => go(i + 1);
+  update();
+})();
+// Phone: highlight the tab for the section in view.
+(() => {
+  const tabs = [...document.querySelectorAll('.tabbar a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) tabs.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  ['work', 'skills', 'experience', 'contact'].forEach(id => io.observe($(id)));
+})();
 
 // Phone number is only an image, loaded on click, as on the demos page.
 $('phone').addEventListener('click', e => {
