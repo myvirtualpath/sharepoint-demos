@@ -92,7 +92,6 @@ button.btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .demo .acts .btn{flex:1;justify-content:center;padding:9px 10px;white-space:nowrap}
 @media (max-width:640px){.demo .thumb{aspect-ratio:16/8}.demo p{-webkit-line-clamp:2;max-height:3.1em;margin-bottom:12px}.demo .body{padding:14px 16px 16px}}
 footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
-.demo.wide{flex-direction:row}.demo.wide .thumb{flex:0 0 46%;aspect-ratio:auto;min-height:230px;border-bottom:0;border-right:1px solid var(--line)}.demo.wide .thumb img{object-position:left top}.demo.wide .body{justify-content:center;padding:24px 28px}
 </style>
 </head>
 <body>
@@ -194,7 +193,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
 <a href="meridian/" class="thumb"><img src="downloads/screenshots/meridian/1.jpg" alt="Meridian Wellness Network home page" loading="lazy"><span>Open live demo &rarr;</span></a>
 <div class="body"><span class="tag">Healthcare</span><h3>Meridian Wellness Network</h3><p>An enterprise intranet and operations platform for a fictional network of nine outpatient wellness centers in three regions: corporate dashboard, center and department hubs, employee directory, requests, approvals, policies, documents, compliance, HR, finance and governance, running on SharePoint lists it creates on the site.</p>
 <div class="acts"><button type="button" class="btn primary" data-unlock="mwn-enterprise.sppkg" data-name="Meridian Wellness Network"><img src="jr-logo-256.png?v=16689794" alt=""> Download</button><a class="btn" href="meridian/">Live demo</a></div>
-<div class="meta">Version 1.0.3.0 &middot; 807 KB &middot; SPFx 1.24</div></div>
+<div class="meta">Version 1.0.3.0 &middot; 819 KB &middot; SPFx 1.24</div></div>
 </article>
 <article class="demo" id="ottomate" data-industry="Technology &amp; automation">
 <a href="ottomate-hub/" class="thumb"><img src="downloads/screenshots/ottomate-home.jpg" alt="OttoMate Hub home page" loading="lazy"><span>Open live demo &rarr;</span></a>
@@ -234,7 +233,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
   // An out-of-date cached copy reloads itself once; the ?v= address is new to every cache, so the fresh page loads.
   fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => {
     v = v.trim();
-    if (!v || v === 'mxnhmj7a' || sessionStorage.getItem('reloaded-' + v)) return;
+    if (!v || v === 'mxnhzcpf' || sessionStorage.getItem('reloaded-' + v)) return;
     sessionStorage.setItem('reloaded-' + v, '1');
     location.replace(location.pathname + '?v=' + v + location.hash);
   }).catch(() => {});
@@ -243,18 +242,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:0 24px 40px}
     btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === v)));
     let n = 0; cards.forEach(c => { const on = !v || c.dataset.industry === v; c.hidden = !on; n += on; });
     document.querySelector('.empty').hidden = n > 0;
-    fill();
   };
-  // The grid has 1 to 4 columns depending on width; the last card spans whatever its row leaves empty, so no row has a gap.
-  const grid = document.querySelector('.demos');
-  function fill() {
-    const shown = [...cards].filter(c => !c.hidden);
-    cards.forEach(c => { c.style.gridColumn = ''; c.classList.remove('wide'); });
-    const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length, rest = shown.length % cols;
-    if (cols > 1 && rest) { const last = shown[shown.length - 1]; last.style.gridColumn = 'span ' + (cols - rest + 1); last.classList.add('wide'); }
-  }
-  addEventListener('resize', fill);
-  fill();
   btns.forEach(b => b.addEventListener('click', () => { apply(b.dataset.filter); history.replaceState(null, '', b.dataset.filter ? '#industry=' + encodeURIComponent(b.dataset.filter) : location.pathname); }));
   const m = location.hash.match(/^#industry=(.+)$/); if (m) apply(decodeURIComponent(m[1]));
 
