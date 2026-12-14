@@ -17,7 +17,7 @@ The evaluation runs for 12 days from the first install in your tenant, once per 
 
 ## Industry intranet demos
 
-Eleven concept intranets, each with its own design. Each has a live demo and a password-protected SharePoint package that installs the same way as M. Shapiro Connect, with the same 12-day, once-per-tenant evaluation. Add each app to its own site.
+Twelve concept intranets, each with its own design. Each has a live demo and a password-protected SharePoint package that installs the same way as M. Shapiro Connect, with the same 12-day, once-per-tenant evaluation. Add each app to its own site.
 
 | Industry | Demo | Package |
 |---|---|---|
@@ -32,6 +32,9 @@ Eleven concept intranets, each with its own design. Each has a live demo and a p
 | Government | [DICT Digital Government Services Portal](https://myvirtualpath.github.io/sharepoint-demos/dict/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#dict) |
 | Consulting | [Accenture Engagement Hub](https://myvirtualpath.github.io/sharepoint-demos/accenture/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#accenture) |
 | Technology & automation | [OttoMate Hub](https://myvirtualpath.github.io/sharepoint-demos/ottomate-hub/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#ottomate) |
+| Healthcare | [Meridian Wellness Network](https://myvirtualpath.github.io/sharepoint-demos/meridian/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#meridian) |
+
+Meridian Wellness Network is different from the others: on first launch a site owner runs a setup wizard that creates the SharePoint lists, libraries, groups and permissions it uses on that site.
 
 All data is fictional. These are client demonstrations, not official systems of the companies shown.
 
