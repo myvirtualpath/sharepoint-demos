@@ -503,10 +503,9 @@ function openDemo(i) {
   shot(d, 0);
   if (!dlg.open) dlg.showModal();
 }
-document.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => openDemo(+t.dataset.i)));
 $('v-pkg').onclick = () => { const d = DEMOS[cur]; dlg.close(); openPackage({ name: d.name, pkg: d.pkg || `${d.id}-intranet-demo.sppkg` }); };
 // viewer Previous / Next move through the demos the filter shows
-const stepDemo = by => { const v = [...document.querySelectorAll('.tile:not([hidden])')].map(t => +t.dataset.i), p = Math.max(0, v.indexOf(cur)); openDemo(v[(p + by + v.length) % v.length]); };
+const stepDemo = by => { const v = [...document.querySelectorAll('.tile:not([hidden]):not(.clone)')].map(t => +t.dataset.i), p = Math.max(0, v.indexOf(cur)); openDemo(v[(p + by + v.length) % v.length]); };
 $('v-prev').onclick = () => stepDemo(-1);
 $('v-next').onclick = () => stepDemo(1);
 dlg.querySelector('[data-close]').onclick = () => dlg.close();
@@ -527,41 +526,49 @@ dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') stepDemo(-1); if (e.key === 'ArrowRight') stepDemo(1); });
 
 
-// Work carousel: counter and arrows everywhere; on desktop it also zooms the centred card and rotates on its own.
+// Work carousel: endless loop on every device (the visible cards are copied once before and once after,
+// and the scroll jumps back to the real card when it settles on a copy); on desktop it also zooms the
+// centred card and rotates on its own. Opens on Accenture.
 (() => {
   const m = $('mosaic'), now = $('sw-now'), prev = $('sw-prev'), next = $('sw-next');
-  let tiles = [...m.children], n = tiles.length, dots = [];
+  const real = [...m.children];
   const desk = () => document.documentElement.dataset.device === 'desktop';
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const step = () => tiles[0].offsetWidth + parseFloat(getComputedStyle(m).columnGap || 0);
-  let i = 0;
-  // on desktop the side padding centres card k at scrollLeft k × step, so the same maths serves both layouts
-  const go = k => m.scrollTo({ left: Math.max(0, Math.min(n - 1, k)) * step(), behavior: calm.matches ? 'auto' : 'smooth' });
+  let cards = [], n = 0, p = 0, dots = [];
+  const step = () => cards[0].offsetWidth + parseFloat(getComputedStyle(m).columnGap || 0);
+  // the side padding puts card k at scrollLeft k × step on every layout
+  const go = (k, how) => m.scrollTo({ left: k * step(), behavior: how || (calm.matches ? 'auto' : 'smooth') });
   const zoom = () => {
     const box = m.getBoundingClientRect(), mid = box.left + box.width / 2, w = step();
-    tiles.forEach((t, k) => {
+    cards.forEach((t, k) => {
       if (!desk()) { t.style.removeProperty('--z'); t.style.removeProperty('--o'); t.classList.remove('on'); return; }
       const r = t.getBoundingClientRect(), d = Math.min(Math.abs(r.left + r.width / 2 - mid) / w, 2);
       t.style.setProperty('--z', (1 - d * 0.13).toFixed(3)); t.style.setProperty('--o', (1 - d * 0.3).toFixed(3));
-      t.classList.toggle('on', k === i);
+      t.classList.toggle('on', k === p);
     });
   };
   const update = () => {
-    i = Math.min(n - 1, Math.round(m.scrollLeft / step()));
-    const atEnd = m.scrollLeft >= m.scrollWidth - m.clientWidth - 2, shown = atEnd ? n - 1 : i;
-    now.textContent = String(shown + 1).padStart(2, '0'); prev.disabled = i === 0; next.disabled = atEnd;
+    p = Math.max(0, Math.min(cards.length - 1, Math.round(m.scrollLeft / step())));
+    const i = ((p - n) % n + n) % n;
+    now.textContent = String(i + 1).padStart(2, '0');
     dots.forEach((x, k) => x.classList.toggle('on', k === i));
     $('sw-hint').textContent = desk() ? '' : 'Scroll';
     zoom();
   };
-  m.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-  addEventListener('resize', () => requestAnimationFrame(update));
-  // desktop: a click on a side card brings it to the centre; a click on the centred card opens it
+  // once scrolling settles on a copy, jump to the same card in the real set (it looks identical)
+  let settle;
+  m.addEventListener('scroll', () => {
+    requestAnimationFrame(update);
+    clearTimeout(settle);
+    settle = setTimeout(() => { update(); if (p < n || p >= 2 * n) go(n + (((p - n) % n) + n) % n, 'instant'); }, 140);
+  }, { passive: true });
+  addEventListener('resize', () => requestAnimationFrame(() => { go(p, 'instant'); update(); }));
+  // clicks: a side card comes to the centre (desktop); otherwise the card opens
   m.addEventListener('click', e => {
-    const t = e.target.closest('.tile');
-    if (desk() && t && tiles.indexOf(t) !== i) { e.stopPropagation(); hold(); go(tiles.indexOf(t)); }
-  }, true);
-  // rotation: every 4.5 s, back to the first after the last; pauses on hover, focus, any manual move and off screen
+    const t = e.target.closest('.tile'); if (!t) return;
+    if (desk() && cards.indexOf(t) !== p) { hold(); go(cards.indexOf(t)); } else openDemo(+t.dataset.i);
+  });
+  // rotation: every 4.5 s, always forward; pauses on hover, focus, any manual move and off screen
   let paused = false, seen = false, until = 0;
   const hold = () => { until = Date.now() + 9000; };
   m.addEventListener('mouseenter', () => { paused = true; }); m.addEventListener('mouseleave', () => { paused = false; });
@@ -570,29 +577,33 @@ dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') stepDemo(-1); 
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.5 }).observe(m);
   setInterval(() => {
     if (!desk() || calm.matches || paused || !seen || document.hidden || Date.now() < until || dlg.open) return;
-    go(i >= n - 1 ? 0 : i + 1);
+    go(p + 1);
   }, 4500);
-  // filter: All plus one button per industry, with counts; shows only that industry's tiles
+  // filter: All plus one button per industry, with counts
   const kinds = [...new Set(DEMOS.map(d => d.ind))];
   const fl = $('filter');
   fl.innerHTML = [['All', DEMOS.length], ...kinds.map(k => [k, DEMOS.filter(d => d.ind === k).length])]
     .map(([k, c], j) => `<button type="button" data-k="${esc(k)}" aria-pressed="${j === 0}">${esc(k)} <i>${c}</i></button>`).join('');
-  const show = () => {
-    tiles = [...m.children].filter(t => !t.hidden); n = tiles.length;
+  const copy = t => { const c = t.cloneNode(true); c.classList.add('clone'); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; return c; };
+  const show = k => {
+    m.querySelectorAll('.clone').forEach(c => c.remove());
+    real.forEach(t => { t.hidden = k !== 'All' && DEMOS[+t.dataset.i].ind !== k; });
+    const vis = real.filter(t => !t.hidden); n = vis.length;
+    m.prepend(...vis.map(copy)); m.append(...vis.map(copy));
+    cards = [...m.children].filter(t => !t.hidden);
     $('sw-total').textContent = String(n).padStart(2, '0');
     $('sw-dots').innerHTML = '<i></i>'.repeat(n); dots = [...$('sw-dots').children];
-    m.scrollTo({ left: 0, behavior: 'instant' }); i = 0; update();
+    const start = k === 'All' ? Math.max(0, vis.findIndex(t => DEMOS[+t.dataset.i].id === 'accenture')) : 0;
+    go(n + start, 'instant'); update();
   };
   fl.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     fl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    [...m.children].forEach(t => { t.hidden = b.dataset.k !== 'All' && DEMOS[+t.dataset.i].ind !== b.dataset.k; });
-    hold(); show();
+    hold(); show(b.dataset.k);
   });
-  show();
-  prev.onclick = () => { hold(); go(i - 1); };
-  next.onclick = () => { hold(); go(i + 1); };
-  update();
+  show('All');
+  prev.onclick = () => { hold(); go(p - 1); };
+  next.onclick = () => { hold(); go(p + 1); };
 })();
 // Phone: highlight the tab for the section in view.
 (() => {
