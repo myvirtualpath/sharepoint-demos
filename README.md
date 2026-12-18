@@ -17,7 +17,7 @@ The evaluation runs for 12 days from the first install in your tenant, once per 
 
 ## Industry intranet demos
 
-Twelve concept intranets, each with its own design. Each has a live demo and a password-protected SharePoint package that installs the same way as M. Shapiro Connect, with the same 12-day, once-per-tenant evaluation. Add each app to its own site.
+Thirteen concept intranets, each with its own design. Each has a live demo, and all but QCPH Vision (a concept prototype) have a password-protected SharePoint package that installs the same way as M. Shapiro Connect, with the same 12-day, once-per-tenant evaluation. Add each app to its own site.
 
 | Industry | Demo | Package |
 |---|---|---|
