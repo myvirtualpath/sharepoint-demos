@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>QCPH Vision · Clinical Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F2F7; --bg2:#FFFFFF; --bg3:#F2F2F7; --fill:rgba(120,120,128,.12); --fill2:rgba(120,120,128,.2);
+  --label:#000; --label2:rgba(60,60,67,.6); --label3:rgba(60,60,67,.3); --sep:rgba(60,60,67,.18);
+  --tint:#30B0C7; --tint-d:#1F8FA3; --tint-bg:rgba(48,176,199,.12);
+  --red:#FF3B30; --orange:#FF9500; --green:#34C759; --indigo:#5856D6; --yellow:#FFCC00;
+  --glass:rgba(249,249,251,.78); --shadow:0 8px 30px rgba(0,0,0,.08);
+  --r:12px; --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+:root.dark{
+  --bg:#000; --bg2:#1C1C1E; --bg3:#2C2C2E; --fill:rgba(120,120,128,.24); --fill2:rgba(120,120,128,.36);
+  --label:#fff; --label2:rgba(235,235,245,.6); --label3:rgba(235,235,245,.3); --sep:rgba(84,84,88,.6);
+  --tint:#40C8E0; --tint-d:#40C8E0; --tint-bg:rgba(64,200,224,.16);
+  --red:#FF453A; --orange:#FF9F0A; --green:#30D158; --indigo:#5E5CE6;
+  --glass:rgba(28,28,30,.72); --shadow:0 8px 30px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);font-size:17px;line-height:1.35;color:var(--label);background:var(--bg);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;font-feature-settings:"cv11","ss01"}
+.num{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+svg{display:block}
+.app{display:grid;grid-template-columns:260px 360px 1fr;height:100vh;overflow:hidden}
+.app.full{grid-template-columns:260px 1fr}.app.full .col{display:none}
+/* Sidebar */
+.side{background:var(--bg);border-right:.5px solid var(--sep);display:flex;flex-direction:column;padding:14px 10px;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 10px 18px}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#40C8E0,#5856D6);display:grid;place-items:center;color:#fff;box-shadow:0 2px 8px rgba(48,176,199,.35)}
+.brand b{font-size:15px;font-weight:600;display:block}
+.brand small{font-size:12px;color:var(--label2)}
+.nav-h{font-size:13px;color:var(--label2);text-transform:uppercase;letter-spacing:.02em;padding:14px 12px 6px}
+.nav a{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:10px;font-size:16px;color:var(--label);text-decoration:none;cursor:pointer}
+.nav a svg{width:22px;height:22px;color:var(--tint)}
+.nav a .cnt{margin-left:auto;color:var(--label2);font-size:15px}
+.nav a.on{background:var(--tint);color:#fff}.nav a.on svg,.nav a.on .cnt{color:#fff}
+.nav a:not(.on):hover{background:var(--fill)}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--bg2)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;color:#fff;flex:none}
+.me b{font-size:14px;font-weight:600;display:block}.me small{font-size:12px;color:var(--label2)}
+/* Column 2 */
+.col{background:var(--bg);border-right:.5px solid var(--sep);display:flex;flex-direction:column;overflow:hidden}
+.bar{position:sticky;top:0;z-index:5;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:12px 16px 10px}
+.bar-top{display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.lt{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:4px 0 10px}
+.search{display:flex;align-items:center;gap:6px;background:var(--fill);border-radius:10px;padding:7px 9px;color:var(--label2)}
+.search input{border:0;outline:0;background:none;flex:1;font-size:17px;color:var(--label)}
+.scroll{overflow:auto;flex:1}
+.tbtn{color:var(--tint);font-size:17px;display:inline-flex;align-items:center;gap:4px;padding:4px 2px}
+.tbtn:disabled{opacity:.35}
+.icon-btn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:var(--tint)}
+/* Lists */
+.group{margin:8px 16px 22px;background:var(--bg2);border-radius:var(--r);overflow:hidden}
+.gh{font-size:13px;color:var(--label2);text-transform:uppercase;letter-spacing:.02em;margin:18px 32px 6px;display:flex;justify-content:space-between}
+.gf{font-size:13px;color:var(--label2);margin:-14px 32px 22px;line-height:1.4}
+.row{display:flex;align-items:center;gap:12px;padding:11px 16px;position:relative;min-height:44px;cursor:default}
+.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.row.ind+.row.ind::before{left:64px}
+.row.tap{cursor:pointer}.row.tap:active,.row.sel{background:var(--fill)}
+.col .row.sel{background:var(--tint);color:#fff}.col .row.sel .sub,.col .row.sel .chev,.col .row.sel .meta{color:rgba(255,255,255,.8)}
+.row .grow{flex:1;min-width:0}
+.row .t{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .sub{font-size:15px;color:var(--label2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .meta{color:var(--label2);font-size:15px}
+.chev{color:var(--label3);width:8px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.pill.conf{background:rgba(255,59,48,.12);color:var(--red)}
+.pill.t{background:var(--tint-bg);color:var(--tint-d)}
+.pill.g{background:rgba(52,199,89,.14);color:#1E9E46}
+.pill.o{background:rgba(255,149,0,.14);color:#C46F00}
+.pill.i{background:rgba(88,86,214,.13);color:var(--indigo)}
+:root.dark .pill.g{color:var(--green)}:root.dark .pill.o{color:var(--orange)}
+/* Detail */
+.detail{background:var(--bg);overflow:auto;position:relative}
+.dwrap{max-width:860px;margin:0 auto;padding:0 8px 60px}
+.hero{display:flex;gap:16px;align-items:center;padding:8px 24px 16px}
+.hero .av{width:64px;height:64px;font-size:24px}
+.hero h1{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.hero .sub{color:var(--label2);font-size:15px;margin-top:2px}
+.hero .pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;margin:0 24px 6px;position:relative}
+.seg button{flex:1;font-size:13px;font-weight:500;padding:6px 8px;border-radius:7px;color:var(--label)}
+.seg button.on{background:var(--bg2);box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);font-weight:600}
+:root.dark .seg button.on{background:#636366}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 16px 8px}
+.kpi{background:var(--bg2);border-radius:var(--r);padding:14px 16px}
+.kpi .k{font-size:13px;color:var(--label2);display:flex;align-items:center;gap:6px}
+.kpi .v{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.kpi .d{font-size:13px;color:var(--label2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.rx{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rx th{font-size:12px;color:var(--label2);font-weight:500;text-transform:uppercase;text-align:right;padding:10px 12px 6px}
+.rx th:first-child,.rx td:first-child{text-align:left;padding-left:16px}
+.rx td{text-align:right;padding:10px 12px;font-size:17px;border-top:.5px solid var(--sep)}
+.rx td:first-child{font-weight:600;color:var(--tint-d)}
+.mask{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--label)}
+.mask .m{letter-spacing:.15em;color:var(--label2)}
+.mask svg{color:var(--label2);width:16px;height:16px}
+.chart{padding:12px 16px 16px}
+.chart svg{width:100%;height:auto;overflow:visible}
+.empty{text-align:center;color:var(--label2);padding:80px 20px}
+.empty svg{margin:0 auto 12px;color:var(--label3);width:56px;height:56px}
+.banner{display:flex;gap:10px;align-items:flex-start;margin:0 16px 14px;padding:12px 14px;border-radius:var(--r);background:rgba(255,59,48,.08);color:var(--label);font-size:14px}
+.banner svg{color:var(--red);flex:none;width:20px;height:20px;margin-top:1px}
+/* Sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:min(640px,100%);height:min(92vh,880px);transform:translate(-50%,105%);transition:transform .42s cubic-bezier(.32,.72,0,1);background:var(--bg);border-radius:14px 14px 0 0;z-index:50;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.sheet.on{transform:translate(-50%,0)}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--label3);margin:6px auto 0}
+.sheet .bar{border-radius:14px 14px 0 0;display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+.sheet .bar b{font-size:17px;font-weight:600}
+.saved{font-size:12px;color:var(--label2);display:flex;gap:4px;align-items:center;justify-content:center}
+.field{display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:44px;position:relative}
+.field+.field::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.field label{flex:1;font-size:17px}
+.field input[type=text],.field input[type=date],.field select,.field input[type=number]{border:0;outline:0;background:none;text-align:right;font-size:17px;color:var(--label2);min-width:0;max-width:60%}
+.field textarea{width:100%;border:0;outline:0;background:none;resize:vertical;min-height:80px;font-size:17px}
+.field .inv{color:var(--red);font-size:13px}
+.stepper{display:flex;align-items:center;background:var(--fill);border-radius:9px;overflow:hidden;flex:none}
+.stepper button{width:44px;height:32px;font-size:20px;color:var(--label);display:grid;place-items:center}
+.stepper button+button{border-left:.5px solid var(--sep)}
+.sv{min-width:72px;text-align:right;font-variant-numeric:tabular-nums;color:var(--tint-d);font-weight:600;font-size:17px}
+.toggle{width:51px;height:31px;border-radius:16px;background:var(--fill2);position:relative;transition:background .25s;flex:none}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .25s}
+.toggle.on{background:var(--green)}.toggle.on::after{transform:translateX(20px)}
+.mini-seg{display:flex;background:var(--fill);border-radius:8px;padding:2px}
+.mini-seg button{font-size:13px;font-weight:500;padding:4px 10px;border-radius:6px}
+.mini-seg button.on{background:var(--bg2);box-shadow:0 2px 6px rgba(0,0,0,.12);font-weight:600}
+:root.dark .mini-seg button.on{background:#636366}
+.cta{display:block;width:calc(100% - 32px);margin:6px 16px 24px;background:var(--tint);color:#fff;font-weight:600;font-size:17px;padding:14px;border-radius:12px}
+.cta:disabled{opacity:.4}
+.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-140%);background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:10px 18px;border-radius:24px;box-shadow:var(--shadow);font-size:15px;font-weight:500;z-index:80;transition:transform .4s cubic-bezier(.32,.72,0,1);display:flex;gap:8px;align-items:center}
+.toast.on{transform:translate(-50%,0)}
+/* Portal */
+.portal-wrap{display:flex;gap:40px;justify-content:center;align-items:flex-start;flex-wrap:wrap;padding:10px 24px 60px}
+.phone{width:375px;height:780px;border-radius:54px;background:#000;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.25);flex:none}
+.screen{width:100%;height:100%;border-radius:44px;overflow:hidden;background:var(--bg);position:relative;display:flex;flex-direction:column}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:32px;background:#000;border-radius:20px;z-index:3}
+.status{height:50px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 4px;font-size:15px;font-weight:600}
+.pscroll{flex:1;overflow:auto;padding-bottom:20px}
+.tabbar{display:flex;justify-content:space-around;padding:8px 0 26px;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:.5px solid var(--sep)}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:500;color:var(--label2)}
+.tabbar button.on{color:var(--tint)}.tabbar svg{width:24px;height:24px}
+.card{background:var(--bg2);border-radius:16px;margin:0 16px 14px;padding:16px}
+.ring{display:flex;gap:16px;align-items:center}
+.notes{max-width:360px;font-size:15px;color:var(--label2);line-height:1.5}
+.notes h3{color:var(--label);font-size:20px;margin-bottom:8px}
+.notes li{margin:6px 0 6px 18px}
+.mobile-back{display:none}
+@media (max-width:1180px){.app{grid-template-columns:72px 320px 1fr}.app.full{grid-template-columns:72px 1fr}.side .brand div,.nav a span,.nav a .cnt,.nav-h,.me div{display:none}.nav a{justify-content:center}.me{justify-content:center;background:none}}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  .side{position:fixed;bottom:0;left:0;right:0;flex-direction:row;padding:6px 4px 20px;z-index:30;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-right:0;border-top:.5px solid var(--sep);overflow:visible}
+  .brand,.me,.nav-h{display:none}.nav{display:flex;flex:1;justify-content:space-around}.nav a{flex-direction:column;gap:2px;padding:4px;font-size:10px;background:none!important;color:var(--label2)!important}
+  .nav a span{display:block}.nav a.on svg{color:var(--tint)}.nav a.on{color:var(--tint)!important}
+  .col{border:0;padding-bottom:80px}.detail{position:fixed;inset:0;z-index:20;transform:translateX(100%);transition:transform .35s cubic-bezier(.32,.72,0,1);padding-bottom:90px}
+  .app.show-detail .detail{transform:none}.mobile-back{display:inline-flex}
+  .app.full .col{display:none}.app.full .detail{position:static;transform:none}
+  .grid2{grid-template-columns:1fr}.phone{transform:scale(.9);transform-origin:top center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side">
+    <div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div><b>QCPH Vision</b><small>Rehab &amp; Development Center</small></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="me"><div class="av" style="background:#5856D6">JR</div><div><b>Jeried Rosales</b><small>Clinic Admin · SharePoint</small></div></div>
+  </aside>
+  <section class="col" id="col"></section>
+  <main class="detail" id="detail"></main>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- Icons ---------- */
+const I={
+ today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>',
+ people:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.4 0 4 1.5 4.6 4"/></svg>',
+ therapy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg>',
+ glasses:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="14" r="4"/><circle cx="17.5" cy="14" r="4"/><path d="M10.5 14c.9-1 2.1-1 3 0M2.5 14 4 6.5M21.5 14 20 6.5"/></svg>',
+ docs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.8h8l5 5V20a1.2 1.2 0 0 1-1.2 1.2H6A1.2 1.2 0 0 1 4.8 20V4A1.2 1.2 0 0 1 6 2.8z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.8 4.5 5.6v6c0 4.6 3.2 8.4 7.5 9.6 4.3-1.2 7.5-5 7.5-9.6v-6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3" stroke-linecap="round"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+ plus:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ search:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+ chev:'<svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 6 6-6 6"/></svg>',
+ back:'<svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+ eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>',
+ moon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>',
+ alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 20h20z" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01"/></svg>',
+ file:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.8h8l5 5V20a1.2 1.2 0 0 1-1.2 1.2H6A1.2 1.2 0 0 1 4.8 20V4A1.2 1.2 0 0 1 6 2.8z"/><path d="M14 3v5h5"/></svg>'
+};
+
+/* ---------- Fictional data ---------- */
+const COLORS=['#30B0C7','#5856D6','#FF9500','#34C759','#FF2D55','#AF52DE','#007AFF','#A2845E'];
+const TODAY=new Date();
+const iso=d=>d.toISOString().slice(0,10);
+const addDays=(n)=>{const d=new Date(TODAY);d.setDate(d.getDate()+n);return iso(d)};
+const SEED={
+ patients:[
+  {id:'QV-2026-0142',first:'Andrea',last:'Villanueva',dob:'2018-03-14',sex:'F',school:'Grade 2 · Ateneo Grade School',dx:'H51.1 Convergence insufficiency',dxShort:'Convergence insufficiency',guardian:'Carmela Villanueva (Mother)',gphone:'+63 917 555 0142',philhealth:'12-345678901-2',hmo:'Maxicare',ref:'Dr. Reyes, Developmental Pediatrics',clin:'Dr. L. Tan, OD',status:'Active therapy',
+   rx:{od:{s:-0.50,c:-0.25,a:180,va:'6/6'},os:{s:-0.75,c:0,a:0,va:'6/6'},pd:56},
+   bv:{npc:'14 / 18 cm',cover:'8Δ XP near',stereo:'60″',ciss:28,dem:'Ratio 1.45 (below norm)'},
+   plan:{sessions:24,done:11,freq:'Weekly in-office + 5×/wk Binovi home programme',goals:['NPC ≤ 6 cm','CISS < 16','Comfortable 30 min reading']},
+   ciss:[34,33,31,30,28,26,25,24,22,21,20],home:[60,72,80,85,78,90,92,88,95,90,93]},
+  {id:'QV-2026-0098',first:'Miguel',last:'Santiago',dob:'2016-11-02',sex:'M',school:'Grade 4 · Xavier School',dx:'H53.0 Amblyopia, OS (anisometropic)',dxShort:'Amblyopia OS',guardian:'Rafael Santiago (Father)',gphone:'+63 918 555 0098',philhealth:'12-998877665-4',hmo:'Intellicare',ref:'Dr. Uy, Pediatric Ophthalmology',clin:'Dr. L. Tan, OD',status:'Active therapy',
+   rx:{od:{s:+0.50,c:0,a:0,va:'6/6'},os:{s:+3.25,c:-0.75,a:90,va:'6/12'},pd:58},
+   bv:{npc:'8 / 10 cm',cover:'Ortho',stereo:'200″',ciss:12,dem:'Within norms'},
+   plan:{sessions:30,done:18,freq:'Weekly in-office VR dichoptic + home',goals:['OS VA 6/7.5','Stereo ≤ 60″']},
+   ciss:[16,15,15,14,14,13,13,12,12,12,12],home:[50,55,70,74,80,82,85,87,90,89,91]},
+  {id:'QV-2026-0201',first:'Sofia',last:'Dela Cruz',dob:'2020-07-21',sex:'F',school:'Kinder · Brent International',dx:'Routine pediatric exam',dxShort:'Routine exam',guardian:'Patricia Dela Cruz (Mother)',gphone:'+63 927 555 0201',philhealth:'12-111222333-0',hmo:'None',ref:'Walk-in',clin:'Dr. M. Garcia, OD',status:'New patient',
+   rx:{od:{s:+1.00,c:0,a:0,va:'6/7.5'},os:{s:+1.00,c:0,a:0,va:'6/7.5'},pd:50},
+   bv:{npc:'6 / 8 cm',cover:'Ortho',stereo:'40″',ciss:0,dem:'n/a (age)'},
+   plan:null,ciss:[],home:[]},
+  {id:'QV-2025-0877',first:'Paolo',last:'Ramos',dob:'2009-01-30',sex:'M',school:'Varsity basketball · UST',dx:'Sports vision training',dxShort:'Sports vision',guardian:'Self (18+)',gphone:'+63 919 555 0877',philhealth:'12-444555666-7',hmo:'Medicard',ref:'Team physiotherapist',clin:'Dr. M. Garcia, OD',status:'Sports programme',
+   rx:{od:{s:0,c:-0.50,a:10,va:'6/5'},os:{s:0,c:-0.25,a:170,va:'6/5'},pd:64},
+   bv:{npc:'4 / 6 cm',cover:'Ortho',stereo:'20″',ciss:4,dem:'Above norms'},
+   plan:{sessions:12,done:7,freq:'2× weekly',goals:['Peripheral reaction +15%','Dynamic VA 6/6 at speed']},
+   ciss:[6,6,5,5,4,4,4],home:[70,75,80,82,86,88,90]},
+  {id:'QV-2026-0155',first:'Bea',last:'Lim',dob:'2015-05-09',sex:'F',school:'Grade 5 · Chiang Kai Shek College',dx:'H50.3 Intermittent exotropia',dxShort:'Intermittent XT',guardian:'Grace Lim (Mother)',gphone:'+63 917 555 0155',philhealth:'12-777888999-1',hmo:'PhilCare',ref:'School nurse',clin:'Dr. L. Tan, OD',status:'Progress test due',
+   rx:{od:{s:-1.25,c:-0.50,a:5,va:'6/6'},os:{s:-1.50,c:-0.50,a:175,va:'6/6'},pd:57},
+   bv:{npc:'10 / 15 cm',cover:'15Δ X(T) distance',stereo:'100″',ciss:22,dem:'Ratio 1.30'},
+   plan:{sessions:24,done:12,freq:'Weekly in-office + home',goals:['Control score ≤ 1','NPC ≤ 6 cm']},
+   ciss:[30,29,28,27,26,25,24,23,23,22,22,22],home:[40,55,60,62,70,66,72,75,70,74,76,78]},
+  {id:'QV-2026-0163',first:'Lucas',last:'Gonzales',dob:'2017-09-17',sex:'M',school:'Grade 3 · La Salle Green Hills',dx:'Visual-perceptual / tracking deficit',dxShort:'Oculomotor dysfunction',guardian:'Anna Gonzales (Mother)',gphone:'+63 905 555 0163',philhealth:'12-222333444-5',hmo:'Maxicare',ref:'Occupational therapist',clin:'Dr. L. Tan, OD',status:'Active therapy',
+   rx:{od:{s:+0.25,c:0,a:0,va:'6/6'},os:{s:+0.25,c:0,a:0,va:'6/6'},pd:54},
+   bv:{npc:'7 / 9 cm',cover:'Ortho',stereo:'50″',ciss:18,dem:'Ratio 1.60 (Type III)'},
+   plan:{sessions:20,done:5,freq:'Weekly in-office + home',goals:['DEM ratio ≤ 1.2','NSUCO pursuits 5/5']},
+   ciss:[24,23,21,19,18],home:[45,60,68,70,75]}
+ ],
+ appts:[
+  {t:'10:00',dur:60,pid:'QV-2026-0142',type:'Vision therapy · Session 12',room:'VT Room 1',state:'checked-in'},
+  {t:'11:00',dur:90,pid:'QV-2026-0201',type:'Comprehensive pediatric exam',room:'Exam 1',state:'booked'},
+  {t:'13:00',dur:60,pid:'QV-2026-0098',type:'VR dichoptic therapy · Session 19',room:'VR Bay',state:'booked'},
+  {t:'14:30',dur:60,pid:'QV-2026-0155',type:'Progress evaluation (12 sessions)',room:'Exam 2',state:'booked'},
+  {t:'16:00',dur:45,pid:'QV-2025-0877',type:'Sports vision · Session 8',room:'Sports Lab',state:'booked'},
+  {t:'17:00',dur:60,pid:'QV-2026-0163',type:'Vision therapy · Session 6',room:'VT Room 1',state:'booked'}
+ ],
+ orders:[
+  {id:'OR-3381',pid:'QV-2026-0098',item:'Polycarbonate SV · Flexible kids frame',lab:'Essilor PH',status:'At lab',due:addDays(2),bal:0},
+  {id:'OR-3379',pid:'QV-2026-0155',item:'Myopia-control lenses · Acetate frame',lab:'Hoya PH',status:'Ready for release',due:addDays(0),bal:1800},
+  {id:'OR-3370',pid:'QV-2025-0877',item:'Sports goggles Rx · Wrap',lab:'Essilor PH',status:'Ordered',due:addDays(6),bal:3500},
+  {id:'OR-3362',pid:'QV-2026-0142',item:'Near-vision reading Rx',lab:'In-house',status:'Released',due:addDays(-3),bal:0}
+ ],
+ docs:{
+  'QV-2026-0142':[['Consent to treatment (guardian).pdf','Consents','Signed 12 Jun 2026'],['Data privacy consent (RA 10173).pdf','Consents','Expires Jun 2027'],['Referral – Dev Peds.pdf','Referrals In','08 Jun 2026'],['Baseline neuro-optometric report.docx','Assessment Reports','15 Jun 2026'],['Vivid Vision export – Nov.csv','VR Session Exports','30 Nov 2026']],
+  'QV-2026-0098':[['Consent to treatment (guardian).pdf','Consents','Signed 03 Feb 2026'],['Ophthalmology referral.pdf','Referrals In','28 Jan 2026'],['Cycloplegic refraction.pdf','Assessment Reports','05 Feb 2026']],
+  default:[['Data privacy consent (RA 10173).pdf','Consents','On file'],['Intake form.pdf','Assessment Reports','On file']]
+ },
+ log:[]
+};
+const KEY='qcph-ehr-v1';
+let DB=JSON.parse(localStorage.getItem(KEY)||'null')||structuredClone(SEED);
+const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
+
+/* ---------- State ---------- */
+const S={view:'today',pid:null,tab:'summary',q:'',revealed:{},portalTab:'home'};
+const $=s=>document.querySelector(s);
+const P=id=>DB.patients.find(p=>p.id===id);
+const name=p=>`${p.first} ${p.last}`;
+const ini=p=>p.first[0]+p.last[0];
+const color=p=>COLORS[DB.patients.indexOf(p)%COLORS.length];
+const age=dob=>{const d=new Date(dob);let a=TODAY.getFullYear()-d.getFullYear();if(TODAY<new Date(TODAY.getFullYear(),d.getMonth(),d.getDate()))a--;return a};
+const fmtD=d=>new Date(d).toLocaleDateString('en-PH',{day:'numeric',month:'short',year:'numeric'});
+const sgn=v=>v===0?'Plano':(v>0?'+':'−')+Math.abs(v).toFixed(2);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const statusPill=s=>({'Active therapy':'t','New patient':'i','Sports programme':'g','Progress test due':'o','Discharged':'g'}[s]||'t');
+
+function toast(msg){const t=$('#toast');t.innerHTML=`<span style="color:var(--green)">${I.check}</span>${esc(msg)}`;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
+function logAccess(pid,action){DB.log.unshift({at:new Date().toISOString(),who:'Jeried Rosales',pid,action});save()}
+
+/* ---------- Nav ---------- */
+const NAV=[
+ ['today','Today',I.today,()=>DB.appts.length],
+ ['patients','Patients',I.people,()=>DB.patients.length],
+ ['therapy','Therapy',I.therapy,()=>DB.patients.filter(p=>p.plan).length],
+ ['optical','Optical',I.glasses,()=>DB.orders.filter(o=>o.status!=='Released').length],
+ ['privacy','Privacy',I.shield,()=>''],
+ ['portal','Client portal',I.phone,()=>'']
+];
+function renderNav(){
+ $('#nav').innerHTML=`<div class="nav-h">Clinic</div>`+NAV.map(([k,l,ic,c],i)=>(i===4?'<div class="nav-h">Governance</div>':'')+`<a class="${S.view===k?'on':''}" data-v="${k}">${ic}<span>${l}</span><span class="cnt num">${c()}</span></a>`).join('');
+ $('#nav').querySelectorAll('a').forEach(a=>a.onclick=()=>{S.view=a.dataset.v;if(['privacy','portal'].includes(S.view))S.pid=null;render()});
+}
+
+/* ---------- Column (list) ---------- */
+function themeBtn(){return `<button class="icon-btn" onclick="toggleTheme()" title="Light / dark">${I.moon}</button>`}
+function renderCol(){
+ const v=S.view;const app=$('#app');
+ app.classList.toggle('full',['privacy','portal'].includes(v));
+ if(['privacy','portal'].includes(v)){$('#col').innerHTML='';return}
+ let title={today:'Today',patients:'Patients',therapy:'Therapy',optical:'Optical'}[v];
+ let html=`<div class="bar"><div class="bar-top"><span style="font-size:13px;color:var(--label2)">${TODAY.toLocaleDateString('en-PH',{weekday:'long',day:'numeric',month:'long'})}</span><div style="display:flex;gap:8px">${themeBtn()}<button class="icon-btn" onclick="openPatientSheet()" title="New patient">${I.plus}</button></div></div><div class="lt">${title}</div><div class="search">${I.search}<input id="q" placeholder="Search name, MRN, diagnosis" value="${esc(S.q)}"></div></div><div class="scroll">`;
+ const q=S.q.toLowerCase();
+ const match=p=>!q||(name(p)+p.id+p.dx+p.guardian).toLowerCase().includes(q);
+ if(v==='today'){
+  const appts=DB.appts.filter(a=>match(P(a.pid)));
+  html+=`<div class="gh"><span>Schedule</span><span class="num">${appts.length} visits</span></div><div class="group">`+appts.map(a=>{const p=P(a.pid);return `<div class="row tap ${S.pid===p.id?'sel':''}" data-p="${p.id}"><div style="width:48px" class="num"><div style="font-weight:600;font-size:15px">${a.t}</div><div class="meta" style="font-size:12px">${a.dur}m</div></div><div class="dot" style="background:${a.state==='checked-in'?'var(--green)':'var(--label3)'}"></div><div class="grow"><div class="t">${esc(name(p))}</div><div class="sub">${esc(a.type)}</div></div>${I.chev}</div>`}).join('')+`</div><div class="gf">Green dot = checked in. Bookings sync from Microsoft Bookings.</div>`;
+ } else if(v==='patients'||v==='therapy'){
+  let list=DB.patients.filter(match);if(v==='therapy')list=list.filter(p=>p.plan);
+  list.sort((a,b)=>a.last.localeCompare(b.last));
+  html+=`<div class="gh"><span>${v==='therapy'?'Active programmes':'All patients'}</span><span class="num">${list.length}</span></div><div class="group">`+list.map(p=>`<div class="row ind tap ${S.pid===p.id?'sel':''}" data-p="${p.id}"><div class="av" style="background:${color(p)}">${ini(p)}</div><div class="grow"><div class="t">${esc(p.last)}, ${esc(p.first)}</div><div class="sub">${v==='therapy'?`Session ${p.plan.done} of ${p.plan.sessions} · ${esc(p.dxShort)}`:`${p.id} · ${age(p.dob)} y · ${esc(p.dxShort)}`}</div></div>${I.chev}</div>`).join('')+`</div>`;
+ } else if(v==='optical'){
+  const st={'Ordered':'i','At lab':'o','Ready for release':'g','Released':'t'};
+  html+=`<div class="gh"><span>Orders</span></div><div class="group">`+DB.orders.filter(o=>match(P(o.pid))).map(o=>{const p=P(o.pid);return `<div class="row tap ${S.pid===p.id?'sel':''}" data-p="${p.id}"><div class="grow"><div class="t">${esc(name(p))}</div><div class="sub">${o.id} · ${esc(o.item)}</div><div style="margin-top:6px"><span class="pill ${st[o.status]}">${o.status}</span> <span class="meta" style="font-size:13px">Due ${fmtD(o.due)}${o.bal?` · ₱${o.bal.toLocaleString()} due`:''}</span></div></div>${I.chev}</div>`}).join('')+`</div>`;
+ }
+ html+='</div>';
+ $('#col').innerHTML=html;
+ const qi=$('#q');qi.oninput=e=>{S.q=e.target.value;const pos=qi.selectionStart;renderCol();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)};
+ $('#col').querySelectorAll('[data-p]').forEach(r=>r.onclick=()=>{S.pid=r.dataset.p;S.tab='summary';logAccess(S.pid,'Opened record');render();$('#app').classList.add('show-detail')});
+}
+
+/* ---------- Detail ---------- */
+function masked(pid,key,val){
+ const k=pid+key;
+ if(S.revealed[k])return `<span class="num">${esc(val)}</span>`;
+ return `<span class="mask" onclick="reveal('${pid}','${key}')">${I.lock}<span class="m">••••••</span><span style="color:var(--tint);font-size:15px">Show</span></span>`;
+}
+window.reveal=(pid,key)=>{S.revealed[pid+key]=true;logAccess(pid,'Revealed '+key);toast('Access logged for audit');renderDetail()};
+
+function lineChart(data,{color='var(--tint)',max,label,goal,invert}={}){
+ if(!data.length)return '<div class="empty" style="padding:30px">No sessions yet</div>';
+ const W=600,H=170,pad=28;max=max||Math.max(...data)*1.15;
+ const x=i=>pad+(i*(W-pad*2)/Math.max(1,data.length-1)),y=v=>H-pad-(v/max)*(H-pad*2);
+ const pts=data.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+ const area=`M${x(0)},${H-pad} L${pts.replace(/ /g,' L')} L${x(data.length-1)},${H-pad}Z`;
+ const id='g'+Math.random().toString(36).slice(2,7);
+ return `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".25"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+ ${[0,.5,1].map(f=>`<line x1="${pad}" x2="${W-pad}" y1="${y(max*f)}" y2="${y(max*f)}" stroke="var(--sep)" stroke-width=".7"/><text x="${pad-6}" y="${y(max*f)+4}" font-size="11" text-anchor="end" fill="var(--label2)">${Math.round(max*f)}</text>`).join('')}
+ ${goal!=null?`<line x1="${pad}" x2="${W-pad}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--green)" stroke-dasharray="4 4" stroke-width="1.4"/><text x="${W-pad}" y="${y(goal)-6}" font-size="11" text-anchor="end" fill="var(--green)">Goal ${goal}</text>`:''}
+ <path d="${area}" fill="url(#${id})"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+ ${data.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${i===data.length-1?5:3}" fill="${i===data.length-1?color:'var(--bg2)'}" stroke="${color}" stroke-width="2"/>`).join('')}
+ ${data.map((v,i)=>i%2===0||i===data.length-1?`<text x="${x(i)}" y="${H-8}" font-size="11" text-anchor="middle" fill="var(--label2)">S${i+1}</text>`:'').join('')}
+ </svg>`;
+}
+
+function renderDetail(){
+ const d=$('#detail');
+ if(S.view==='privacy')return d.innerHTML=privacyView();
+ if(S.view==='portal')return d.innerHTML=portalView(),bindPortal();
+ if(!S.pid){d.innerHTML=S.view==='today'?todayDash():`<div class="empty">${I.people}<div style="font-size:20px;font-weight:600;color:var(--label)">No patient selected</div><div style="margin-top:4px">Choose a patient to open their record.</div></div>`;return}
+ const p=P(S.pid);
+ const tabs=[['summary','Summary'],['exam','Exam'],['therapy','Therapy'],['docs','Documents'],['audit','Audit']];
+ let h=`<div class="bar" style="background:var(--glass)"><div class="bar-top"><button class="tbtn mobile-back" onclick="$('#app').classList.remove('show-detail')">${I.back} Back</button><span></span><div style="display:flex;gap:16px"><button class="tbtn" onclick="openExam()">New exam</button><button class="tbtn" onclick="openSession()" ${p.plan?'':'disabled'}>Log session</button></div></div></div><div class="dwrap">
+ <div class="hero"><div class="av" style="background:${color(p)}">${ini(p)}</div><div><h1>${esc(name(p))}</h1><div class="sub num">${p.id} · ${age(p.dob)} years · ${p.sex==='F'?'Female':'Male'} · ${esc(p.school)}</div><div class="pills"><span class="pill conf">${I.lock.replace('<svg','<svg width="11" height="11"')} Confidential · Patient Health Info</span><span class="pill ${statusPill(p.status)}">${p.status}</span></div></div></div>
+ <div class="seg" id="seg">${tabs.map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-t="${k}">${l}</button>`).join('')}</div>`;
+ h+=({summary,exam,therapy,docs,audit})[S.tab](p);
+ h+='</div>';
+ d.innerHTML=h;
+ d.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;renderDetail()});
+}
+function summary(p){
+ const appt=DB.appts.find(a=>a.pid===p.id);
+ return `${p.status==='Progress test due'?`<div class="banner" style="margin-top:12px">${I.alert}<div><b>Progress evaluation due.</b> ${p.plan.done} sessions completed. Re-test NPC, cover test and CISS before session 13.</div></div>`:''}
+ <div class="gh"><span>Clinical</span></div><div class="group">
+  <div class="row"><div class="grow">Diagnosis</div><div class="meta">${masked(p.id,'diagnosis',p.dx)}</div></div>
+  <div class="row"><div class="grow">Clinician</div><div class="meta">${esc(p.clin)}</div></div>
+  <div class="row"><div class="grow">Referred by</div><div class="meta">${esc(p.ref)}</div></div>
+  <div class="row"><div class="grow">Next visit</div><div class="meta">${appt?`Today ${appt.t} · ${esc(appt.room)}`:'Not booked'}</div></div>
+ </div>
+ <div class="gh"><span>Current Rx</span><span>PD ${p.rx.pd} mm</span></div><div class="group">${rxTable(p.rx)}</div>
+ <div class="gh"><span>Guardian &amp; coverage</span></div><div class="group">
+  <div class="row"><div class="grow">Guardian</div><div class="meta">${esc(p.guardian)}</div></div>
+  <div class="row"><div class="grow">Mobile</div><div class="meta">${masked(p.id,'guardian mobile',p.gphone)}</div></div>
+  <div class="row"><div class="grow">PhilHealth</div><div class="meta">${masked(p.id,'PhilHealth no.',p.philhealth)}</div></div>
+  <div class="row"><div class="grow">HMO</div><div class="meta">${esc(p.hmo)}</div></div>
+  <div class="row"><div class="grow">Data privacy consent</div><div class="meta"><span class="pill g">${I.check} On file</span></div></div>
+ </div><div class="gf">Masked fields are protected under RA 10173. Each reveal is recorded in the access log.</div>`;
+}
+function rxTable(rx){return `<table class="rx"><tr><th>Eye</th><th>Sphere</th><th>Cyl</th><th>Axis</th><th>VA</th></tr>${['od','os'].map(e=>`<tr><td>${e.toUpperCase()}</td><td>${sgn(rx[e].s)}</td><td>${rx[e].c?sgn(rx[e].c):'—'}</td><td>${rx[e].c?rx[e].a+'°':'—'}</td><td>${rx[e].va}</td></tr>`).join('')}</table>`}
+function exam(p){
+ const b=p.bv;
+ return `<div class="gh"><span>Refraction &amp; acuity</span><span>Last exam</span></div><div class="group">${rxTable(p.rx)}</div>
+ <div class="gh"><span>Binocular vision</span></div><div class="group">
+  <div class="row"><div class="grow">Near point of convergence</div><div class="meta num">${b.npc}</div></div>
+  <div class="row"><div class="grow">Cover test</div><div class="meta">${b.cover}</div></div>
+  <div class="row"><div class="grow">Stereoacuity</div><div class="meta num">${b.stereo}</div></div>
+  <div class="row"><div class="grow">CISS symptom score</div><div class="meta num">${b.ciss} ${b.ciss>=16?'<span class="pill o">Symptomatic</span>':'<span class="pill g">Normal</span>'}</div></div>
+  <div class="row"><div class="grow">DEM (tracking)</div><div class="meta">${b.dem}</div></div>
+ </div><div class="gf">Break / recovery in cm. Δ = prism dioptres. CISS ≥ 16 indicates symptomatic convergence insufficiency.</div>
+ <button class="cta" onclick="openExam()">Start new exam</button>`;
+}
+function therapy(p){
+ if(!p.plan)return `<div class="empty">${I.therapy}<div style="font-size:20px;font-weight:600;color:var(--label)">No therapy plan</div><div style="margin-top:4px">Create one after the assessment.</div></div>`;
+ const pc=Math.round(p.plan.done/p.plan.sessions*100);
+ const avg=p.home.length?Math.round(p.home.reduce((a,b)=>a+b,0)/p.home.length):0;
+ return `<div class="kpis"><div class="kpi"><div class="k">Progress</div><div class="v num">${p.plan.done}<span style="font-size:17px;color:var(--label2)"> / ${p.plan.sessions}</span></div><div style="height:6px;background:var(--fill);border-radius:3px;margin-top:8px"><div style="width:${pc}%;height:100%;background:var(--tint);border-radius:3px"></div></div></div>
+ <div class="kpi"><div class="k">CISS now</div><div class="v num">${p.ciss.at(-1)??'—'}</div><div class="d">from ${p.ciss[0]??'—'} at baseline</div></div>
+ <div class="kpi"><div class="k">Home adherence</div><div class="v num">${avg}%</div><div class="d">Binovi home programme</div></div></div>
+ <div class="gh"><span>Symptom score (CISS) by session</span></div><div class="group chart">${lineChart(p.ciss,{color:'var(--tint)',max:40,goal:16})}</div>
+ <div class="gh"><span>Home exercise adherence %</span></div><div class="group chart">${lineChart(p.home,{color:'var(--indigo)',max:100})}</div>
+ <div class="gh"><span>Plan</span></div><div class="group">
+  <div class="row"><div class="grow">Frequency</div><div class="meta" style="text-align:right">${esc(p.plan.freq)}</div></div>
+  ${p.plan.goals.map((g,i)=>`<div class="row"><div class="grow">Goal ${i+1}</div><div class="meta">${esc(g)}</div></div>`).join('')}
+ </div><button class="cta" onclick="openSession()">Log today's session</button>`;
+}
+function docs(p){
+ const list=DB.docs[p.id]||DB.docs.default;
+ return `<div class="gh"><span>SharePoint · Patient Records site</span></div><div class="group">${list.map(([n,lib,dt])=>`<div class="row tap" onclick="logAccess('${p.id}','Opened ${esc(n)}');toast('Opened in viewer · download blocked by label')"><span style="color:var(--tint)">${I.file}</span><div class="grow"><div class="t" style="font-size:16px">${esc(n)}</div><div class="sub" style="font-size:13px">${lib} · ${dt}</div></div><span style="color:var(--red);width:16px">${I.lock}</span></div>`).join('')}</div>
+ <div class="gf">Label: <b>Confidential – Patient Health Information</b>. Encrypted, external sharing blocked by DLP, retained 10 years after age of majority.</div>`;
+}
+function audit(p){
+ const l=DB.log.filter(x=>x.pid===p.id).slice(0,30);
+ return `<div class="gh"><span>Who accessed this record</span></div><div class="group">${l.length?l.map(x=>`<div class="row"><div class="grow"><div class="t" style="font-size:16px">${esc(x.action)}</div><div class="sub" style="font-size:13px">${esc(x.who)}</div></div><div class="meta num" style="font-size:13px">${new Date(x.at).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'})}</div></div>`).join(''):'<div class="row"><div class="sub">No access recorded yet</div></div>'}</div><div class="gf">Mirrors Microsoft Purview audit events. Reviewed monthly by the Data Protection Officer.</div>`;
+}
+function todayDash(){
+ const inTher=DB.patients.filter(p=>p.plan).length;
+ const due=DB.patients.filter(p=>p.status==='Progress test due').length;
+ const ready=DB.orders.filter(o=>o.status==='Ready for release').length;
+ return `<div class="bar"><div class="bar-top"><span></span></div></div><div class="dwrap"><div class="lt" style="padding:0 24px">Good morning</div>
+ <div class="kpis"><div class="kpi"><div class="k">${I.today.replace('<svg','<svg width="16" height="16"')}Visits today</div><div class="v num">${DB.appts.length}</div><div class="d">1 checked in</div></div>
+ <div class="kpi"><div class="k">Active therapy</div><div class="v num">${inTher}</div><div class="d">programmes</div></div>
+ <div class="kpi"><div class="k">Re-tests due</div><div class="v num" style="color:var(--orange)">${due}</div><div class="d">this week</div></div>
+ <div class="kpi"><div class="k">Glasses ready</div><div class="v num" style="color:var(--green)">${ready}</div><div class="d">for release</div></div></div>
+ <div class="gh"><span>Announcements · Intranet</span></div><div class="group">
+  <div class="row"><div class="dot" style="background:var(--tint)"></div><div class="grow"><div class="t" style="font-size:16px">Holiday hours: closed 24–25 Dec and 31 Dec – 1 Jan</div><div class="sub" style="font-size:13px">Front desk · 2 days ago</div></div></div>
+  <div class="row"><div class="dot" style="background:var(--indigo)"></div><div class="grow"><div class="t" style="font-size:16px">New VT protocol: Brock string progression v3</div><div class="sub" style="font-size:13px">Clinical Protocols library</div></div></div>
+  <div class="row"><div class="dot" style="background:var(--red)"></div><div class="grow"><div class="t" style="font-size:16px">Annual Data Privacy refresher due 31 Dec</div><div class="sub" style="font-size:13px">Data Protection Officer</div></div></div>
+ </div>
+ <div class="gh"><span>Clinic CISS trend · all CI patients</span></div><div class="group chart">${lineChart([31,30,29,27,26,25,24,23,22,21],{max:40,goal:16})}</div></div>`;
+}
+function privacyView(){
+ const l=DB.log.slice(0,40);
+ return `<div class="bar"><div class="bar-top"><span></span>${themeBtn()}</div></div><div class="dwrap"><div class="lt" style="padding:0 24px">Privacy &amp; access</div>
+ <div class="kpis"><div class="kpi"><div class="k">Records accessed (session)</div><div class="v num">${new Set(DB.log.map(x=>x.pid)).size}</div></div><div class="kpi"><div class="k">Sensitive reveals</div><div class="v num">${DB.log.filter(x=>x.action.startsWith('Revealed')).length}</div></div><div class="kpi"><div class="k">External shares blocked</div><div class="v num">3</div><div class="d">DLP · last 30 days</div></div></div>
+ <div class="gh"><span>Controls (Microsoft Purview)</span></div><div class="group">
+  ${[['Sensitivity label','Confidential – Patient Health Information'],['DLP policy','Block external share of PHI, PhilHealth numbers'],['Retention','10 years after age of majority'],['Conditional Access','Patient Records site from compliant devices only'],['MFA','Required for all staff'],['Breach response','DPO notified · NPC within 72 hours']].map(([a,b])=>`<div class="row"><div class="grow">${a}</div><div class="meta" style="text-align:right;max-width:60%">${b}</div></div>`).join('')}
+ </div>
+ <div class="gh"><span>Access log · all patients</span></div><div class="group">${l.length?l.map(x=>`<div class="row"><div class="grow"><div class="t" style="font-size:16px">${esc(x.action)} · ${esc(name(P(x.pid)))}</div><div class="sub" style="font-size:13px">${esc(x.who)} · ${x.pid}</div></div><div class="meta num" style="font-size:13px">${new Date(x.at).toLocaleTimeString('en-PH',{timeStyle:'short'})}</div></div>`).join(''):'<div class="row"><div class="sub">Open a patient record to see entries here.</div></div>'}</div>
+ <button class="cta" style="background:var(--fill);color:var(--red)" onclick="if(confirm('Reset demo data?')){localStorage.removeItem(KEY);location.reload()}">Reset demo data</button></div>`;
+}
+
+/* ---------- Portal (phase 2 client front end) ---------- */
+function portalView(){
+ return `<div class="bar"><div class="bar-top"><span></span>${themeBtn()}</div></div><div class="lt" style="padding:0 32px">Client portal</div><div class="portal-wrap">
+ <div class="phone"><div class="screen"><div class="island"></div><div class="status num"><span>9:41</span><span>●●●</span></div><div class="pscroll" id="pscroll"></div>
+ <div class="tabbar" id="ptabs">${[['home','Home',I.home],['therapy','Exercises',I.therapy],['rx','My Rx',I.glasses],['docs','Records',I.docs]].map(([k,l,ic])=>`<button data-pt="${k}" class="${S.portalTab===k?'on':''}">${ic}${l}</button>`).join('')}</div></div></div>
+ <div class="notes"><h3>Phase 2: for parents and guardians</h3>Built on <b>Power Pages</b> over the same Dataverse records. Table permissions mean each verified guardian sees only their own child.<ul><li>Book and reschedule visits (Bookings)</li><li>Daily home-therapy checklist feeds adherence</li><li>Current Rx and optical order status</li><li>Shared reports and a data download (DPA right of access)</li><li>Sign-in with Entra External ID + OTP</li></ul><p style="margin-top:10px">Shown as <b>Carmela Villanueva</b>, guardian of Andrea.</p></div></div>`;
+}
+function bindPortal(){
+ const p=P('QV-2026-0142');
+ const body={
+  home:`<div style="padding:4px 20px 12px"><div style="font-size:13px;color:var(--label2)">Hi Carmela</div><div style="font-size:28px;font-weight:700;letter-spacing:-.02em">Andrea's care</div></div>
+   <div class="card"><div style="font-size:13px;color:var(--label2)">NEXT VISIT</div><div style="font-size:20px;font-weight:600;margin-top:4px">Today, 10:00 AM</div><div style="color:var(--label2);font-size:15px">Vision therapy · Session 12 · VT Room 1</div><div style="display:flex;gap:8px;margin-top:12px"><button class="pill t" style="font-size:14px;padding:8px 14px">Add to Calendar</button><button class="pill" style="font-size:14px;padding:8px 14px;background:var(--fill)">Reschedule</button></div></div>
+   <div class="card ring"><svg width="64" height="64" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--fill)" stroke-width="4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--tint)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${11/24*97.4} 97.4" transform="rotate(-90 18 18)"/></svg><div><div style="font-size:20px;font-weight:600" class="num">11 of 24 sessions</div><div style="color:var(--label2);font-size:15px">Symptoms down 41% since June</div></div></div>
+   <div class="card"><div style="font-size:13px;color:var(--label2);margin-bottom:6px">SYMPTOM SCORE</div>${lineChart(p.ciss,{max:40,goal:16})}</div>`,
+  therapy:`<div style="padding:4px 20px 12px"><div style="font-size:28px;font-weight:700">Today's exercises</div><div style="color:var(--label2);font-size:15px">About 20 minutes</div></div><div class="group" style="margin:0 16px">${[['Binovi · Saccade tracking','10 min',true],['Brock string · 3 beads','5 min',true],['Pencil push-ups','3 sets',false],['Hart chart near/far','5 min',false]].map(([t,d,on],i)=>`<div class="row"><div class="grow"><div class="t" style="font-size:16px">${t}</div><div class="sub" style="font-size:13px">${d}</div></div><button class="toggle ${on?'on':''}" onclick="this.classList.toggle('on')" aria-label="Done"></button></div>`).join('')}</div><div class="gf" style="margin:8px 32px">Your ticks go straight to Andrea's clinician.</div>`,
+  rx:`<div style="padding:4px 20px 12px"><div style="font-size:28px;font-weight:700">Prescription</div><div style="color:var(--label2);font-size:15px">Issued 15 Jun 2026 · ${esc(p.clin)}</div></div><div class="group" style="margin:0 16px 16px">${rxTable(p.rx)}</div><div class="card"><div style="font-size:13px;color:var(--label2)">GLASSES ORDER</div><div style="font-size:17px;font-weight:600;margin-top:4px">Near-vision reading Rx</div><span class="pill g" style="margin-top:6px">Released</span></div>`,
+  docs:`<div style="padding:4px 20px 12px"><div style="font-size:28px;font-weight:700">Records</div></div><div class="group" style="margin:0 16px 16px">${['Baseline assessment summary','Progress report · Session 10','Consent & privacy notice','Receipts'].map(t=>`<div class="row tap"><span style="color:var(--tint)">${I.file}</span><div class="grow t" style="font-size:16px">${t}</div>${I.chev}</div>`).join('')}</div><button class="cta">Download my data (PDF)</button>`
+ };
+ $('#pscroll').innerHTML=body[S.portalTab];
+ document.querySelectorAll('#ptabs button').forEach(b=>b.onclick=()=>{S.portalTab=b.dataset.pt;renderDetail()});
+}
+
+/* ---------- Sheets: fluid data entry ---------- */
+let draft=null;
+function openSheet(html){$('#sheet').innerHTML=html;$('#sheet').classList.add('on');$('#scrim').classList.add('on')}
+function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');draft=null}
+$('#scrim').onclick=closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+function stepper(key,val,fmt){return `<div class="sv" id="v-${key}">${fmt(val)}</div><div class="stepper"><button onclick="step('${key}',-1)" aria-label="Decrease">−</button><button onclick="step('${key}',1)" aria-label="Increase">+</button></div>`}
+const STEP={s:[.25,-20,20,sgn],c:[.25,-6,0,v=>v?sgn(v):'—'],a:[5,0,180,v=>v+'°'],npcB:[1,0,40,v=>v+' cm'],npcR:[1,0,40,v=>v+' cm'],ciss:[1,0,60,v=>v],stereo:[10,20,800,v=>v+'″']};
+window.step=(key,dir)=>{
+ const [eyeKey,fk]=key.includes('.')?key.split('.'):[null,key];
+ const [inc,min,max,fmt]=STEP[fk];
+ let tgt=eyeKey?draft[eyeKey]:draft;let v=+(tgt[fk]+dir*inc).toFixed(2);
+ if(fk==='a'){if(v>180)v=5;if(v<=0)v=180}
+ v=Math.min(max,Math.max(min,v));tgt[fk]=v;
+ $('#v-'+key.replace('.','\\.')).textContent=fmt(v);autosave();
+};
+function autosave(){const s=$('#saved');if(!s)return;s.innerHTML='Saving…';clearTimeout(s._t);s._t=setTimeout(()=>s.innerHTML=`<span style="color:var(--green)">${I.check}</span> Draft saved`,500)}
+window.openExam=()=>{
+ const p=P(S.pid);if(!p)return;
+ const fix=e=>({...e,a:e.a||180});draft={od:fix(p.rx.od),os:fix(p.rx.os),eye:'od',npcB:parseInt(p.bv.npc)||8,npcR:parseInt(p.bv.npc.split('/')[1])||10,ciss:p.bv.ciss,stereo:parseInt(p.bv.stereo)||60,cyclo:false,type:'Progress evaluation'};
+ renderExamSheet();
+};
+function renderExamSheet(){
+ const p=P(S.pid),e=draft.eye;
+ openSheet(`<div class="grab"></div><div class="bar"><button class="tbtn" onclick="closeSheet()">Cancel</button><div style="text-align:center"><b>New exam</b><div class="saved" id="saved">Values copied from last exam</div></div><button class="tbtn" style="font-weight:600" onclick="saveExam()">Done</button></div>
+ <div class="scroll">
+ <div class="gh"><span>${esc(name(p))} · ${p.id}</span></div><div class="group">
+  <div class="field"><label>Exam type</label><select id="etype" onchange="draft.type=this.value;autosave()">${['Progress evaluation','Comprehensive exam','Neuro-optometric assessment','Contact lens fitting','Sports vision assessment'].map(t=>`<option ${t===draft.type?'selected':''}>${t}</option>`).join('')}</select></div>
+  <div class="field"><label>Date</label><input type="date" value="${iso(TODAY)}"></div>
+  <div class="field"><label>Cycloplegic</label><button class="toggle ${draft.cyclo?'on':''}" onclick="draft.cyclo=!draft.cyclo;this.classList.toggle('on');autosave()"></button></div>
+ </div>
+ <div class="gh"><span>Refraction</span><div class="mini-seg" id="eyeseg"><button class="${e==='od'?'on':''}" data-e="od">OD · Right</button><button class="${e==='os'?'on':''}" data-e="os">OS · Left</button></div></div><div class="group">
+  <div class="field"><label>Sphere</label>${stepper(e+'.s',draft[e].s,STEP.s[3])}</div>
+  <div class="field"><label>Cylinder</label>${stepper(e+'.c',draft[e].c,STEP.c[3])}</div>
+  <div class="field"><label>Axis</label>${stepper(e+'.a',draft[e].a,STEP.a[3])}</div>
+  <div class="field"><label>Visual acuity</label><select onchange="draft['${e}'].va=this.value;autosave()">${['6/5','6/6','6/7.5','6/9','6/12','6/18','6/24','6/36','6/60'].map(v=>`<option ${v===draft[e].va?'selected':''}>${v}</option>`).join('')}</select></div>
+ </div><div class="gf">Sphere and cylinder in 0.25 D steps. Axis wraps 180° ↔ 5°.</div>
+ <div class="gh"><span>Binocular vision</span></div><div class="group">
+  <div class="field"><label>NPC break</label>${stepper('npcB',draft.npcB,STEP.npcB[3])}</div>
+  <div class="field"><label>NPC recovery</label>${stepper('npcR',draft.npcR,STEP.npcR[3])}</div>
+  <div class="field"><label>Stereoacuity</label>${stepper('stereo',draft.stereo,STEP.stereo[3])}</div>
+  <div class="field"><label>CISS score</label>${stepper('ciss',draft.ciss,STEP.ciss[3])}</div>
+ </div>
+ <div class="gh"><span>Clinical notes</span></div><div class="group"><div class="field"><textarea placeholder="Observations, plan, home programme changes…" oninput="autosave()"></textarea></div></div>
+ <button class="cta" onclick="saveExam()">Sign &amp; save to record</button></div>`);
+ $('#eyeseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{draft.eye=b.dataset.e;renderExamSheet()});
+}
+window.saveExam=()=>{
+ const p=P(S.pid);
+ if(draft.npcR<draft.npcB){toast('Check NPC: recovery should be ≥ break');return}
+ p.rx.od={...draft.od};p.rx.os={...draft.os};
+ p.bv.npc=`${draft.npcB} / ${draft.npcR} cm`;p.bv.ciss=draft.ciss;p.bv.stereo=draft.stereo+'″';
+ if(p.status==='Progress test due')p.status='Active therapy';
+ logAccess(p.id,`Signed ${draft.type}`);save();closeSheet();S.tab='exam';render();toast('Exam signed and saved');
+};
+window.openSession=()=>{
+ const p=P(S.pid);if(!p||!p.plan)return;
+ draft={ciss:p.ciss.at(-1)??20,home:p.home.at(-1)??80,acts:{'Brock string':true,'Vivid Vision – Bubbles':true,'Vectograms':false,'Hart chart':false,'Marsden ball':false}};
+ const acts=Object.keys(draft.acts);
+ openSheet(`<div class="grab"></div><div class="bar"><button class="tbtn" onclick="closeSheet()">Cancel</button><div style="text-align:center"><b>Session ${p.plan.done+1}</b><div class="saved" id="saved">${esc(name(p))}</div></div><button class="tbtn" style="font-weight:600" onclick="saveSession()">Done</button></div><div class="scroll">
+ <div class="gh"><span>Activities completed</span></div><div class="group">${acts.map(a=>`<div class="field"><label>${a}</label><button class="toggle ${draft.acts[a]?'on':''}" onclick="draft.acts['${a}']=!draft.acts['${a}'];this.classList.toggle('on');autosave()"></button></div>`).join('')}</div>
+ <div class="gh"><span>Outcomes</span></div><div class="group">
+  <div class="field"><label>CISS re-score</label>${stepper('ciss',draft.ciss,STEP.ciss[3])}</div>
+  <div class="field"><label>Home adherence</label><input type="range" min="0" max="100" step="5" value="${draft.home}" oninput="draft.home=+this.value;this.nextElementSibling.textContent=this.value+'%';autosave()" style="accent-color:var(--tint);width:40%"><span class="sv">${draft.home}%</span></div>
+ </div>
+ <div class="gh"><span>Notes</span></div><div class="group"><div class="field"><textarea placeholder="Levels reached, behaviour, next steps…" oninput="autosave()"></textarea></div></div>
+ <button class="cta" onclick="saveSession()">Save session</button></div>`);
+};
+window.saveSession=()=>{const p=P(S.pid);p.ciss.push(draft.ciss);p.home.push(draft.home);p.plan.done=Math.min(p.plan.sessions,p.plan.done+1);p.bv.ciss=draft.ciss;logAccess(p.id,`Logged session ${p.plan.done}`);save();closeSheet();S.tab='therapy';render();toast(`Session ${p.plan.done} saved`)};
+window.openPatientSheet=()=>{
+ draft={first:'',last:'',dob:'',sex:'F',guardian:'',gphone:'',consent:false};
+ openSheet(`<div class="grab"></div><div class="bar"><button class="tbtn" onclick="closeSheet()">Cancel</button><b>New patient</b><button class="tbtn" style="font-weight:600" id="addBtn" onclick="savePatient()" disabled>Add</button></div><div class="scroll">
+ <div class="gh"><span>Patient</span></div><div class="group">
+  <div class="field"><label>First name</label><input type="text" data-k="first" placeholder="Required"></div>
+  <div class="field"><label>Last name</label><input type="text" data-k="last" placeholder="Required"></div>
+  <div class="field"><label>Date of birth</label><input type="date" data-k="dob" max="${iso(TODAY)}"></div>
+  <div class="field"><label>Sex</label><div class="mini-seg" id="sexseg"><button class="on" data-s="F">Female</button><button data-s="M">Male</button></div></div>
+ </div>
+ <div class="gh"><span>Parent or guardian</span></div><div class="group">
+  <div class="field"><label>Name &amp; relation</label><input type="text" data-k="guardian" placeholder="e.g. Ana Cruz (Mother)"></div>
+  <div class="field"><label>Mobile</label><input type="text" data-k="gphone" placeholder="+63 9XX XXX XXXX" inputmode="tel"></div>
+ </div>
+ <div class="gh"><span>Consent · RA 10173</span></div><div class="group"><div class="field"><label>Guardian signed treatment and data privacy consent</label><button class="toggle" id="consent"></button></div></div>
+ <div class="gf">The patient can't be added until consent is captured. The signed form is filed in the Consents library.</div></div>`);
+ const sh=$('#sheet');
+ const valid=()=>{$('#addBtn').disabled=!(draft.first&&draft.last&&draft.dob&&draft.consent)};
+ sh.querySelectorAll('[data-k]').forEach(i=>i.oninput=()=>{draft[i.dataset.k]=i.value.trim();valid()});
+ sh.querySelectorAll('#sexseg button').forEach(b=>b.onclick=()=>{draft.sex=b.dataset.s;sh.querySelectorAll('#sexseg button').forEach(x=>x.classList.toggle('on',x===b))});
+ $('#consent').onclick=e=>{draft.consent=!draft.consent;e.currentTarget.classList.toggle('on');valid()};
+};
+window.savePatient=()=>{
+ const n=DB.patients.length+300;const id=`QV-${TODAY.getFullYear()}-0${n}`;
+ DB.patients.push({id,first:draft.first,last:draft.last,dob:draft.dob,sex:draft.sex,school:'—',dx:'Pending assessment',dxShort:'Pending assessment',guardian:draft.guardian||'—',gphone:draft.gphone||'—',philhealth:'—',hmo:'—',ref:'Walk-in',clin:'Unassigned',status:'New patient',rx:{od:{s:0,c:0,a:0,va:'6/6'},os:{s:0,c:0,a:0,va:'6/6'},pd:56},bv:{npc:'— / — cm',cover:'—',stereo:'—',ciss:0,dem:'—'},plan:null,ciss:[],home:[]});
+ S.pid=id;S.view='patients';S.tab='summary';logAccess(id,'Created record');save();closeSheet();render();toast('Patient added');
+};
+
+/* ---------- Theme ---------- */
+window.toggleTheme=()=>{const d=!document.documentElement.classList.contains('dark');document.documentElement.classList.toggle('dark',d);localStorage.setItem('qcph-theme',d?'dark':'light')};
+(()=>{const t=localStorage.getItem('qcph-theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')})();
+
+function render(){renderNav();renderCol();renderDetail()}
+render();
+</script>
+</body>
+</html>
