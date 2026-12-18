@@ -260,6 +260,8 @@ mark{background:rgba(192,156,80,.35);color:inherit;border-radius:2px;padding:0 1
 .dots button{width:26px;height:4px;border-radius:2px;border:0;background:rgba(255,255,255,.35);padding:0}
 .dots button[aria-pressed=true]{background:var(--ac)}
 .ticker{display:flex;align-items:center;background:var(--navy);color:#fff;border-top:1px solid rgba(192,156,80,.4);overflow:hidden;height:42px}
+.ticker{position:sticky;top:var(--top);z-index:20}
+body.herogone .hhero{display:none}
 .ticker .lbl{flex:none;background:var(--ac);color:var(--navy);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;height:100%;display:flex;align-items:center;gap:6px;padding:0 16px}
 .ticker .lbl{position:relative;z-index:1;box-shadow:12px 0 16px var(--navy)}
 .ticker .track{display:flex;gap:48px;white-space:nowrap;animation:tick 60s linear infinite;padding-left:24px;font-size:13px}
@@ -1544,6 +1546,8 @@ function route(){
   clearInterval(slideT);
   if(r==='home'){countUp();slideT=setInterval(()=>showSlide((curSlide+1)%$$('.hhero .slide').length),6500)}
 }
+// once the hero is scrolled past it is gone until the page reloads; the Announcements bar then sticks under the header
+addEventListener('scroll',()=>{const h=$('.hhero');if(!h||document.body.classList.contains('herogone'))return;const b=h.getBoundingClientRect().bottom,t=$('.suite').offsetHeight;if(b<=t){const hh=h.offsetHeight;document.body.classList.add('herogone');scrollBy(0,-hh)}},{passive:true});
 let curSlide=0;
 function showSlide(i){curSlide=i;$$('.hhero .slide').forEach((s,j)=>s.classList.toggle('on',i===j));$$('.dots button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 function countUp(){const els=$$('[data-count]'),t0=performance.now(),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
