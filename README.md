@@ -33,7 +33,7 @@ Thirteen concept intranets, each with its own design. Each has a live demo and a
 | Consulting | [Accenture Engagement Hub](https://myvirtualpath.github.io/sharepoint-demos/accenture/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#accenture) |
 | Technology & automation | [OttoMate Hub](https://myvirtualpath.github.io/sharepoint-demos/ottomate-hub/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#ottomate) |
 | Healthcare | [Meridian Wellness Network](https://myvirtualpath.github.io/sharepoint-demos/meridian/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#meridian) |
-| Healthcare | [QCPH Vision Patient Records](https://myvirtualpath.github.io/sharepoint-demos/qcph-vision/) ([analysis](qcph-vision/ANALYSIS.md)) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#qcph) |
+| Healthcare | [QCPH Vision Patient Records](https://myvirtualpath.github.io/sharepoint-demos/qcph-vision/) | [Download (password)](https://myvirtualpath.github.io/sharepoint-demos/#qcph) |
 
 Meridian Wellness Network is different from the others: on first launch a site owner runs a setup wizard that creates the SharePoint lists, libraries, groups and permissions it uses on that site.
 
