@@ -232,6 +232,16 @@ mark{background:rgba(192,156,80,.35);color:inherit;border-radius:2px;padding:0 1
 .ficon{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;flex:none}
 .bar{height:7px;border-radius:99px;background:var(--s3);overflow:hidden;min-width:60px}
 .bar>i{display:block;height:100%;background:var(--ac);border-radius:99px;transition:width .5s}
+.pj h3{margin:0;color:var(--hd);font-size:17px}
+.pj .tbl{margin-top:14px;box-shadow:none}
+.pj .bar{margin-top:12px}
+tr[data-pj]{cursor:pointer}
+tr[data-pj]:hover td,tr[data-pj]:focus-visible td{background:var(--s2)}
+.pj td{white-space:nowrap}.pj td:first-child{white-space:normal;min-width:220px}
+.pj-sub td{font-size:12.5px}
+.pj-sub td:first-child{padding-left:42px;position:relative}
+.pj-sub td:first-child:before{content:"";position:absolute;left:22px;top:0;bottom:50%;width:12px;border-left:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.pjp{display:flex;align-items:center;gap:8px;min-width:130px}.pjp .bar{flex:1;margin:0}
 .seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--s1)}
 .seg button{border:0;background:transparent;height:34px;padding:0 13px;font-size:12.5px;font-weight:600;color:var(--mu)}
 .seg button[aria-pressed=true]{background:var(--navy);color:#fff}
@@ -1096,6 +1106,7 @@ WOS.forEach(w=>w.type=prop(w.property).type);
 const ROUTES=[
  ['home','Home','home','Hub'],['news','Communication Hub','news','Hub'],['search','Search','search','Hub'],['copilot','Copilot','spark','Hub'],
  ['properties','Property Finder','building','Operations'],['map','Property Map','pin','Operations'],['maintenance','Maintenance Center','wrench','Operations'],['vendors','Vendor Portal','truck','Operations'],['approvals','Approval Center','check','Operations'],['acquisitions','Property Onboarding','key','Operations'],
+ ['projects','Project Dashboard','list','Projects'],
  ['docs','Document Center','folder','Knowledge'],['sops','Operations Knowledge','clip','Knowledge'],['departments','Departments','org','Knowledge'],
  ...DEPTS.map(d=>['dept-'+d.slug,d.name,d.icon,'Departments']),
  ['employee','Employee Experience','user','People'],['learning','Learning Center','grad','People'],['selfservice','Self-Service','heart','People'],['org','Organization Chart','org','People'],
@@ -1112,7 +1123,7 @@ const CH={docs:[1,'Information is scattered across emails, file shares, local dr
  maintenance:[8,'Property maintenance requests lack visibility.','Maintenance Operations Center','Every work order in one list, with SLAs, escalation and a map.'],
  selfservice:[9,'Employees struggle to locate resources quickly.','Employee Self-Service Center','Ask a question, get the answer, and file the request in one place.'],
  acquisitions:[10,'New property acquisitions are difficult to operationalize.','Property Onboarding Portal','A repeatable checklist with owners, timeline and automatic reminders.']};
-const HEADIMG={news:'team',search:'desk',copilot:'laptop',properties:'complex',map:'bldg',maintenance:'hvac',vendors:'crew',approvals:'plans',acquisitions:'balcony',docs:'desk',sops:'repair',employee:'hifive',learning:'meeting',selfservice:'lobby',org:'team',exec:'laptop',platform:'towers',departments:'team'};DEPTS.forEach(d=>HEADIMG['dept-'+d.slug]=d.img);
+const HEADIMG={projects:'plans',news:'team',search:'desk',copilot:'laptop',properties:'complex',map:'bldg',maintenance:'hvac',vendors:'crew',approvals:'plans',acquisitions:'balcony',docs:'desk',sops:'repair',employee:'hifive',learning:'meeting',selfservice:'lobby',org:'team',exec:'laptop',platform:'towers',departments:'team'};DEPTS.forEach(d=>HEADIMG['dept-'+d.slug]=d.img);
 const head=(r,desc,actions='',title)=>{const R=ROUTES.find(x=>x[0]===r),c=CH[r];return `<div class="page-head">${pic(HEADIMG[r],1200,380)}<div class="crumbs"><a href="#home">M. Shapiro Connect</a> › ${R[3]} › ${R[1]}</div><div class="row"><div><h1>${title||R[1]}</h1><p>${desc}</p>${c?`<div class="challenge"><b>Challenge ${c[0]}</b>${esc(c[1])}</div>`:''}</div>${actions?`<div class="actions">${actions}</div>`:''}</div></div>`};
 const greet=()=>{const h=new Date().getHours();return h<12?'morning':h<18?'afternoon':'evening'};
 
@@ -1159,7 +1170,85 @@ function mountMaps(){$$('[data-map]').forEach(el=>{const m=MAPS[el.dataset.map];
   }).catch(()=>{})})}
 
 /* ---------- Pages ---------- */
+/* ---------- Project Dashboard: projects > tasks > subtasks (saved in this browser) ---------- */
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10), dIn=s=>new Date(s+'T00:00'), TODAY=iso(new Date(NOW));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const pjI=(name,who,a,b,pct=0)=>({id:uid(),name,who,start:iso(ahead(a)),due:iso(ahead(b)),pct});
+const pjT=(name,who,a,b,subs=[],pct=0)=>({...pjI(name,who,a,b,pct),subs:subs.map(x=>pjI(...x))});
+const pjP=(name,owner,a,b,tasks)=>({id:uid(),name,owner,start:iso(ahead(a)),due:iso(ahead(b)),tasks});
+const PROJ=load('msh-proj',null)||[
+ pjP('Riverstone Commons unit renovations','Kevin Brooks',-40,60,[
+  pjT('Scope & contractor bids','Marcus Bell',-40,-20,[['Walk all 276 units','Luis Ortega',-40,-33,100],['Collect 3 contractor bids','Marcus Bell',-32,-22,100],['Award contract','Kevin Brooks',-22,-20,100]]),
+  pjT('Phase 1 interiors · Buildings A–C','Andre Jackson',-18,20,[['Flooring replacement','Andre Jackson',-18,0,80],['Kitchen fixtures','Luis Ortega',-10,10,40],['Paint & punch list','Andre Jackson',5,20,0]]),
+  pjT('Lease-up of renovated units','Brittany Cole',15,60,[['Update listings & photos','Hannah Price',15,25,0],['Premium rent analysis','Nina Patel',10,20,0]])]),
+ pjP('SharePoint intranet rollout','Steve Morrison',-60,45,[
+  pjT('Hub & site architecture','Jeried Rosales',-60,-30,[['Design hub navigation','Jeried Rosales',-60,-50,100],['Build department sites','Jeried Rosales',-50,-30,100]]),
+  pjT('Content migration','Jeried Rosales',-28,10,[['Migrate SOP library','Priya Nair',-28,-5,100],['Migrate HR documents','Olivia Grant',-20,5,60],['Metadata & retention labels','Jeried Rosales',-10,10,30]]),
+  pjT('Training & launch','Jason Reed',5,45,[['Site champions training','Jason Reed',5,15,0],['Company-wide launch','Steve Morrison',40,45,0]])]),
+ pjP('Fair Housing certification 2027','Renee Thompson',-20,12,[
+  pjT('Assign courses','Jason Reed',-20,-14,[['Assign to all site staff','Jason Reed',-20,-15,100]]),
+  pjT('Regional completion','Olivia Grant',-14,12,[['Southeast','Angela Ruiz',-14,12,85],['Midwest','Thomas Becker',-14,12,70],['Southwest','Carlos Mendoza',-14,12,55],['Northeast','Julia Bennett',-14,-2,90]])]),
+ pjP('Lakeview Apartments clubhouse upgrade','Michael Carter',10,95,[
+  pjT('Design & permits','Michael Carter',10,40,[['Architect drawings','Michael Carter',10,30,0],['City building permit','David Stein',25,40,0]]),
+  pjT('Construction','Luis Ortega',40,95)]),
+ pjP('Q4 vendor insurance audit','Priya Nair',-50,-5,[
+  pjT('Request certificates','Karen Lewis',-50,-35,[['Email 140 vendors','Karen Lewis',-50,-45,100],['Follow-up calls','Karen Lewis',-44,-35,100]]),
+  pjT('Review & file','Priya Nair',-34,-5,[['Verify coverage limits','Priya Nair',-34,-10,100],['Upload to Vendor Portal','Karen Lewis',-15,-5,100]])])];
+const savePj=()=>save('msh-proj',PROJ);
+// a task's progress is the average of its subtasks; a project's is the average of its tasks
+const tPct=t=>t.subs.length?Math.round(avg(t.subs.map(x=>x.pct))):t.pct;
+const pPct=p=>p.tasks.length?Math.round(avg(p.tasks.map(tPct))):0;
+const pjSt=(x,v)=>v>=100?'Completed':x.due<TODAY?'Overdue':v>0?'In progress':'Not started';
+const PJ_ST=['Not started','In progress','Overdue','Completed'], PJ_C={'Not started':'','In progress':'info',Overdue:'bad',Completed:'ok'};
+const inMonth=(x,m)=>x.start<=m+'-31'&&x.due>=m+'-01';
+const mLabel=m=>dIn(m+'-01').toLocaleDateString('en-US',{month:'long',year:'numeric'});
+const pjDates=x=>`${fmtS(dIn(x.start))} – ${fmt(dIn(x.due))}`;
+const pjProg=(v,note='')=>`<div class="pjp"${note?` title="${note}"`:''}>${bar(v,v>=100?'var(--ok)':'var(--ac)')}<b class="small">${v}%</b></div>`;
+function pjRows(){const f=VS.pj,q=terms(f.q),has=s=>q.every(t=>s.toLowerCase().includes(t));
+ return PROJ.filter(p=>!f.owner||p.owner===f.owner).map(p=>{const pSt=pjSt(p,pPct(p)),pHit=q.length&&has(p.name);
+  const tasks=p.tasks.map(t=>{const items=[t,...t.subs],tHit=pHit||has(t.name);
+    if(!(q.length?tHit||t.subs.some(x=>has(x.name)):1)||(f.who&&!items.some(x=>x.who===f.who))||(f.month&&!items.some(x=>inMonth(x,f.month)))||(f.status&&f.status!==pSt&&f.status!==pjSt(t,tPct(t))&&!t.subs.some(x=>pjSt(x,x.pct)===f.status)))return null;
+    const sOk=!f.status||f.status===pSt||f.status===pjSt(t,tPct(t));
+    return {t,subs:t.subs.filter(x=>(!f.who||t.who===f.who||x.who===f.who)&&(!q.length||tHit||has(x.name))&&(sOk||pjSt(x,x.pct)===f.status))}}).filter(Boolean);
+  const pOk=!p.tasks.length&&(!q.length||pHit)&&!f.who&&(!f.month||inMonth(p,f.month))&&(!f.status||f.status===pSt);
+  return tasks.length||pOk?{p,tasks}:null}).filter(Boolean)}
+function pjList(){const rows=pjRows();HQ=terms(VS.pj.q);
+ const out=!rows.length?`<div class="empty">${ic('search')}<div>No projects or tasks match your filters.</div><button class="btn sm" data-pjclear>Clear filters</button></div>`:rows.map(({p,tasks})=>{const v=pPct(p),st=pjSt(p,v);
+  return `<section class="card pj"><div class="row between wrap" style="gap:12px;align-items:flex-start"><div class="grow" style="min-width:240px"><h3>${hl(p.name)}</h3>
+   <div class="row wrap small muted" style="margin-top:6px">${av(p.owner)}<span><b>${esc(p.owner)}</b> · Project owner</span><span>${ic('cal')} ${pjDates(p)}</span><span>${p.tasks.length} tasks · ${sum(p.tasks.map(t=>t.subs.length))} subtasks</span></div></div>
+   <div class="row wrap">${pill(st,PJ_C[st])}<button class="btn sm" data-pj="new|t|${p.id}">${ic('plus')} Task</button><button class="btn sm" data-pj="edit|p|${p.id}">Edit project</button></div></div>
+   <div class="row" style="gap:12px"><div class="grow">${bar(v,v>=100?'var(--ok)':'var(--ac)')}</div><b style="margin-top:10px;color:var(--hd)">${v}%</b></div>
+   ${tasks.length?`<div class="tbl"><table><thead><tr><th scope="col">Task / subtask</th><th scope="col">Assigned to</th><th scope="col">Start</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Progress</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>${tasks.map(({t,subs})=>{const tv=tPct(t),ts=pjSt(t,tv);
+    return `<tr class="pj-task" tabindex="0" data-pj="edit|t|${p.id}|${t.id}"><td><b>${hl(t.name)}</b>${t.subs.length?`<div class="xs dim">${t.subs.filter(x=>x.pct>=100).length} of ${t.subs.length} subtasks done</div>`:''}</td><td><span class="row small">${av(t.who)}${hl(t.who)}</span></td><td class="small">${fmtS(dIn(t.start))}</td><td class="small">${fmtS(dIn(t.due))}</td><td>${pill(ts,PJ_C[ts])}</td><td>${pjProg(tv,t.subs.length?'Average of its subtasks':'')}</td><td><button class="btn sm" data-pj="new|s|${p.id}|${t.id}">${ic('plus')} Subtask</button></td></tr>`+
+     subs.map(x=>{const xs=pjSt(x,x.pct);return `<tr class="pj-sub" tabindex="0" data-pj="edit|s|${p.id}|${t.id}|${x.id}"><td>${hl(x.name)}</td><td><span class="row small">${av(x.who)}${hl(x.who)}</span></td><td>${fmtS(dIn(x.start))}</td><td>${fmtS(dIn(x.due))}</td><td>${pill(xs,PJ_C[xs])}</td><td>${pjProg(x.pct)}</td><td></td></tr>`}).join('')}).join('')}</tbody></table></div>`:`<p class="small dim" style="margin:12px 0 0">No tasks yet. Add the first task to start tracking progress.</p>`}</section>`}).join('');
+ HQ=[];const n=sum(rows.map(r=>r.tasks.length));return [out,`Showing ${rows.length} of ${PROJ.length} projects · ${n} tasks`]}
+function updatePj(){const [h,c]=pjList();$('#pjList').innerHTML=h;$('#pjCount').textContent=c;$('#pjCount').nextElementSibling.hidden=!Object.values(VS.pj).some(Boolean)}
+function openPj(spec){const [mode,kind,pid,tid,sid]=spec.split('|'),p=PROJ.find(x=>x.id===pid),t=p&&p.tasks.find(x=>x.id===tid),edit=mode==='edit';
+ const cur=edit?(kind==='p'?p:kind==='t'?t:t.subs.find(x=>x.id===sid)):null,par=kind==='p'?null:kind==='t'?p:t;
+ const v=cur||{name:'',who:ME().name,owner:ME().name,start:par?(par.start>TODAY?par.start:TODAY<par.due?TODAY:par.start):TODAY,due:par?par.due:iso(ahead(30)),pct:0};
+ const who=kind==='p'?v.owner:v.who,auto=kind==='t'&&cur&&cur.subs.length,showPct=kind==='s'||(kind==='t'&&!auto);
+ const noun={p:'project',t:'task',s:'subtask'}[kind];
+ openDrawer('Project Dashboard'+(par?' · '+par.name:''),(edit?'Edit ':'New ')+noun,`<form id="pjForm" data-spec="${spec}" class="stack">
+  <label class="field">${noun[0].toUpperCase()+noun.slice(1)} name<input name="name" maxlength="80" value="${esc(v.name)}" placeholder="e.g. ${kind==='p'?'Pool resurfacing · Sunset Villas':kind==='t'?'Get contractor quotes':'Call 3 pool contractors'}"><span class="err" hidden>Enter a name (3+ characters)</span></label>
+  <label class="field">${kind==='p'?'Project owner':'Assigned to'}<select name="who">${PEOPLE.map(x=>x.name).sort().map(n=>`<option${n===who?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
+  <div class="grid g2" style="gap:10px"><label class="field">Start date<input type="date" name="start" value="${v.start}" required><span class="err" hidden>Pick a start date</span></label><label class="field">Due date<input type="date" name="due" value="${v.due}" required><span class="err" hidden>Due date must be on or after the start date</span></label></div>
+  ${showPct?`<label class="field">Progress (%)<input type="number" name="pct" min="0" max="100" step="5" value="${v.pct}"><span class="err" hidden>Enter 0 to 100</span></label>`:''}
+  ${auto?`<p class="small muted" style="margin:0">${ic('chart')} Progress is <b>${tPct(cur)}%</b>, the average of its ${cur.subs.length} subtasks. Update a subtask to change it.</p>`:''}
+  ${kind==='p'&&cur?`<p class="small muted" style="margin:0">${ic('chart')} Progress is <b>${pPct(cur)}%</b>, the average of its ${cur.tasks.length} tasks.</p>`:''}
+  <div class="row wrap"><button class="btn pri">${ic('check')} ${edit?'Save changes':'Add '+noun}</button>${edit?`<button type="button" class="btn" data-pjdel="${spec}">${ic('x')} Delete ${noun}</button>`:''}</div></form>`)}
 const PAGES={
+projects(){VS.pj=VS.pj||{q:'',month:'',owner:'',who:'',status:''};const f=VS.pj,me=ME().name;
+ const items=PROJ.flatMap(p=>p.tasks.flatMap(t=>[t,...t.subs])),tasks=PROJ.flatMap(p=>p.tasks),m0=TODAY.slice(0,7);
+ const months=[...new Set(PROJ.flatMap(p=>[p,...p.tasks,...p.tasks.flatMap(t=>t.subs)]).flatMap(x=>{const o=[];for(let d=dIn(x.start.slice(0,7)+'-01');iso(d)<=x.due;d.setMonth(d.getMonth()+1))o.push(iso(d).slice(0,7));return o}))].sort();
+ const opt=(k,l,vals,lab=x=>x)=>`<label class="field">${l}<select data-pjf="${k}"><option value="">All</option>${vals.map(x=>`<option value="${esc(x)}"${f[k]===x?' selected':''}>${esc(lab(x))}</option>`).join('')}</select></label>`;
+ const [list,count]=pjList();
+ return head('projects','Plan projects as tasks and subtasks, each with its own owner, start and due date. Progress rolls up automatically: subtasks to tasks, tasks to the project.',`<button class="btn pri" data-pj="new|p">${ic('plus')} New project</button>`)+`<div class="content">
+ <div class="grid g4">${kpi('Active projects',PROJ.filter(p=>pPct(p)<100).length,PROJ.filter(p=>pPct(p)>=100).length+' completed','','','list')}${kpi('Due this month',tasks.filter(t=>t.due.slice(0,7)===m0&&tPct(t)<100).length+' tasks',mLabel(m0),'','','cal')}${kpi('Overdue',items.filter(x=>pjSt(x,x.subs?tPct(x):x.pct)==='Overdue').length,'Tasks and subtasks past due','down','','alert')}${kpi('Average progress',Math.round(avg(PROJ.map(pPct)))+'%','Across all projects','up','','chart')}</div>
+ <div class="toolbar"><label class="field grow">Search<input type="search" id="pjq" value="${esc(f.q)}" placeholder="Search projects, tasks, subtasks…" aria-describedby="pjCount"></label>
+  ${opt('month','Month',months,mLabel)}${opt('owner','Project owner',[...new Set(PROJ.map(p=>p.owner))].sort())}${opt('who','Task assigned to',[...new Set(items.map(x=>x.who))].sort())}${opt('status','Status',PJ_ST)}
+  <button class="btn" data-pjme aria-pressed="${f.who===me}">${ic('user')} My tasks</button></div>
+ <div class="row wrap between"><span class="small dim">Progress rolls up from subtasks · saved in this browser</span><span class="row"><span class="count" id="pjCount" aria-live="polite">${count}</span><button class="linkbtn" data-pjclear${Object.values(f).some(Boolean)?'':' hidden'}>Clear all</button></span></div>
+ <div id="pjList" class="stack" style="gap:16px">${list}</div></div>`},
 home(){const me=ME(),k=kpis({}),exec=P!=='emp';
  const slides=[['bldg','Corporate & commercial'],['complex','Apartment communities'],['mhc','Manufactured housing communities'],['comm','Commercial buildings'],['resort','Resident experience'],['hvac','Maintenance teams']];
  const tick=[...NEWS.slice(0,5).map(n=>[n.cat,n.title,'news',n.id]),['Alert',`${WOS.filter(w=>w.status==='Escalated').length} work orders escalated past SLA`,'maintenance'],['Vendors',`${VENDORS.filter(v=>insDays(v)>=0&&insDays(v)<=30).length} vendor insurance certificates expire within 30 days`,'vendors']];
@@ -1569,6 +1658,7 @@ document.addEventListener('input',e=>{
   if(t.id==='gq')renderSugg(t.value);
   if(t.id==='sq'){SQ.q=t.value;renderSearch()}
   if(t.id==='ssq')ssAnswer(t.value);
+  if(t.id==='pjq'){VS.pj.q=t.value;updatePj()}
 });
 document.addEventListener('change',e=>{
   const t=e.target,root=t.closest('[data-lv-root]');
@@ -1580,12 +1670,13 @@ document.addEventListener('change',e=>{
   if(t.dataset.ex){const f=VS.ex;f[t.dataset.ex]=t.value;f.drill='';if(t.dataset.ex==='region'&&f.state&&t.value&&!stateOpts(t.value).includes(f.state))f.state='';rerender()}
   if(t.id==='ssort'){SQ.sort=t.value;renderSearch()}
   if(t.id==='orgPick'){VS.orgf=t.value;rerender()}
+  if(t.dataset.pjf){VS.pj[t.dataset.pjf]=t.value;rerender()}
   if(t.dataset.acq){const [i,j]=t.dataset.acq.split('-').map(Number);ACQ[i][2][j][1]=t.checked?1:0;save('msh-acq',ACQ.map(w=>w[2].map(x=>x[1])));rerender()}
   if(t.dataset.onb){const [i,j]=t.dataset.onb.split('-').map(Number),pl=ONBS[VK()].plan;pl[i][1][j][1]=t.checked?1:0;save('msh-onb-'+VK(),pl.map(p=>p[1].map(x=>x[1])));rerender();if(pl.every(p=>p[1].every(x=>x[1])))toast('🎉 90-day onboarding complete. Welcome to M. Shapiro!')}
 });
 function setFilter(id,k,v){VS[id].f[k]=v;const s=$(`[data-lv-root="${id}"] [data-f="${k}"]`);if(s)s.value=v;updateLV(id)}
 document.addEventListener('click',e=>{
-  const t=e.target.closest('button,a,[data-open],[data-go],li.click,[data-doc],[data-news],[data-person],[data-prop],[data-drill],[data-org],.card.click,[data-sop],[data-req],[data-gotype]');
+  const t=e.target.closest('button,a,[data-open],[data-go],li.click,[data-doc],[data-news],[data-person],[data-prop],[data-drill],[data-org],.card.click,[data-sop],[data-req],[data-gotype],[data-pj]');
   if(!e.target.closest('.gsearch'))$('#sugg').classList.remove('on');
   if(!e.target.closest('.pop,#waffleBtn,#bellBtn,#personaBtn'))closePops();
   if(!t)return;const d=t.dataset;
@@ -1620,6 +1711,13 @@ document.addEventListener('click',e=>{
   if(d.woact){const w=WOS.find(x=>x.id===d.id);if(d.woact==='assign'){w.tech=pick(TECHS[w.region]);w.status='Assigned';toast(`${w.id} assigned to ${w.tech}. Resident notified by text.`)}else if(d.woact==='escalate'){w.status='Escalated';toast(`${w.id} escalated to ${prop(w.property).manager}`)}else{w.status='Completed';w.closed=Date.now();toast(`${w.id} completed. Resident satisfaction survey sent.`)}closeDrawers();rerender();return}
   if(d.newwo!==undefined){openDrawer('Maintenance Center','New work order',`<form id="woForm" class="stack"><label class="field">Property<select name="property">${PROPS.filter(p=>!ME().scope.region||p.region===ME().scope.region).map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></label><div class="grid g2" style="gap:10px"><label class="field">Unit / location<input name="unit" value="B-112"></label><label class="field">Priority<select name="priority">${Object.keys(SLA_H).map(p=>`<option${p==='Medium'?' selected':''}>${p}</option>`).join('')}</select></label></div><label class="field">Category<select name="cat">${Object.keys(WO_CAT).map(c=>`<option>${c}</option>`).join('')}</select></label><label class="field">Issue<input name="title" maxlength="80" placeholder="e.g. Garbage disposal jammed"><span class="err" hidden>Describe the issue (5+ characters)</span></label><button class="btn pri">${ic('send')} Create work order</button></form>`);return}
   if(d.wotab){VS.wotab=d.wotab;rerender();return}
+  if(d.pj){openPj(d.pj);return}
+  if(d.pjclear!==undefined){VS.pj={q:'',month:'',owner:'',who:'',status:''};rerender();return}
+  if(d.pjme!==undefined){VS.pj.who=VS.pj.who===ME().name?'':ME().name;rerender();return}
+  if(d.pjdel){const [,kind,pid,tid,sid]=d.pjdel.split('|'),p=PROJ.find(x=>x.id===pid),t=p.tasks.find(x=>x.id===tid),noun={p:'project',t:'task',s:'subtask'}[kind];
+    if(!confirm(`Delete this ${noun}?${kind!=='s'?' Everything under it is deleted too.':''}`))return;
+    if(kind==='p')PROJ.splice(PROJ.indexOf(p),1);else if(kind==='t')p.tasks.splice(p.tasks.indexOf(t),1);else t.subs=t.subs.filter(x=>x.id!==sid);
+    savePj();closeDrawers();rerender();toast(noun[0].toUpperCase()+noun.slice(1)+' deleted');return}
   if(d.valert!==undefined){VS.valert=d.valert;rerender();return}
   if(d.docf!==undefined){VS.docs.f.category=d.docf;rerender();return}
   if(d.sopc){VS.sopc=d.sopc;rerender();return}
@@ -1663,6 +1761,12 @@ document.addEventListener('submit',e=>{
   if(f.id==='woForm'){if(!validate(f,'title',f.title.value.trim().length>=5))return;const p=prop(f.property.value),id='WO-'+(1001+WOS.length);
     WOS.unshift({id,property:p.name,unit:f.unit.value,cat:f.cat.value,title:f.title.value.trim(),priority:f.priority.value,status:'Open',tech:'Unassigned',created:new Date(),region:p.region,state:p.state,age:0,due:new Date(NOW+SLA_H[f.priority.value]*HOUR),type:p.type});
     toast(`${id} created. ${p.maint} notified on the mobile app.`);closeDrawers();VS.wotab='Open';rerender();return}
+  if(f.id==='pjForm'){const [mode,kind,pid,tid,sid]=f.dataset.spec.split('|'),name=f.name.value.trim(),pct=f.pct?+f.pct.value:0;
+    if(!validate(f,'name',name.length>=3)||!validate(f,'start',!!f.start.value)||!validate(f,'due',!!f.due.value&&f.due.value>=f.start.value)||(f.pct&&!validate(f,'pct',f.pct.value!==''&&pct>=0&&pct<=100)))return;
+    const p=PROJ.find(x=>x.id===pid),t=p&&p.tasks.find(x=>x.id===tid),v={name,start:f.start.value,due:f.due.value,[kind==='p'?'owner':'who']:f.who.value,...(f.pct?{pct}:{})};
+    if(mode==='new'){if(kind==='p')PROJ.unshift({id:uid(),...v,tasks:[]});else if(kind==='t')p.tasks.push({id:uid(),pct:0,...v,subs:[]});else t.subs.push({id:uid(),...v})}
+    else Object.assign(kind==='p'?p:kind==='t'?t:t.subs.find(x=>x.id===sid),v);
+    savePj();closeDrawers();rerender();toast(`${{p:'Project',t:'Task',s:'Subtask'}[kind]} ${mode==='new'?'added':'saved'}${kind!=='p'?' · '+(kind==='s'?'task':'project')+' progress updated':''}. ${kind==='p'?'':f.who.value+' notified in Teams.'}`);return}
   if(f.id==='fbForm'){if(!validate(f,'msg',f.msg.value.trim().length>=5))return;const fb=load('msh-fb',[]);fb.push({id:f.dataset.id,r:$$('[data-rate][aria-pressed=true]').length,m:f.msg.value.trim()});save('msh-fb',fb);toast('Thanks! Your feedback was sent to the SOP owner.');closeDrawers();if(location.hash==='#sops')rerender();return}
   if(f.id==='ssReq'){const k=f.dataset.k,m={pto:()=>['cal',`PTO · ${f.type.value}`,`${f.from.value} to ${f.to.value}`,'Pending · '+(person(ME().name).manager||'manager')],expense:()=>['coin','Expense · '+usd(+f.amount.value),f.cat.value+' · '+f.prop.value,'Pending approval'],it:()=>['bolt','IT · '+f.type.value,'Ticket IT-'+ri(4000,4999),'Submitted']}[k]();
     MYREQ.unshift({icon:m[0],t:m[1],d:m[2],s:m[3],at:Date.now()});save('msh-myreq',MYREQ.slice(0,8));closeDrawers();toast(k==='pto'?'PTO request sent. Your manager gets an approval card in Teams.':'Request submitted. You’ll be notified by email.');if(location.hash==='#selfservice')rerender();return}
@@ -1674,7 +1778,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&t.id==='gq'){e.preventDefault();submitGlobal();return}
   if(e.key==='ArrowDown'&&t.id==='gq'){e.preventDefault();$('#sugg button')?.focus();return}
   if((e.key==='ArrowDown'||e.key==='ArrowUp')&&t.closest('#sugg')){e.preventDefault();const b=$$('#sugg button'),i=b.indexOf(t)+(e.key==='ArrowDown'?1:-1);(i<0?$('#gq'):b[Math.min(i,b.length-1)]).focus();return}
-  if((e.key==='Enter'||e.key===' ')&&!typing&&t.matches('[data-open],[data-go],li.click,[data-news],[data-person],[data-prop],[data-drill],.card.click,[data-sop],[data-req]')&&t.tagName!=='BUTTON'){e.preventDefault();t.click()}
+  if((e.key==='Enter'||e.key===' ')&&!typing&&t.matches('[data-open],[data-go],li.click,[data-news],[data-person],[data-prop],[data-drill],.card.click,[data-sop],[data-req],tr[data-pj]')&&t.tagName!=='BUTTON'){e.preventDefault();t.click()}
   if(e.key==='Tab'&&$('.drawer.on')){const dr=$('.drawer.on'),f=$$('button,a[href],input,select,textarea,[tabindex="0"]',dr).filter(x=>x.offsetParent!==null);if(!f.length)return;
     if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}
 });
