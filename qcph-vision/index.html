@@ -10,71 +10,71 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F2F2F7; --bg2:#FFFFFF; --bg3:#F2F2F7; --fill:rgba(120,120,128,.12); --fill2:rgba(120,120,128,.2);
+  --bg:#F7F7F9; --bg2:#F7F7F9; --bg3:#F7F7F9; --fill:rgba(120,120,128,.12); --fill2:rgba(120,120,128,.2);
   --label:#000; --label2:rgba(60,60,67,.6); --label3:rgba(60,60,67,.3); --sep:rgba(60,60,67,.18);
   --tint:#30B0C7; --tint-d:#1F8FA3; --tint-bg:rgba(48,176,199,.12);
   --red:#FF3B30; --orange:#FF9500; --green:#34C759; --indigo:#5856D6; --yellow:#FFCC00;
-  --glass:rgba(249,249,251,.78); --shadow:0 8px 30px rgba(0,0,0,.08);
+  --glass:rgba(247,247,249,.85); --shadow:0 8px 30px rgba(0,0,0,.08);
   --r:12px; --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter",system-ui,"Segoe UI",Roboto,sans-serif;
 }
 :root.dark{
-  --bg:#000; --bg2:#1C1C1E; --bg3:#2C2C2E; --fill:rgba(120,120,128,.24); --fill2:rgba(120,120,128,.36);
+  --bg:#111113; --bg2:#111113; --bg3:#1C1C1E; --fill:rgba(120,120,128,.24); --fill2:rgba(120,120,128,.36);
   --label:#fff; --label2:rgba(235,235,245,.6); --label3:rgba(235,235,245,.3); --sep:rgba(84,84,88,.6);
   --tint:#40C8E0; --tint-d:#40C8E0; --tint-bg:rgba(64,200,224,.16);
   --red:#FF453A; --orange:#FF9F0A; --green:#30D158; --indigo:#5E5CE6;
-  --glass:rgba(28,28,30,.72); --shadow:0 8px 30px rgba(0,0,0,.5);
+  --glass:rgba(17,17,19,.85); --shadow:0 8px 30px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:var(--font);font-size:17px;line-height:1.35;color:var(--label);background:var(--bg);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;font-feature-settings:"cv11","ss01"}
+body{font-family:var(--font);font-size:14px;line-height:1.35;color:var(--label);background:var(--bg);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;font-feature-settings:"cv11","ss01"}
 .num{font-variant-numeric:tabular-nums}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,select,textarea{font:inherit;color:inherit}
 svg{display:block}
-.app{display:grid;grid-template-columns:260px 360px 1fr;height:100vh;overflow:hidden}
-.app.full{grid-template-columns:260px 1fr}.app.full .col{display:none}
+.app{display:grid;grid-template-columns:220px 320px 1fr;height:100vh;overflow:hidden}
+.app.full{grid-template-columns:220px 1fr}.app.full .col{display:none}
 /* Sidebar */
 .side{background:var(--bg);border-right:.5px solid var(--sep);display:flex;flex-direction:column;padding:14px 10px;overflow:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:6px 10px 18px}
 .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#40C8E0,#5856D6);display:grid;place-items:center;color:#fff;box-shadow:0 2px 8px rgba(48,176,199,.35)}
-.brand b{font-size:15px;font-weight:600;display:block}
-.brand small{font-size:12px;color:var(--label2)}
-.nav-h{font-size:13px;color:var(--label2);text-transform:uppercase;letter-spacing:.02em;padding:14px 12px 6px}
-.nav a{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:10px;font-size:16px;color:var(--label);text-decoration:none;cursor:pointer}
-.nav a svg{width:22px;height:22px;color:var(--tint)}
-.nav a .cnt{margin-left:auto;color:var(--label2);font-size:15px}
+.brand b{font-size:13px;font-weight:600;display:block}
+.brand small{font-size:11px;color:var(--label2)}
+.nav-h{font-size:11.5px;color:var(--label2);text-transform:uppercase;letter-spacing:.02em;padding:14px 12px 6px}
+.nav a{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;font-size:14px;color:var(--label);text-decoration:none;cursor:pointer}
+.nav a svg{width:18px;height:18px;color:var(--tint)}
+.nav a .cnt{margin-left:auto;color:var(--label2);font-size:13px}
 .nav a.on{background:var(--tint);color:#fff}.nav a.on svg,.nav a.on .cnt{color:#fff}
 .nav a:not(.on):hover{background:var(--fill)}
-.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--bg2)}
-.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;color:#fff;flex:none}
-.me b{font-size:14px;font-weight:600;display:block}.me small{font-size:12px;color:var(--label2)}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:8px 10px;border-top:.5px solid var(--sep)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:600;color:#fff;flex:none}
+.me b{font-size:12.5px;font-weight:600;display:block}.me small{font-size:11px;color:var(--label2)}
 /* Column 2 */
 .col{background:var(--bg);border-right:.5px solid var(--sep);display:flex;flex-direction:column;overflow:hidden}
 .bar{position:sticky;top:0;z-index:5;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:12px 16px 10px}
 .bar-top{display:flex;justify-content:space-between;align-items:center;min-height:30px}
-.lt{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:4px 0 10px}
+.lt{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:2px 0 8px}
 .search{display:flex;align-items:center;gap:6px;background:var(--fill);border-radius:10px;padding:7px 9px;color:var(--label2)}
-.search input{border:0;outline:0;background:none;flex:1;font-size:17px;color:var(--label)}
+.search input{border:0;outline:0;background:none;flex:1;font-size:14px;color:var(--label)}
 .scroll{overflow:auto;flex:1}
-.tbtn{color:var(--tint);font-size:17px;display:inline-flex;align-items:center;gap:4px;padding:4px 2px}
+.tbtn{color:var(--tint);font-size:14px;display:inline-flex;align-items:center;gap:4px;padding:4px 2px}
 .tbtn:disabled{opacity:.35}
 .icon-btn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:var(--tint)}
 /* Lists */
-.group{margin:8px 16px 22px;background:var(--bg2);border-radius:var(--r);overflow:hidden}
-.gh{font-size:13px;color:var(--label2);text-transform:uppercase;letter-spacing:.02em;margin:18px 32px 6px;display:flex;justify-content:space-between}
-.gf{font-size:13px;color:var(--label2);margin:-14px 32px 22px;line-height:1.4}
-.row{display:flex;align-items:center;gap:12px;padding:11px 16px;position:relative;min-height:44px;cursor:default}
+.group{margin:4px 16px 14px;background:var(--bg2);border:.5px solid var(--sep);border-radius:var(--r);overflow:hidden}
+.gh{font-size:11px;color:var(--label2);text-transform:uppercase;letter-spacing:.04em;margin:12px 30px 4px;display:flex;justify-content:space-between}
+.gf{font-size:11px;color:var(--label2);margin:-8px 30px 14px;line-height:1.4}
+.row{display:flex;align-items:center;gap:10px;padding:7px 14px;position:relative;min-height:36px;cursor:default}
 .row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
 .row.ind+.row.ind::before{left:64px}
 .row.tap{cursor:pointer}.row.tap:active,.row.sel{background:var(--fill)}
 .col .row.sel{background:var(--tint);color:#fff}.col .row.sel .sub,.col .row.sel .chev,.col .row.sel .meta{color:rgba(255,255,255,.8)}
 .row .grow{flex:1;min-width:0}
-.row .t{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .sub{font-size:15px;color:var(--label2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .meta{color:var(--label2);font-size:15px}
+.row .t{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .sub{font-size:13px;color:var(--label2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .meta{color:var(--label2);font-size:13px}
 .chev{color:var(--label3);width:8px}
 .dot{width:8px;height:8px;border-radius:50%;flex:none}
-.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px;white-space:nowrap}
 .pill.conf{background:rgba(255,59,48,.12);color:var(--red)}
 .pill.t{background:var(--tint-bg);color:var(--tint-d)}
 .pill.g{background:rgba(52,199,89,.14);color:#1E9E46}
@@ -85,24 +85,24 @@ svg{display:block}
 .detail{background:var(--bg);overflow:auto;position:relative}
 .dwrap{max-width:860px;margin:0 auto;padding:0 8px 60px}
 .hero{display:flex;gap:16px;align-items:center;padding:8px 24px 16px}
-.hero .av{width:64px;height:64px;font-size:24px}
-.hero h1{font-size:28px;font-weight:700;letter-spacing:-.02em}
-.hero .sub{color:var(--label2);font-size:15px;margin-top:2px}
+.hero .av{width:48px;height:48px;font-size:18px}
+.hero h1{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.hero .sub{color:var(--label2);font-size:13px;margin-top:2px}
 .hero .pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;margin:0 24px 6px;position:relative}
-.seg button{flex:1;font-size:13px;font-weight:500;padding:6px 8px;border-radius:7px;color:var(--label)}
-.seg button.on{background:var(--bg2);box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);font-weight:600}
+.seg button{flex:1;font-size:11.5px;font-weight:500;padding:6px 8px;border-radius:7px;color:var(--label)}
+.seg button.on{background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);font-weight:600}
 :root.dark .seg button.on{background:#636366}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 16px 8px}
-.kpi{background:var(--bg2);border-radius:var(--r);padding:14px 16px}
-.kpi .k{font-size:13px;color:var(--label2);display:flex;align-items:center;gap:6px}
-.kpi .v{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:4px}
-.kpi .d{font-size:13px;color:var(--label2)}
+.kpi{background:var(--bg2);border:.5px solid var(--sep);border-radius:var(--r);padding:10px 12px}
+.kpi .k{font-size:11.5px;color:var(--label2);display:flex;align-items:center;gap:6px}
+.kpi .v{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.kpi .d{font-size:11.5px;color:var(--label2)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0}
 .rx{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.rx th{font-size:12px;color:var(--label2);font-weight:500;text-transform:uppercase;text-align:right;padding:10px 12px 6px}
+.rx th{font-size:11px;color:var(--label2);font-weight:500;text-transform:uppercase;text-align:right;padding:10px 12px 6px}
 .rx th:first-child,.rx td:first-child{text-align:left;padding-left:16px}
-.rx td{text-align:right;padding:10px 12px;font-size:17px;border-top:.5px solid var(--sep)}
+.rx td{text-align:right;padding:7px 12px;font-size:14px;border-top:.5px solid var(--sep)}
 .rx td:first-child{font-weight:600;color:var(--tint-d)}
 .mask{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--label)}
 .mask .m{letter-spacing:.15em;color:var(--label2)}
@@ -111,7 +111,7 @@ svg{display:block}
 .chart svg{width:100%;height:auto;overflow:visible}
 .empty{text-align:center;color:var(--label2);padding:80px 20px}
 .empty svg{margin:0 auto 12px;color:var(--label3);width:56px;height:56px}
-.banner{display:flex;gap:10px;align-items:flex-start;margin:0 16px 14px;padding:12px 14px;border-radius:var(--r);background:rgba(255,59,48,.08);color:var(--label);font-size:14px}
+.banner{display:flex;gap:10px;align-items:flex-start;margin:0 16px 14px;padding:12px 14px;border-radius:var(--r);background:rgba(255,59,48,.08);color:var(--label);font-size:12.5px}
 .banner svg{color:var(--red);flex:none;width:20px;height:20px;margin-top:1px}
 /* Sheet */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
@@ -120,43 +120,43 @@ svg{display:block}
 .sheet.on{transform:translate(-50%,0)}
 .grab{width:36px;height:5px;border-radius:3px;background:var(--label3);margin:6px auto 0}
 .sheet .bar{border-radius:14px 14px 0 0;display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
-.sheet .bar b{font-size:17px;font-weight:600}
-.saved{font-size:12px;color:var(--label2);display:flex;gap:4px;align-items:center;justify-content:center}
-.field{display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:44px;position:relative}
+.sheet .bar b{font-size:14px;font-weight:600}
+.saved{font-size:11px;color:var(--label2);display:flex;gap:4px;align-items:center;justify-content:center}
+.field{display:flex;align-items:center;gap:10px;padding:5px 14px;min-height:36px;position:relative}
 .field+.field::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
-.field label{flex:1;font-size:17px}
-.field input[type=text],.field input[type=date],.field select,.field input[type=number]{border:0;outline:0;background:none;text-align:right;font-size:17px;color:var(--label2);min-width:0;max-width:60%}
-.field textarea{width:100%;border:0;outline:0;background:none;resize:vertical;min-height:80px;font-size:17px}
-.field .inv{color:var(--red);font-size:13px}
+.field label{flex:1;font-size:14px}
+.field input[type=text],.field input[type=date],.field select,.field input[type=number]{border:0;outline:0;background:none;text-align:right;font-size:14px;color:var(--label2);min-width:0;max-width:60%}
+.field textarea{width:100%;border:0;outline:0;background:none;resize:vertical;min-height:80px;font-size:14px}
+.field .inv{color:var(--red);font-size:11.5px}
 .stepper{display:flex;align-items:center;background:var(--fill);border-radius:9px;overflow:hidden;flex:none}
-.stepper button{width:44px;height:32px;font-size:20px;color:var(--label);display:grid;place-items:center}
+.stepper button{width:36px;height:28px;font-size:16px;color:var(--label);display:grid;place-items:center}
 .stepper button+button{border-left:.5px solid var(--sep)}
-.sv{min-width:72px;text-align:right;font-variant-numeric:tabular-nums;color:var(--tint-d);font-weight:600;font-size:17px}
+.sv{min-width:72px;text-align:right;font-variant-numeric:tabular-nums;color:var(--tint-d);font-weight:600;font-size:14px}
 .toggle{width:51px;height:31px;border-radius:16px;background:var(--fill2);position:relative;transition:background .25s;flex:none}
 .toggle::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .25s}
 .toggle.on{background:var(--green)}.toggle.on::after{transform:translateX(20px)}
 .mini-seg{display:flex;background:var(--fill);border-radius:8px;padding:2px}
-.mini-seg button{font-size:13px;font-weight:500;padding:4px 10px;border-radius:6px}
-.mini-seg button.on{background:var(--bg2);box-shadow:0 2px 6px rgba(0,0,0,.12);font-weight:600}
+.mini-seg button{font-size:11.5px;font-weight:500;padding:4px 10px;border-radius:6px}
+.mini-seg button.on{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.12);font-weight:600}
 :root.dark .mini-seg button.on{background:#636366}
-.cta{display:block;width:calc(100% - 32px);margin:6px 16px 24px;background:var(--tint);color:#fff;font-weight:600;font-size:17px;padding:14px;border-radius:12px}
+.cta{display:block;width:calc(100% - 32px);margin:6px 16px 20px;background:var(--tint);color:#fff;font-weight:600;font-size:14px;padding:10px;border-radius:12px}
 .cta:disabled{opacity:.4}
-.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-140%);background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:10px 18px;border-radius:24px;box-shadow:var(--shadow);font-size:15px;font-weight:500;z-index:80;transition:transform .4s cubic-bezier(.32,.72,0,1);display:flex;gap:8px;align-items:center}
+.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-140%);background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:10px 18px;border-radius:24px;box-shadow:var(--shadow);font-size:13px;font-weight:500;z-index:80;transition:transform .4s cubic-bezier(.32,.72,0,1);display:flex;gap:8px;align-items:center}
 .toast.on{transform:translate(-50%,0)}
 /* Portal */
 .portal-wrap{display:flex;gap:40px;justify-content:center;align-items:flex-start;flex-wrap:wrap;padding:10px 24px 60px}
 .phone{width:375px;height:780px;border-radius:54px;background:#000;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.25);flex:none}
 .screen{width:100%;height:100%;border-radius:44px;overflow:hidden;background:var(--bg);position:relative;display:flex;flex-direction:column}
 .island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:32px;background:#000;border-radius:20px;z-index:3}
-.status{height:50px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 4px;font-size:15px;font-weight:600}
+.status{height:50px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 4px;font-size:13px;font-weight:600}
 .pscroll{flex:1;overflow:auto;padding-bottom:20px}
 .tabbar{display:flex;justify-content:space-around;padding:8px 0 26px;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:.5px solid var(--sep)}
 .tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:500;color:var(--label2)}
 .tabbar button.on{color:var(--tint)}.tabbar svg{width:24px;height:24px}
-.card{background:var(--bg2);border-radius:16px;margin:0 16px 14px;padding:16px}
+.card{background:var(--bg2);border:.5px solid var(--sep);border-radius:16px;margin:0 16px 14px;padding:16px}
 .ring{display:flex;gap:16px;align-items:center}
-.notes{max-width:360px;font-size:15px;color:var(--label2);line-height:1.5}
-.notes h3{color:var(--label);font-size:20px;margin-bottom:8px}
+.notes{max-width:360px;font-size:13px;color:var(--label2);line-height:1.5}
+.notes h3{color:var(--label);font-size:16px;margin-bottom:8px}
 .notes li{margin:6px 0 6px 18px}
 .mobile-back{display:none}
 @media (max-width:1180px){.app{grid-template-columns:72px 320px 1fr}.app.full{grid-template-columns:72px 1fr}.side .brand div,.nav a span,.nav a .cnt,.nav-h,.me div{display:none}.nav a{justify-content:center}.me{justify-content:center;background:none}}
@@ -309,19 +309,19 @@ function renderCol(){
  app.classList.toggle('full',['privacy','portal'].includes(v));
  if(['privacy','portal'].includes(v)){$('#col').innerHTML='';return}
  let title={today:'Today',patients:'Patients',therapy:'Therapy',optical:'Optical'}[v];
- let html=`<div class="bar"><div class="bar-top"><span style="font-size:13px;color:var(--label2)">${TODAY.toLocaleDateString('en-PH',{weekday:'long',day:'numeric',month:'long'})}</span><div style="display:flex;gap:8px">${themeBtn()}<button class="icon-btn" onclick="openPatientSheet()" title="New patient">${I.plus}</button></div></div><div class="lt">${title}</div><div class="search">${I.search}<input id="q" placeholder="Search name, MRN, diagnosis" value="${esc(S.q)}"></div></div><div class="scroll">`;
+ let html=`<div class="bar"><div class="bar-top"><span style="font-size:12px;color:var(--label2)">${TODAY.toLocaleDateString('en-PH',{weekday:'long',day:'numeric',month:'long'})}</span><div style="display:flex;gap:8px">${themeBtn()}<button class="icon-btn" onclick="openPatientSheet()" title="New patient">${I.plus}</button></div></div><div class="lt">${title}</div><div class="search">${I.search}<input id="q" placeholder="Search name, MRN, diagnosis" value="${esc(S.q)}"></div></div><div class="scroll">`;
  const q=S.q.toLowerCase();
  const match=p=>!q||(name(p)+p.id+p.dx+p.guardian).toLowerCase().includes(q);
  if(v==='today'){
   const appts=DB.appts.filter(a=>match(P(a.pid)));
-  html+=`<div class="gh"><span>Schedule</span><span class="num">${appts.length} visits</span></div><div class="group">`+appts.map(a=>{const p=P(a.pid);return `<div class="row tap ${S.pid===p.id?'sel':''}" data-p="${p.id}"><div style="width:48px" class="num"><div style="font-weight:600;font-size:15px">${a.t}</div><div class="meta" style="font-size:12px">${a.dur}m</div></div><div class="dot" style="background:${a.state==='checked-in'?'var(--green)':'var(--label3)'}"></div><div class="grow"><div class="t">${esc(name(p))}</div><div class="sub">${esc(a.type)}</div></div>${I.chev}</div>`}).join('')+`</div><div class="gf">Green dot = checked in. Bookings sync from Microsoft Bookings.</div>`;
+  html+=`<div class="gh"><span>Schedule</span><span class="num">${appts.length} visits</span></div><div class="group">`+appts.map(a=>{const p=P(a.pid);return `<div class="row tap ${S.pid===p.id?'sel':''}" data-p="${p.id}"><div style="width:48px" class="num"><div style="font-weight:600;font-size:13px">${a.t}</div><div class="meta" style="font-size:12px">${a.dur}m</div></div><div class="dot" style="background:${a.state==='checked-in'?'var(--green)':'var(--label3)'}"></div><div class="grow"><div class="t">${esc(name(p))}</div><div class="sub">${esc(a.type)}</div></div>${I.chev}</div>`}).join('')+`</div><div class="gf">Green dot = checked in. Bookings sync from Microsoft Bookings.</div>`;
  } else if(v==='patients'||v==='therapy'){
   let list=DB.patients.filter(match);if(v==='therapy')list=list.filter(p=>p.plan);
   list.sort((a,b)=>a.last.localeCompare(b.last));
   html+=`<div class="gh"><span>${v==='therapy'?'Active programmes':'All patients'}</span><span class="num">${list.length}</span></div><div class="group">`+list.map(p=>`<div class="row ind tap ${S.pid===p.id?'sel':''}" data-p="${p.id}"><div class="av" style="background:${color(p)}">${ini(p)}</div><div class="grow"><div class="t">${esc(p.last)}, ${esc(p.first)}</div><div class="sub">${v==='therapy'?`Session ${p.plan.done} of ${p.plan.sessions} · ${esc(p.dxShort)}`:`${p.id} · ${age(p.dob)} y · ${esc(p.dxShort)}`}</div></div>${I.chev}</div>`).join('')+`</div>`;
  } else if(v==='optical'){
   const st={'Ordered':'i','At lab':'o','Ready for release':'g','Released':'t'};
-  html+=`<div class="gh"><span>Orders</span></div><div class="group">`+DB.orders.filter(o=>match(P(o.pid))).map(o=>{const p=P(o.pid);return `<div class="row tap ${S.pid===p.id?'sel':''}" data-p="${p.id}"><div class="grow"><div class="t">${esc(name(p))}</div><div class="sub">${o.id} · ${esc(o.item)}</div><div style="margin-top:6px"><span class="pill ${st[o.status]}">${o.status}</span> <span class="meta" style="font-size:13px">Due ${fmtD(o.due)}${o.bal?` · ₱${o.bal.toLocaleString()} due`:''}</span></div></div>${I.chev}</div>`}).join('')+`</div>`;
+  html+=`<div class="gh"><span>Orders</span></div><div class="group">`+DB.orders.filter(o=>match(P(o.pid))).map(o=>{const p=P(o.pid);return `<div class="row tap ${S.pid===p.id?'sel':''}" data-p="${p.id}"><div class="grow"><div class="t">${esc(name(p))}</div><div class="sub">${o.id} · ${esc(o.item)}</div><div style="margin-top:6px"><span class="pill ${st[o.status]}">${o.status}</span> <span class="meta" style="font-size:12px">Due ${fmtD(o.due)}${o.bal?` · ₱${o.bal.toLocaleString()} due`:''}</span></div></div>${I.chev}</div>`}).join('')+`</div>`;
  }
  html+='</div>';
  $('#col').innerHTML=html;
@@ -333,7 +333,7 @@ function renderCol(){
 function masked(pid,key,val){
  const k=pid+key;
  if(S.revealed[k])return `<span class="num">${esc(val)}</span>`;
- return `<span class="mask" onclick="reveal('${pid}','${key}')">${I.lock}<span class="m">••••••</span><span style="color:var(--tint);font-size:15px">Show</span></span>`;
+ return `<span class="mask" onclick="reveal('${pid}','${key}')">${I.lock}<span class="m">••••••</span><span style="color:var(--tint);font-size:13px">Show</span></span>`;
 }
 window.reveal=(pid,key)=>{S.revealed[pid+key]=true;logAccess(pid,'Revealed '+key);toast('Access logged for audit');renderDetail()};
 
@@ -357,7 +357,7 @@ function renderDetail(){
  const d=$('#detail');
  if(S.view==='privacy')return d.innerHTML=privacyView();
  if(S.view==='portal')return d.innerHTML=portalView(),bindPortal();
- if(!S.pid){d.innerHTML=S.view==='today'?todayDash():`<div class="empty">${I.people}<div style="font-size:20px;font-weight:600;color:var(--label)">No patient selected</div><div style="margin-top:4px">Choose a patient to open their record.</div></div>`;return}
+ if(!S.pid){d.innerHTML=S.view==='today'?todayDash():`<div class="empty">${I.people}<div style="font-size:17px;font-weight:600;color:var(--label)">No patient selected</div><div style="margin-top:4px">Choose a patient to open their record.</div></div>`;return}
  const p=P(S.pid);
  const tabs=[['summary','Summary'],['exam','Exam'],['therapy','Therapy'],['docs','Documents'],['audit','Audit']];
  let h=`<div class="bar" style="background:var(--glass)"><div class="bar-top"><button class="tbtn mobile-back" onclick="$('#app').classList.remove('show-detail')">${I.back} Back</button><span></span><div style="display:flex;gap:16px"><button class="tbtn" onclick="openExam()">New exam</button><button class="tbtn" onclick="openSession()" ${p.plan?'':'disabled'}>Log session</button></div></div></div><div class="dwrap">
@@ -400,10 +400,10 @@ function exam(p){
  <button class="cta" onclick="openExam()">Start new exam</button>`;
 }
 function therapy(p){
- if(!p.plan)return `<div class="empty">${I.therapy}<div style="font-size:20px;font-weight:600;color:var(--label)">No therapy plan</div><div style="margin-top:4px">Create one after the assessment.</div></div>`;
+ if(!p.plan)return `<div class="empty">${I.therapy}<div style="font-size:17px;font-weight:600;color:var(--label)">No therapy plan</div><div style="margin-top:4px">Create one after the assessment.</div></div>`;
  const pc=Math.round(p.plan.done/p.plan.sessions*100);
  const avg=p.home.length?Math.round(p.home.reduce((a,b)=>a+b,0)/p.home.length):0;
- return `<div class="kpis"><div class="kpi"><div class="k">Progress</div><div class="v num">${p.plan.done}<span style="font-size:17px;color:var(--label2)"> / ${p.plan.sessions}</span></div><div style="height:6px;background:var(--fill);border-radius:3px;margin-top:8px"><div style="width:${pc}%;height:100%;background:var(--tint);border-radius:3px"></div></div></div>
+ return `<div class="kpis"><div class="kpi"><div class="k">Progress</div><div class="v num">${p.plan.done}<span style="font-size:14px;color:var(--label2)"> / ${p.plan.sessions}</span></div><div style="height:6px;background:var(--fill);border-radius:3px;margin-top:8px"><div style="width:${pc}%;height:100%;background:var(--tint);border-radius:3px"></div></div></div>
  <div class="kpi"><div class="k">CISS now</div><div class="v num">${p.ciss.at(-1)??'—'}</div><div class="d">from ${p.ciss[0]??'—'} at baseline</div></div>
  <div class="kpi"><div class="k">Home adherence</div><div class="v num">${avg}%</div><div class="d">Binovi home programme</div></div></div>
  <div class="gh"><span>Symptom score (CISS) by session</span></div><div class="group chart">${lineChart(p.ciss,{color:'var(--tint)',max:40,goal:16})}</div>
@@ -415,12 +415,12 @@ function therapy(p){
 }
 function docs(p){
  const list=DB.docs[p.id]||DB.docs.default;
- return `<div class="gh"><span>SharePoint · Patient Records site</span></div><div class="group">${list.map(([n,lib,dt])=>`<div class="row tap" onclick="logAccess('${p.id}','Opened ${esc(n)}');toast('Opened in viewer · download blocked by label')"><span style="color:var(--tint)">${I.file}</span><div class="grow"><div class="t" style="font-size:16px">${esc(n)}</div><div class="sub" style="font-size:13px">${lib} · ${dt}</div></div><span style="color:var(--red);width:16px">${I.lock}</span></div>`).join('')}</div>
+ return `<div class="gh"><span>SharePoint · Patient Records site</span></div><div class="group">${list.map(([n,lib,dt])=>`<div class="row tap" onclick="logAccess('${p.id}','Opened ${esc(n)}');toast('Opened in viewer · download blocked by label')"><span style="color:var(--tint)">${I.file}</span><div class="grow"><div class="t" style="font-size:14px">${esc(n)}</div><div class="sub" style="font-size:12px">${lib} · ${dt}</div></div><span style="color:var(--red);width:16px">${I.lock}</span></div>`).join('')}</div>
  <div class="gf">Label: <b>Confidential – Patient Health Information</b>. Encrypted, external sharing blocked by DLP, retained 10 years after age of majority.</div>`;
 }
 function audit(p){
  const l=DB.log.filter(x=>x.pid===p.id).slice(0,30);
- return `<div class="gh"><span>Who accessed this record</span></div><div class="group">${l.length?l.map(x=>`<div class="row"><div class="grow"><div class="t" style="font-size:16px">${esc(x.action)}</div><div class="sub" style="font-size:13px">${esc(x.who)}</div></div><div class="meta num" style="font-size:13px">${new Date(x.at).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'})}</div></div>`).join(''):'<div class="row"><div class="sub">No access recorded yet</div></div>'}</div><div class="gf">Mirrors Microsoft Purview audit events. Reviewed monthly by the Data Protection Officer.</div>`;
+ return `<div class="gh"><span>Who accessed this record</span></div><div class="group">${l.length?l.map(x=>`<div class="row"><div class="grow"><div class="t" style="font-size:14px">${esc(x.action)}</div><div class="sub" style="font-size:12px">${esc(x.who)}</div></div><div class="meta num" style="font-size:12px">${new Date(x.at).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'})}</div></div>`).join(''):'<div class="row"><div class="sub">No access recorded yet</div></div>'}</div><div class="gf">Mirrors Microsoft Purview audit events. Reviewed monthly by the Data Protection Officer.</div>`;
 }
 function todayDash(){
  const inTher=DB.patients.filter(p=>p.plan).length;
@@ -432,9 +432,9 @@ function todayDash(){
  <div class="kpi"><div class="k">Re-tests due</div><div class="v num" style="color:var(--orange)">${due}</div><div class="d">this week</div></div>
  <div class="kpi"><div class="k">Glasses ready</div><div class="v num" style="color:var(--green)">${ready}</div><div class="d">for release</div></div></div>
  <div class="gh"><span>Announcements · Intranet</span></div><div class="group">
-  <div class="row"><div class="dot" style="background:var(--tint)"></div><div class="grow"><div class="t" style="font-size:16px">Holiday hours: closed 24–25 Dec and 31 Dec – 1 Jan</div><div class="sub" style="font-size:13px">Front desk · 2 days ago</div></div></div>
-  <div class="row"><div class="dot" style="background:var(--indigo)"></div><div class="grow"><div class="t" style="font-size:16px">New VT protocol: Brock string progression v3</div><div class="sub" style="font-size:13px">Clinical Protocols library</div></div></div>
-  <div class="row"><div class="dot" style="background:var(--red)"></div><div class="grow"><div class="t" style="font-size:16px">Annual Data Privacy refresher due 31 Dec</div><div class="sub" style="font-size:13px">Data Protection Officer</div></div></div>
+  <div class="row"><div class="dot" style="background:var(--tint)"></div><div class="grow"><div class="t" style="font-size:14px">Holiday hours: closed 24–25 Dec and 31 Dec – 1 Jan</div><div class="sub" style="font-size:12px">Front desk · 2 days ago</div></div></div>
+  <div class="row"><div class="dot" style="background:var(--indigo)"></div><div class="grow"><div class="t" style="font-size:14px">New VT protocol: Brock string progression v3</div><div class="sub" style="font-size:12px">Clinical Protocols library</div></div></div>
+  <div class="row"><div class="dot" style="background:var(--red)"></div><div class="grow"><div class="t" style="font-size:14px">Annual Data Privacy refresher due 31 Dec</div><div class="sub" style="font-size:12px">Data Protection Officer</div></div></div>
  </div>
  <div class="gh"><span>Clinic CISS trend · all CI patients</span></div><div class="group chart">${lineChart([31,30,29,27,26,25,24,23,22,21],{max:40,goal:16})}</div></div>`;
 }
@@ -445,7 +445,7 @@ function privacyView(){
  <div class="gh"><span>Controls (Microsoft Purview)</span></div><div class="group">
   ${[['Sensitivity label','Confidential – Patient Health Information'],['DLP policy','Block external share of PHI, PhilHealth numbers'],['Retention','10 years after age of majority'],['Conditional Access','Patient Records site from compliant devices only'],['MFA','Required for all staff'],['Breach response','DPO notified · NPC within 72 hours']].map(([a,b])=>`<div class="row"><div class="grow">${a}</div><div class="meta" style="text-align:right;max-width:60%">${b}</div></div>`).join('')}
  </div>
- <div class="gh"><span>Access log · all patients</span></div><div class="group">${l.length?l.map(x=>`<div class="row"><div class="grow"><div class="t" style="font-size:16px">${esc(x.action)} · ${esc(name(P(x.pid)))}</div><div class="sub" style="font-size:13px">${esc(x.who)} · ${x.pid}</div></div><div class="meta num" style="font-size:13px">${new Date(x.at).toLocaleTimeString('en-PH',{timeStyle:'short'})}</div></div>`).join(''):'<div class="row"><div class="sub">Open a patient record to see entries here.</div></div>'}</div>
+ <div class="gh"><span>Access log · all patients</span></div><div class="group">${l.length?l.map(x=>`<div class="row"><div class="grow"><div class="t" style="font-size:14px">${esc(x.action)} · ${esc(name(P(x.pid)))}</div><div class="sub" style="font-size:12px">${esc(x.who)} · ${x.pid}</div></div><div class="meta num" style="font-size:12px">${new Date(x.at).toLocaleTimeString('en-PH',{timeStyle:'short'})}</div></div>`).join(''):'<div class="row"><div class="sub">Open a patient record to see entries here.</div></div>'}</div>
  <button class="cta" style="background:var(--fill);color:var(--red)" onclick="if(confirm('Reset demo data?')){localStorage.removeItem(KEY);location.reload()}">Reset demo data</button></div>`;
 }
 
@@ -459,13 +459,13 @@ function portalView(){
 function bindPortal(){
  const p=P('QV-2026-0142');
  const body={
-  home:`<div style="padding:4px 20px 12px"><div style="font-size:13px;color:var(--label2)">Hi Carmela</div><div style="font-size:28px;font-weight:700;letter-spacing:-.02em">Andrea's care</div></div>
-   <div class="card"><div style="font-size:13px;color:var(--label2)">NEXT VISIT</div><div style="font-size:20px;font-weight:600;margin-top:4px">Today, 10:00 AM</div><div style="color:var(--label2);font-size:15px">Vision therapy · Session 12 · VT Room 1</div><div style="display:flex;gap:8px;margin-top:12px"><button class="pill t" style="font-size:14px;padding:8px 14px">Add to Calendar</button><button class="pill" style="font-size:14px;padding:8px 14px;background:var(--fill)">Reschedule</button></div></div>
-   <div class="card ring"><svg width="64" height="64" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--fill)" stroke-width="4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--tint)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${11/24*97.4} 97.4" transform="rotate(-90 18 18)"/></svg><div><div style="font-size:20px;font-weight:600" class="num">11 of 24 sessions</div><div style="color:var(--label2);font-size:15px">Symptoms down 41% since June</div></div></div>
-   <div class="card"><div style="font-size:13px;color:var(--label2);margin-bottom:6px">SYMPTOM SCORE</div>${lineChart(p.ciss,{max:40,goal:16})}</div>`,
-  therapy:`<div style="padding:4px 20px 12px"><div style="font-size:28px;font-weight:700">Today's exercises</div><div style="color:var(--label2);font-size:15px">About 20 minutes</div></div><div class="group" style="margin:0 16px">${[['Binovi · Saccade tracking','10 min',true],['Brock string · 3 beads','5 min',true],['Pencil push-ups','3 sets',false],['Hart chart near/far','5 min',false]].map(([t,d,on],i)=>`<div class="row"><div class="grow"><div class="t" style="font-size:16px">${t}</div><div class="sub" style="font-size:13px">${d}</div></div><button class="toggle ${on?'on':''}" onclick="this.classList.toggle('on')" aria-label="Done"></button></div>`).join('')}</div><div class="gf" style="margin:8px 32px">Your ticks go straight to Andrea's clinician.</div>`,
-  rx:`<div style="padding:4px 20px 12px"><div style="font-size:28px;font-weight:700">Prescription</div><div style="color:var(--label2);font-size:15px">Issued 15 Jun 2026 · ${esc(p.clin)}</div></div><div class="group" style="margin:0 16px 16px">${rxTable(p.rx)}</div><div class="card"><div style="font-size:13px;color:var(--label2)">GLASSES ORDER</div><div style="font-size:17px;font-weight:600;margin-top:4px">Near-vision reading Rx</div><span class="pill g" style="margin-top:6px">Released</span></div>`,
-  docs:`<div style="padding:4px 20px 12px"><div style="font-size:28px;font-weight:700">Records</div></div><div class="group" style="margin:0 16px 16px">${['Baseline assessment summary','Progress report · Session 10','Consent & privacy notice','Receipts'].map(t=>`<div class="row tap"><span style="color:var(--tint)">${I.file}</span><div class="grow t" style="font-size:16px">${t}</div>${I.chev}</div>`).join('')}</div><button class="cta">Download my data (PDF)</button>`
+  home:`<div style="padding:4px 20px 12px"><div style="font-size:12px;color:var(--label2)">Hi Carmela</div><div style="font-size:22px;font-weight:700;letter-spacing:-.02em">Andrea's care</div></div>
+   <div class="card"><div style="font-size:12px;color:var(--label2)">NEXT VISIT</div><div style="font-size:17px;font-weight:600;margin-top:4px">Today, 10:00 AM</div><div style="color:var(--label2);font-size:13px">Vision therapy · Session 12 · VT Room 1</div><div style="display:flex;gap:8px;margin-top:12px"><button class="pill t" style="font-size:14px;padding:8px 14px">Add to Calendar</button><button class="pill" style="font-size:14px;padding:8px 14px;background:var(--fill)">Reschedule</button></div></div>
+   <div class="card ring"><svg width="64" height="64" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--fill)" stroke-width="4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--tint)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${11/24*97.4} 97.4" transform="rotate(-90 18 18)"/></svg><div><div style="font-size:17px;font-weight:600" class="num">11 of 24 sessions</div><div style="color:var(--label2);font-size:13px">Symptoms down 41% since June</div></div></div>
+   <div class="card"><div style="font-size:12px;color:var(--label2);margin-bottom:6px">SYMPTOM SCORE</div>${lineChart(p.ciss,{max:40,goal:16})}</div>`,
+  therapy:`<div style="padding:4px 20px 12px"><div style="font-size:22px;font-weight:700">Today's exercises</div><div style="color:var(--label2);font-size:13px">About 20 minutes</div></div><div class="group" style="margin:0 16px">${[['Binovi · Saccade tracking','10 min',true],['Brock string · 3 beads','5 min',true],['Pencil push-ups','3 sets',false],['Hart chart near/far','5 min',false]].map(([t,d,on],i)=>`<div class="row"><div class="grow"><div class="t" style="font-size:14px">${t}</div><div class="sub" style="font-size:12px">${d}</div></div><button class="toggle ${on?'on':''}" onclick="this.classList.toggle('on')" aria-label="Done"></button></div>`).join('')}</div><div class="gf" style="margin:8px 32px">Your ticks go straight to Andrea's clinician.</div>`,
+  rx:`<div style="padding:4px 20px 12px"><div style="font-size:22px;font-weight:700">Prescription</div><div style="color:var(--label2);font-size:13px">Issued 15 Jun 2026 · ${esc(p.clin)}</div></div><div class="group" style="margin:0 16px 16px">${rxTable(p.rx)}</div><div class="card"><div style="font-size:12px;color:var(--label2)">GLASSES ORDER</div><div style="font-size:14px;font-weight:600;margin-top:4px">Near-vision reading Rx</div><span class="pill g" style="margin-top:6px">Released</span></div>`,
+  docs:`<div style="padding:4px 20px 12px"><div style="font-size:22px;font-weight:700">Records</div></div><div class="group" style="margin:0 16px 16px">${['Baseline assessment summary','Progress report · Session 10','Consent & privacy notice','Receipts'].map(t=>`<div class="row tap"><span style="color:var(--tint)">${I.file}</span><div class="grow t" style="font-size:14px">${t}</div>${I.chev}</div>`).join('')}</div><button class="cta">Download my data (PDF)</button>`
  };
  $('#pscroll').innerHTML=body[S.portalTab];
  document.querySelectorAll('#ptabs button').forEach(b=>b.onclick=()=>{S.portalTab=b.dataset.pt;renderDetail()});
