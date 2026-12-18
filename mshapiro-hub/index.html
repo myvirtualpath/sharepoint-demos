@@ -241,6 +241,9 @@ tr[data-pj]:hover td,tr[data-pj]:focus-visible td{background:var(--s2)}
 .pj-sub td{font-size:12.5px}
 .pjtg{width:28px;height:28px;flex:none;color:var(--mu)}.pjtg svg{transition:transform .2s}.pjtg[aria-expanded=false] svg{transform:rotate(-90deg)}
 .pj-task td:first-child{padding-left:8px}.pj-task .pjtg+div,.pj-task .pjsp+div{min-width:0}.pjsp{width:28px;flex:none}
+.pjm{display:inline-flex;gap:8px;margin-left:6px;vertical-align:middle}.pjm span{display:inline-flex;align-items:center;gap:2px}.pjm .i{width:12px;height:12px}
+.pjup{position:relative;cursor:pointer}.pjup:focus-within{outline:2px solid var(--ac);outline-offset:2px}
+.pjlog>li{align-items:flex-start}.pjlog .note{white-space:pre-wrap;margin-top:2px;color:var(--tx)}
 .pj-sub td:first-child{padding-left:62px;position:relative}
 .pj-sub td:first-child:before{content:"";position:absolute;left:22px;top:0;bottom:50%;width:32px;border-left:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .pjp{display:flex;align-items:center;gap:8px;min-width:100px}.pjp .bar{flex:1;margin:0}
@@ -1175,10 +1178,11 @@ function mountMaps(){$$('[data-map]').forEach(el=>{const m=MAPS[el.dataset.map];
 /* ---------- Project Dashboard: projects > tasks > subtasks (saved in this browser) ---------- */
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10), dIn=s=>new Date(s+'T00:00'), TODAY=iso(new Date(NOW));
 const uid=()=>Math.random().toString(36).slice(2,9);
-const pjI=(name,who,a,b,pct=0)=>({id:uid(),name,who,start:iso(ahead(a)),due:iso(ahead(b)),pct});
+const pjNew=(by,a)=>[{at:Math.min(+ahead(a),NOW-2*DAY),by,k:'edit',text:'Created'}];
+const pjI=(name,who,a,b,pct=0)=>({id:uid(),name,who,start:iso(ahead(a)),due:iso(ahead(b)),pct,files:[],log:pjNew(who,a)});
 const pjT=(name,who,a,b,subs=[],pct=0)=>({...pjI(name,who,a,b,pct),subs:subs.map(x=>pjI(...x))});
-const pjP=(name,owner,a,b,tasks)=>({id:uid(),name,owner,start:iso(ahead(a)),due:iso(ahead(b)),tasks});
-const PROJ=load('msh-proj',null)||[
+const pjP=(name,owner,a,b,tasks)=>({id:uid(),name,owner,start:iso(ahead(a)),due:iso(ahead(b)),tasks,files:[],log:pjNew(owner,a)});
+const PJ_SAVED=load('msh-proj',null),PROJ=PJ_SAVED||[
  pjP('Riverstone Commons unit renovations','Kevin Brooks',-40,60,[
   pjT('Scope & contractor bids','Marcus Bell',-40,-20,[['Walk all 276 units','Luis Ortega',-40,-33,100],['Collect 3 contractor bids','Marcus Bell',-32,-22,100],['Award contract','Kevin Brooks',-22,-20,100]]),
   pjT('Phase 1 interiors · Buildings A–C','Andre Jackson',-18,20,[['Flooring replacement','Andre Jackson',-18,0,80],['Kitchen fixtures','Luis Ortega',-10,10,40],['Paint & punch list','Andre Jackson',5,20,0]]),
@@ -1196,7 +1200,22 @@ const PROJ=load('msh-proj',null)||[
  pjP('Q4 vendor insurance audit','Priya Nair',-50,-5,[
   pjT('Request certificates','Karen Lewis',-50,-35,[['Email 140 vendors','Karen Lewis',-50,-45,100],['Follow-up calls','Karen Lewis',-44,-35,100]]),
   pjT('Review & file','Priya Nair',-34,-5,[['Verify coverage limits','Priya Nair',-34,-10,100],['Upload to Vendor Portal','Karen Lewis',-15,-5,100]])])];
+const pjAll=()=>PROJ.flatMap(p=>[p,...p.tasks.flatMap(t=>[t,...t.subs])]);
+if(!PJ_SAVED)[['Flooring replacement','Andre Jackson',3,'Buildings A and B done. Building C waiting on LVP delivery (ETA Friday).'],['Flooring replacement','Kevin Brooks',1,'Supplier confirmed the delivery. Keep the Dec 19 target.'],
+ ['Migrate HR documents','Olivia Grant',4,'Handbook and benefits guides moved. Personnel forms still need new retention labels.'],['Northeast','Julia Bennett',2,'3 leasing consultants still outstanding; reminders sent. Expect 100% by Monday.'],
+ ['Content migration','Jeried Rosales',5,'SOP library is live. HR migration is on track; metadata work started.']].forEach(([n,by,d,text])=>pjAll().find(x=>x.name===n).log.push({at:NOW-d*DAY,by,k:'note',text}));
 const savePj=()=>save('msh-proj',PROJ);
+const pjLog=(x,k,text)=>(x.log||(x.log=[])).push({at:Date.now(),by:ME().name,k,text});
+const pjItem=spec=>{const [,kind,pid,tid,sid]=spec.split('|'),p=PROJ.find(x=>x.id===pid),t=p&&p.tasks.find(x=>x.id===tid);return kind==='p'?p:kind==='t'?t:t&&t.subs.find(x=>x.id===sid)};
+// file bytes live in IndexedDB (too big for localStorage); the item keeps only name/size/who/when
+const pjDB=()=>pjDB.p||(pjDB.p=new Promise((res,rej)=>{const r=window.indexedDB.open('msh-proj-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const PJMEM=new Map();
+// shortcut: where the browser blocks IndexedDB, files are kept in memory until reload; fine for a demo
+const pjIdb=(mode,fn)=>pjDB().then(db=>new Promise((res,rej)=>{const tx=db.transaction('f',mode),q=fn(tx.objectStore('f'));tx.oncomplete=()=>res(q.result);tx.onerror=()=>rej(tx.error)})).catch(()=>{const q=fn({put:(b,id)=>PJMEM.set(id,b),get:id=>({result:PJMEM.get(id)}),delete:id=>PJMEM.delete(id)});return q&&q.result});
+const kb=n=>n<1024?n+' B':n<1048576?Math.round(n/1024)+' KB':(n/1048576).toFixed(1)+' MB';
+const pjFIcon=n=>{const e=(n.split('.').pop()||'').toLowerCase();return FT[e]?fileIcon(e):`<span class="ficon" style="background:#5b6b7f" aria-hidden="true">${esc(e.slice(0,4).toUpperCase()||'FILE')}</span>`};
+const pjMeta=x=>{const f=(x.files||[]).length,n=(x.log||[]).filter(e=>e.k==='note').length;return f||n?`<span class="xs dim pjm">${f?`<span title="${f} file${f>1?'s':''}">${ic('clip')}${f}</span>`:''}${n?`<span title="${n} update${n>1?'s':''}">${ic('chat')}${n}</span>`:''}</span>`:''};
+function pjRefresh(spec){const y=$('#drawerBody').scrollTop;savePj();openPj(spec);if($('#pjList'))updatePj();setTimeout(()=>$('#drawerBody').scrollTop=y,60)}
 // a task's progress is the average of its subtasks; a project's is the average of its tasks
 const tPct=t=>t.subs.length?Math.round(avg(t.subs.map(x=>x.pct))):t.pct;
 const pPct=p=>p.tasks.length?Math.round(avg(p.tasks.map(tPct))):0;
@@ -1217,13 +1236,13 @@ function pjRows(){const f=VS.pj,q=terms(f.q),has=s=>q.every(t=>s.toLowerCase().i
 const pjOpen=new Set(), tg=(id,on,name)=>`<button class="iconbtn pjtg" data-pjtg="${id}" aria-expanded="${on}" aria-label="${on?'Collapse':'Expand'} ${esc(name)}" title="${on?'Collapse':'Expand'}">${ic('chev')}</button>`;
 function pjList(){const rows=pjRows(),filt=Object.values(VS.pj).some(Boolean);HQ=terms(VS.pj.q);
  const out=!rows.length?`<div class="empty">${ic('search')}<div>No projects or tasks match your filters.</div><button class="btn sm" data-pjclear>Clear filters</button></div>`:rows.map(({p,tasks})=>{const v=pPct(p),st=pjSt(p,v),pOpen=filt||pjOpen.has(p.id);
-  return `<section class="card pj"><div class="row between wrap" style="gap:12px;align-items:flex-start"><div class="grow row" style="min-width:240px;align-items:flex-start;gap:6px">${tg(p.id,pOpen,p.name)}<div class="grow"><h3>${hl(p.name)}</h3>
+  return `<section class="card pj"><div class="row between wrap" style="gap:12px;align-items:flex-start"><div class="grow row" style="min-width:240px;align-items:flex-start;gap:6px">${tg(p.id,pOpen,p.name)}<div class="grow"><h3>${hl(p.name)}${pjMeta(p)}</h3>
    <div class="row wrap small muted" style="margin-top:6px">${av(p.owner)}<span><b>${esc(p.owner)}</b> · Project owner</span><span>${ic('cal')} ${pjDates(p)}</span><span>${p.tasks.length} tasks · ${sum(p.tasks.map(t=>t.subs.length))} subtasks</span></div></div></div>
    <div class="row wrap">${pill(st,PJ_C[st])}<button class="btn sm" data-pj="new|t|${p.id}">${ic('plus')} Task</button><button class="btn sm" data-pj="edit|p|${p.id}">Edit project</button></div></div>
    <div class="row" style="gap:12px"><div class="grow">${bar(v,v>=100?'var(--ok)':'var(--ac)')}</div><b style="margin-top:10px;color:var(--hd)">${v}%</b></div>
    ${tasks.length?`<div class="tbl" data-pjin="${p.id}"${pOpen?'':' hidden'}><table><thead><tr><th scope="col">Task / subtask</th><th scope="col">Assigned to</th><th scope="col">Start</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Progress</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>${tasks.map(({t,subs})=>{const tv=tPct(t),ts=pjSt(t,tv),tOpen=filt||pjOpen.has(t.id);
-    return `<tr class="pj-task" tabindex="0" data-pj="edit|t|${p.id}|${t.id}"><td><div class="row" style="gap:6px;align-items:flex-start">${t.subs.length?tg(t.id,tOpen,t.name):'<span class="pjsp"></span>'}<div><b>${hl(t.name)}</b>${t.subs.length?`<div class="xs dim">${t.subs.filter(x=>x.pct>=100).length} of ${t.subs.length} subtasks done</div>`:''}</div></div></td><td><span class="row small">${av(t.who)}${hl(t.who)}</span></td><td class="small">${fmtS(dIn(t.start))}</td><td class="small">${fmtS(dIn(t.due))}</td><td>${pill(ts,PJ_C[ts])}</td><td>${pjProg(tv,t.subs.length?'Average of its subtasks':'')}</td><td><button class="btn sm" data-pj="new|s|${p.id}|${t.id}">${ic('plus')} Subtask</button></td></tr>`+
-     subs.map(x=>{const xs=pjSt(x,x.pct);return `<tr class="pj-sub" tabindex="0" data-pj="edit|s|${p.id}|${t.id}|${x.id}" data-pjin="${t.id}"${tOpen?'':' hidden'}><td>${hl(x.name)}</td><td><span class="row small">${av(x.who)}${hl(x.who)}</span></td><td>${fmtS(dIn(x.start))}</td><td>${fmtS(dIn(x.due))}</td><td>${pill(xs,PJ_C[xs])}</td><td>${pjProg(x.pct)}</td><td></td></tr>`}).join('')}).join('')}</tbody></table></div>`:`<p class="small dim" data-pjin="${p.id}"${pOpen?'':' hidden'} style="margin:12px 0 0">No tasks yet. Add the first task to start tracking progress.</p>`}</section>`}).join('');
+    return `<tr class="pj-task" tabindex="0" data-pj="edit|t|${p.id}|${t.id}"><td><div class="row" style="gap:6px;align-items:flex-start">${t.subs.length?tg(t.id,tOpen,t.name):'<span class="pjsp"></span>'}<div><b>${hl(t.name)}</b>${pjMeta(t)}${t.subs.length?`<div class="xs dim">${t.subs.filter(x=>x.pct>=100).length} of ${t.subs.length} subtasks done</div>`:''}</div></div></td><td><span class="row small">${av(t.who)}${hl(t.who)}</span></td><td class="small">${fmtS(dIn(t.start))}</td><td class="small">${fmtS(dIn(t.due))}</td><td>${pill(ts,PJ_C[ts])}</td><td>${pjProg(tv,t.subs.length?'Average of its subtasks':'')}</td><td><button class="btn sm" data-pj="new|s|${p.id}|${t.id}">${ic('plus')} Subtask</button></td></tr>`+
+     subs.map(x=>{const xs=pjSt(x,x.pct);return `<tr class="pj-sub" tabindex="0" data-pj="edit|s|${p.id}|${t.id}|${x.id}" data-pjin="${t.id}"${tOpen?'':' hidden'}><td>${hl(x.name)}${pjMeta(x)}</td><td><span class="row small">${av(x.who)}${hl(x.who)}</span></td><td>${fmtS(dIn(x.start))}</td><td>${fmtS(dIn(x.due))}</td><td>${pill(xs,PJ_C[xs])}</td><td>${pjProg(x.pct)}</td><td></td></tr>`}).join('')}).join('')}</tbody></table></div>`:`<p class="small dim" data-pjin="${p.id}"${pOpen?'':' hidden'} style="margin:12px 0 0">No tasks yet. Add the first task to start tracking progress.</p>`}</section>`}).join('');
  HQ=[];const n=sum(rows.map(r=>r.tasks.length));return [out,`Showing ${rows.length} of ${PROJ.length} projects · ${n} tasks`]}
 function updatePj(){const [h,c]=pjList();$('#pjList').innerHTML=h;$('#pjCount').textContent=c;$('#pjCount').nextElementSibling.hidden=!Object.values(VS.pj).some(Boolean)}
 function openPj(spec){const [mode,kind,pid,tid,sid]=spec.split('|'),p=PROJ.find(x=>x.id===pid),t=p&&p.tasks.find(x=>x.id===tid),edit=mode==='edit';
@@ -1238,7 +1257,14 @@ function openPj(spec){const [mode,kind,pid,tid,sid]=spec.split('|'),p=PROJ.find(
   ${showPct?`<label class="field">Progress (%)<input type="number" name="pct" min="0" max="100" step="5" value="${v.pct}"><span class="err" hidden>Enter 0 to 100</span></label>`:''}
   ${auto?`<p class="small muted" style="margin:0">${ic('chart')} Progress is <b>${tPct(cur)}%</b>, the average of its ${cur.subs.length} subtasks. Update a subtask to change it.</p>`:''}
   ${kind==='p'&&cur?`<p class="small muted" style="margin:0">${ic('chart')} Progress is <b>${pPct(cur)}%</b>, the average of its ${cur.tasks.length} tasks.</p>`:''}
-  <div class="row wrap"><button class="btn pri">${ic('check')} ${edit?'Save changes':'Add '+noun}</button>${edit?`<button type="button" class="btn" data-pjdel="${spec}">${ic('x')} Delete ${noun}</button>`:''}</div></form>`)}
+  <div class="row wrap"><button class="btn pri">${ic('check')} ${edit?'Save changes':'Add '+noun}</button>${edit?`<button type="button" class="btn" data-pjdel="${spec}">${ic('x')} Delete ${noun}</button>`:''}</div></form>`+(edit?pjExtras(spec,kind,cur):''))}
+function pjExtras(spec,kind,x){const files=x.files||[],log=[...(x.log||[])].reverse();
+ return `<section class="stack" style="gap:8px;margin-top:22px"><h4>Files (${files.length})</h4>
+  ${files.length?`<ul class="list small">${files.map(f=>`<li>${pjFIcon(f.name)}<span class="grow" style="min-width:0"><button class="linkbtn ell" style="max-width:100%;text-align:left" data-pjfile="${f.id}">${esc(f.name)}</button><div class="xs dim">${kb(f.size)} · ${esc(f.by)} · ${rel(new Date(f.at))}</div></span><button class="iconbtn" data-pjfdel="${spec}|${f.id}" aria-label="Remove ${esc(f.name)}" title="Remove">${ic('x')}</button></li>`).join('')}</ul>`:`<p class="small dim" style="margin:0">No files yet. Attach plans, quotes, photos or any document.</p>`}
+  <label class="btn pjup" style="justify-self:start">${ic('download','style="transform:rotate(180deg)"')} Upload files<input type="file" multiple class="sr" data-pjup="${spec}"></label></section>
+ <section class="stack" style="gap:8px;margin-top:22px"><h4>Updates &amp; history (${log.length})</h4>
+  ${kind!=='p'?`<form id="pjNote" data-spec="${spec}" class="stack" style="gap:8px"><label class="field">Add an update note<textarea name="msg" maxlength="1000" placeholder="Progress, blockers, decisions, next steps…"></textarea><span class="err" hidden>Write a short update (3+ characters)</span></label><button class="btn sm pri" style="justify-self:start">${ic('send')} Post update</button></form>`:''}
+  <ul class="list small pjlog">${log.map(e=>e.k==='note'?`<li>${av(e.by)}<span class="grow"><b>${esc(e.by)}</b> <span class="xs dim">· posted an update · ${rel(new Date(e.at))}</span><div class="note">${esc(e.text)}</div></span></li>`:`<li><span class="itile" style="width:30px;height:30px;background:var(--s3);color:var(--mu)">${ic(e.k==='file'?'clip':'history')}</span><span class="grow"><span>${esc(e.text)}</span><div class="xs dim">${esc(e.by)} · ${rel(new Date(e.at))}</div></span></li>`).join('')}</ul></section>`}
 const PAGES={
 projects(){VS.pj=VS.pj||{q:'',month:'',owner:'',who:'',status:''};const f=VS.pj,me=ME().name;
  const items=PROJ.flatMap(p=>p.tasks.flatMap(t=>[t,...t.subs])),tasks=PROJ.flatMap(p=>p.tasks),m0=TODAY.slice(0,7);
@@ -1674,6 +1700,10 @@ document.addEventListener('change',e=>{
   if(t.id==='ssort'){SQ.sort=t.value;renderSearch()}
   if(t.id==='orgPick'){VS.orgf=t.value;rerender()}
   if(t.dataset.pjf){VS.pj[t.dataset.pjf]=t.value;rerender()}
+  if(t.dataset.pjup){const spec=t.dataset.pjup,x=pjItem(spec),fs=[...t.files],big=fs.filter(f=>f.size>25*1048576),ok=fs.filter(f=>f.size<=25*1048576);
+    if(big.length)toast(`${big.map(f=>f.name).join(', ')} is over the 25 MB demo limit`);if(!ok.length)return;
+    Promise.all(ok.map(f=>{const id=uid();return pjIdb('readwrite',s=>s.put(f,id)).then(()=>({id,name:f.name,size:f.size,type:f.type,at:Date.now(),by:ME().name}))})).then(meta=>{
+      (x.files||(x.files=[])).push(...meta);meta.forEach(m=>pjLog(x,'file',`Uploaded ${m.name}`));pjRefresh(spec);toast(`${meta.length} file${meta.length>1?'s':''} uploaded`)}).catch(()=>toast('Upload failed: this browser blocked file storage'))}
   if(t.dataset.acq){const [i,j]=t.dataset.acq.split('-').map(Number);ACQ[i][2][j][1]=t.checked?1:0;save('msh-acq',ACQ.map(w=>w[2].map(x=>x[1])));rerender()}
   if(t.dataset.onb){const [i,j]=t.dataset.onb.split('-').map(Number),pl=ONBS[VK()].plan;pl[i][1][j][1]=t.checked?1:0;save('msh-onb-'+VK(),pl.map(p=>p[1].map(x=>x[1])));rerender();if(pl.every(p=>p[1].every(x=>x[1])))toast('🎉 90-day onboarding complete. Welcome to M. Shapiro!')}
 });
@@ -1715,11 +1745,16 @@ document.addEventListener('click',e=>{
   if(d.newwo!==undefined){openDrawer('Maintenance Center','New work order',`<form id="woForm" class="stack"><label class="field">Property<select name="property">${PROPS.filter(p=>!ME().scope.region||p.region===ME().scope.region).map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></label><div class="grid g2" style="gap:10px"><label class="field">Unit / location<input name="unit" value="B-112"></label><label class="field">Priority<select name="priority">${Object.keys(SLA_H).map(p=>`<option${p==='Medium'?' selected':''}>${p}</option>`).join('')}</select></label></div><label class="field">Category<select name="cat">${Object.keys(WO_CAT).map(c=>`<option>${c}</option>`).join('')}</select></label><label class="field">Issue<input name="title" maxlength="80" placeholder="e.g. Garbage disposal jammed"><span class="err" hidden>Describe the issue (5+ characters)</span></label><button class="btn pri">${ic('send')} Create work order</button></form>`);return}
   if(d.wotab){VS.wotab=d.wotab;rerender();return}
   if(d.pjtg){const id=d.pjtg,on=t.getAttribute('aria-expanded')!=='true';on?pjOpen.add(id):pjOpen.delete(id);t.setAttribute('aria-expanded',on);t.setAttribute('aria-label',t.getAttribute('aria-label').replace(/^\w+/,on?'Collapse':'Expand'));t.title=on?'Collapse':'Expand';$$(`[data-pjin="${id}"]`).forEach(x=>x.hidden=!on);return}
+  if(d.pjfile){const f=pjAll().flatMap(x=>x.files||[]).find(x=>x.id===d.pjfile);pjIdb('readonly',s=>s.get(f.id)).then(b=>{if(!b){toast('That file is no longer stored in this browser');return}
+    const url=URL.createObjectURL(b);if(/^(image|text)\/|pdf$/.test(b.type))window.open(url,'_blank','noopener');else{const a=document.createElement('a');a.href=url;a.download=f.name;document.body.append(a);a.click();a.remove()}setTimeout(()=>URL.revokeObjectURL(url),6e4)}).catch(()=>toast('Could not open the file'));return}
+  if(d.pjfdel){const i=d.pjfdel.lastIndexOf('|'),spec=d.pjfdel.slice(0,i),fid=d.pjfdel.slice(i+1),x=pjItem(spec),f=x.files.find(y=>y.id===fid);if(!confirm(`Remove ${f.name}?`))return;
+    x.files=x.files.filter(y=>y.id!==fid);pjIdb('readwrite',s=>s.delete(fid)).catch(()=>{});pjLog(x,'file',`Removed file ${f.name}`);pjRefresh(spec);toast(f.name+' removed');return}
   if(d.pj){openPj(d.pj);return}
   if(d.pjclear!==undefined){VS.pj={q:'',month:'',owner:'',who:'',status:''};rerender();return}
   if(d.pjme!==undefined){VS.pj.who=VS.pj.who===ME().name?'':ME().name;rerender();return}
   if(d.pjdel){const [,kind,pid,tid,sid]=d.pjdel.split('|'),p=PROJ.find(x=>x.id===pid),t=p.tasks.find(x=>x.id===tid),noun={p:'project',t:'task',s:'subtask'}[kind];
     if(!confirm(`Delete this ${noun}?${kind!=='s'?' Everything under it is deleted too.':''}`))return;
+    const gone=pjItem(d.pjdel),ids=[gone,...(gone.tasks||[]).flatMap(x=>[x,...x.subs]),...(gone.subs||[])].flatMap(x=>(x.files||[]).map(f=>f.id));ids.forEach(id=>pjIdb('readwrite',s=>s.delete(id)).catch(()=>{}));
     if(kind==='p')PROJ.splice(PROJ.indexOf(p),1);else if(kind==='t')p.tasks.splice(p.tasks.indexOf(t),1);else t.subs=t.subs.filter(x=>x.id!==sid);
     savePj();closeDrawers();rerender();toast(noun[0].toUpperCase()+noun.slice(1)+' deleted');return}
   if(d.valert!==undefined){VS.valert=d.valert;rerender();return}
@@ -1765,11 +1800,16 @@ document.addEventListener('submit',e=>{
   if(f.id==='woForm'){if(!validate(f,'title',f.title.value.trim().length>=5))return;const p=prop(f.property.value),id='WO-'+(1001+WOS.length);
     WOS.unshift({id,property:p.name,unit:f.unit.value,cat:f.cat.value,title:f.title.value.trim(),priority:f.priority.value,status:'Open',tech:'Unassigned',created:new Date(),region:p.region,state:p.state,age:0,due:new Date(NOW+SLA_H[f.priority.value]*HOUR),type:p.type});
     toast(`${id} created. ${p.maint} notified on the mobile app.`);closeDrawers();VS.wotab='Open';rerender();return}
+  if(f.id==='pjNote'){const m=f.msg.value.trim();if(!validate(f,'msg',m.length>=3))return;const x=pjItem(f.dataset.spec);x.log=x.log||[];x.log.push({at:Date.now(),by:ME().name,k:'note',text:m});pjRefresh(f.dataset.spec);toast(`Update posted · ${x.who} notified in Teams`);return}
   if(f.id==='pjForm'){const [mode,kind,pid,tid,sid]=f.dataset.spec.split('|'),name=f.name.value.trim(),pct=f.pct?+f.pct.value:0;
     if(!validate(f,'name',name.length>=3)||!validate(f,'start',!!f.start.value)||!validate(f,'due',!!f.due.value&&f.due.value>=f.start.value)||(f.pct&&!validate(f,'pct',f.pct.value!==''&&pct>=0&&pct<=100)))return;
     const p=PROJ.find(x=>x.id===pid),t=p&&p.tasks.find(x=>x.id===tid),v={name,start:f.start.value,due:f.due.value,[kind==='p'?'owner':'who']:f.who.value,...(f.pct?{pct}:{})};
-    if(mode==='new'){if(kind==='p')PROJ.unshift({id:uid(),...v,tasks:[]});else if(kind==='t')p.tasks.push({id:uid(),pct:0,...v,subs:[]});else t.subs.push({id:uid(),...v})}
-    else Object.assign(kind==='p'?p:kind==='t'?t:t.subs.find(x=>x.id===sid),v);
+    const born=[{at:Date.now(),by:ME().name,k:'edit',text:'Created'}];
+    if(mode==='new'){if(kind==='p')PROJ.unshift({id:uid(),...v,tasks:[],files:[],log:born});else if(kind==='t')p.tasks.push({id:uid(),pct:0,...v,subs:[],files:[],log:born});else t.subs.push({id:uid(),...v,files:[],log:born})}
+    else{const o=kind==='p'?p:kind==='t'?t:t.subs.find(x=>x.id===sid),wk=kind==='p'?'owner':'who',dd=s=>fmtS(dIn(s)),ch=[];
+      if(o.name!==v.name)ch.push(`Renamed to “${v.name}”`);if(o[wk]!==v[wk])ch.push(`${kind==='p'?'Owner':'Assigned to'}: ${o[wk]} → ${v[wk]}`);
+      if(o.start!==v.start)ch.push(`Start: ${dd(o.start)} → ${dd(v.start)}`);if(o.due!==v.due)ch.push(`Due: ${dd(o.due)} → ${dd(v.due)}`);if('pct' in v&&o.pct!==v.pct)ch.push(`Progress: ${o.pct}% → ${v.pct}%`);
+      Object.assign(o,v);if(ch.length)pjLog(o,'edit',ch.join(' · '))}
     savePj();closeDrawers();rerender();toast(`${{p:'Project',t:'Task',s:'Subtask'}[kind]} ${mode==='new'?'added':'saved'}${kind!=='p'?' · '+(kind==='s'?'task':'project')+' progress updated':''}. ${kind==='p'?'':f.who.value+' notified in Teams.'}`);return}
   if(f.id==='fbForm'){if(!validate(f,'msg',f.msg.value.trim().length>=5))return;const fb=load('msh-fb',[]);fb.push({id:f.dataset.id,r:$$('[data-rate][aria-pressed=true]').length,m:f.msg.value.trim()});save('msh-fb',fb);toast('Thanks! Your feedback was sent to the SOP owner.');closeDrawers();if(location.hash==='#sops')rerender();return}
   if(f.id==='ssReq'){const k=f.dataset.k,m={pto:()=>['cal',`PTO · ${f.type.value}`,`${f.from.value} to ${f.to.value}`,'Pending · '+(person(ME().name).manager||'manager')],expense:()=>['coin','Expense · '+usd(+f.amount.value),f.cat.value+' · '+f.prop.value,'Pending approval'],it:()=>['bolt','IT · '+f.type.value,'Ticket IT-'+ri(4000,4999),'Submitted']}[k]();
