@@ -171,11 +171,11 @@ svg{display:block}
 .notes h3{color:var(--label);font-size:16px;margin-bottom:8px}
 .notes li{margin:6px 0 6px 18px}
 .mobile-back{display:none}
-@media (max-width:1180px){.app{grid-template-columns:72px 320px 1fr}.app.full{grid-template-columns:72px 1fr}.side .brand div,.nav a span,.nav a .cnt,.nav-h,.me div{display:none}.nav a{justify-content:center}.me{justify-content:center;background:none}}
+@media (max-width:1180px){.app{grid-template-columns:72px 320px 1fr}.app.full{grid-template-columns:72px 1fr}.side .brand div,.nav a span,.nav a .cnt,.nav-h,.me>div:not(.av),.me .sw{display:none}.nav a{justify-content:center}.me{justify-content:center;background:none}}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;grid-template-rows:1fr auto}
   .side{position:fixed;bottom:0;left:0;right:0;flex-direction:row;padding:6px 4px 20px;z-index:30;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-right:0;border-top:.5px solid var(--sep);overflow:visible}
-  .brand,.me,.nav-h{display:none}.nav{display:flex;flex:1;justify-content:space-around}.nav a{flex-direction:column;gap:2px;padding:4px;font-size:10px;background:none!important;color:var(--label2)!important}
+  .brand,.nav-h{display:none}.me{order:9;margin:0;width:auto;padding:4px 8px;border:0}.me>div:not(.av),.me .sw{display:none}.nav{display:flex;flex:1;justify-content:space-around}.nav a{flex-direction:column;gap:2px;padding:4px;font-size:10px;background:none!important;color:var(--label2)!important}
   .nav a span{display:block}.nav a.on svg{color:var(--tint)}.nav a.on{color:var(--tint)!important}
   .col{border:0;padding-bottom:80px}.detail{position:fixed;inset:0;z-index:20;transform:translateX(100%);transition:transform .35s cubic-bezier(.32,.72,0,1);padding-bottom:90px}
   .app.show-detail .detail{transform:none}.mobile-back{display:inline-flex}
@@ -409,7 +409,6 @@ function renderNav(){
 
 /* ---------- Column (list) ---------- */
 function themeBtn(){return `<button class="icon-btn" onclick="toggleTheme()" title="Light / dark">${I.moon}</button>`}
-function roleBtn(){return `<button class="rolebtn" onclick="openRolePicker()" title="Switch role">${meAv('xs')}${esc(R().label)}</button>`}
 function renderCol(){
  const v=S.view;const app=$('#app');
  app.classList.toggle('full',['privacy','portal'].includes(v));
@@ -420,7 +419,7 @@ function renderCol(){
  const match=p=>!q||(name(p)+p.id+p.dx+p.guardian).toLowerCase().includes(q);
  if(v==='today'){
   const appts=DB.appts.filter(a=>match(P(a.pid)));
-  html+=`<div class="gh"><span>Schedule</span><span class="num">${appts.length} visits</span></div><div class="group">`+appts.map(a=>{const p=P(a.pid);return `<div class="row tap ${S.pid===p.id?'sel':''}" data-p="${p.id}"><div style="width:48px" class="num"><div style="font-weight:600;font-size:13px">${a.t}</div><div class="meta" style="font-size:12px">${a.dur}m</div></div>${ppl(p,'sm')}<div class="grow"><div class="t">${esc(name(p))}${a.state==='checked-in'?' <span class="pill g" style="font-size:10px;padding:1px 6px">In</span>':''}</div><div class="sub">${can('dx')||can('dxShort')||ROLE==='admin'?esc(a.type):esc(a.type.split(' · ')[0])} · ${esc(a.room)}</div></div>${I.chev}</div>`}).join('')+`</div><div class="gf">Green dot = checked in. Bookings sync from Microsoft Bookings.</div>`;
+  html+=`<div class="gh"><span>Schedule</span><span class="num">${appts.length} visits</span></div><div class="group">`+appts.map(a=>{const p=P(a.pid);return `<div class="row tap ${S.pid===p.id?'sel':''}" data-p="${p.id}"><div style="width:48px" class="num"><div style="font-weight:600;font-size:13px">${a.t}</div><div class="meta" style="font-size:12px">${a.dur}m</div></div>${ppl(p,'sm')}<div class="grow"><div class="t">${esc(name(p))}${a.state==='checked-in'?' <span class="pill g" style="font-size:10px;padding:1px 6px">In</span>':''}</div><div class="sub">${can('dx')||can('dxShort')||ROLE==='admin'?esc(a.type):esc(a.type.split(' · ')[0])} · ${esc(a.room)}</div></div>${I.chev}</div>`}).join('')+`</div><div class="gf">"In" = checked in. Bookings sync from Microsoft Bookings.</div>`;
  } else if(v==='patients'||v==='therapy'){
   let list=DB.patients.filter(match);if(v==='therapy')list=list.filter(p=>p.plan);
   list.sort((a,b)=>a.last.localeCompare(b.last));
@@ -467,8 +466,8 @@ function renderDetail(){
  const p=P(S.pid);
  const tabs=[['summary','Summary'],['exam','Exam'],['therapy','Therapy'],['docs','Documents'],['audit','Audit']].filter(([k])=>R().tabs.includes(k));
  if(!R().tabs.includes(S.tab))S.tab='summary';
- let h=`<div class="bar" style="background:var(--glass)"><div class="bar-top"><button class="tbtn mobile-back" onclick="$('#app').classList.remove('show-detail')">${I.back} Back</button><span></span><div style="display:flex;gap:16px;align-items:center">${canAct('newExam')?`<button class="tbtn" onclick="openExam()">New exam</button>`:''}${canAct('logSession')?`<button class="tbtn" onclick="openSession()" ${p.plan?'':'disabled'}>Log session</button>`:''}${roleBtn()}</div></div></div><div class="dwrap">
- <div class="hero">${ppl(p)}<div><h1>${esc(name(p))}</h1><div class="sub num">${p.id} · ${age(p.dob)} years · ${p.sex==='F'?'Female':'Male'} · ${esc(p.school)}</div><div class="pills"><span class="pill conf">${I.lock.replace('<svg','<svg width="11" height="11"')} Confidential · Patient Health Info</span><span class="pill ${statusPill(p.status)}">${p.status}</span><span class="pill" style="background:var(--fill);color:var(--label2)">Viewing as ${esc(R().label)}</span></div></div></div>
+ let h=`<div class="bar" style="background:var(--glass)"><div class="bar-top"><button class="tbtn mobile-back" onclick="$('#app').classList.remove('show-detail')">${I.back} Back</button><span></span><div style="display:flex;gap:16px;align-items:center">${canAct('newExam')?`<button class="tbtn" onclick="openExam()">New exam</button>`:''}${canAct('logSession')?`<button class="tbtn" onclick="openSession()" ${p.plan?'':'disabled'}>Log session</button>`:''}</div></div></div><div class="dwrap">
+ <div class="hero">${ppl(p)}<div><h1>${esc(name(p))}</h1><div class="sub num">${p.id} · ${age(p.dob)} years · ${p.sex==='F'?'Female':'Male'} · ${esc(p.school)}</div><div class="pills"><span class="pill conf">${I.lock.replace('<svg','<svg width="11" height="11"')} Confidential · Patient Health Info</span><span class="pill ${statusPill(p.status)}">${p.status}</span></div></div></div>
  <div class="seg" id="seg">${tabs.map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-t="${k}">${l}</button>`).join('')}</div>`;
  h+=({summary,exam,therapy,docs,audit})[S.tab](p);
  h+='</div>';
@@ -514,7 +513,7 @@ function exam(p){
   <div class="row"><div class="grow">CISS symptom score</div><div class="meta num">${b.ciss} ${b.ciss>=16?'<span class="pill o">Symptomatic</span>':'<span class="pill g">Normal</span>'}</div></div>
   <div class="row"><div class="grow">DEM (tracking)</div><div class="meta">${b.dem}</div></div>
  </div><div class="gf">Break / recovery in cm. Δ = prism dioptres. CISS ≥ 16 indicates symptomatic convergence insufficiency.</div>
- ${canAct('newExam')?'<button class="cta" onclick="openExam()">Start new exam</button>':'<div class="gf" style="margin-top:0">Read only for your role.</div>'}`;
+ ${canAct('newExam')?'':'<div class="gf" style="margin-top:0">Read only for your role.</div>'}`;
 }
 function therapy(p){
  if(!p.plan)return `<div class="empty">${I.therapy}<div style="font-size:17px;font-weight:600;color:var(--label)">No therapy plan</div><div style="margin-top:4px">Create one after the assessment.</div></div>`;
@@ -528,7 +527,7 @@ function therapy(p){
  <div class="gh"><span>Plan</span></div><div class="group">
   <div class="row"><div class="grow">Frequency</div><div class="meta" style="text-align:right">${esc(p.plan.freq)}</div></div>
   ${p.plan.goals.map((g,i)=>`<div class="row"><div class="grow">Goal ${i+1}</div><div class="meta">${esc(g)}</div></div>`).join('')}
- </div>${canAct('logSession')?`<button class="cta" onclick="openSession()">Log today's session</button>`:''}`;
+ </div>`;
 }
 function docs(p){
  const all=DB.docs[p.id]||DB.docs.default;const allow=R().docs;const list=allow?all.filter(d=>allow.includes(d[1])||(allow.includes('Rx')&&/rx|prescription|refraction/i.test(d[0]))):all;const hidden=all.length-list.length;
@@ -543,12 +542,12 @@ function todayDash(){
  const inTher=DB.patients.filter(p=>p.plan).length;
  const due=DB.patients.filter(p=>p.status==='Progress test due').length;
  const ready=DB.orders.filter(o=>o.status==='Ready for release').length;
- return `<div class="bar"><div class="bar-top"><span></span></div></div><div class="dwrap"><div class="hero" style="padding:8px 16px 12px">${meAv()}<div><div class="lt" style="margin:0">Good morning, ${esc(R().who.name.replace(/^(Dr|Atty)\.\s*/,'').split(' ')[0])}</div><div class="sub">${esc(R().who.title)}</div></div></div>
+ return `<div class="bar"><div class="bar-top"><span></span></div></div><div class="dwrap"><div class="lt" style="padding:0 24px">Good morning, ${esc(R().who.name.replace(/^(Dr|Atty)\.\s*/,'').split(' ')[0])}</div>
  <div class="kpis"><div class="kpi"><div class="k">${I.today.replace('<svg','<svg width="16" height="16"')}Visits today</div><div class="v num">${DB.appts.length}</div><div class="d">1 checked in</div></div>
  <div class="kpi"><div class="k">Active therapy</div><div class="v num">${inTher}</div><div class="d">programmes</div></div>
  <div class="kpi"><div class="k">Re-tests due</div><div class="v num" style="color:var(--orange)">${due}</div><div class="d">this week</div></div>
  <div class="kpi"><div class="k">Glasses ready</div><div class="v num" style="color:var(--green)">${ready}</div><div class="d">for release</div></div></div>
- <div class="gh"><span>Your access as ${esc(R().label)}</span><button class="tbtn" style="font-size:11.5px" onclick="openRolePicker()">Switch role</button></div><div class="group" style="padding:8px 14px"><ul class="access"><li><span class="y">${I.check}</span><span><b>Can see:</b> ${esc(R().can)}</span></li><li><span class="n">${I.lock.replace('<svg','<svg width="14" height="14"')}</span><span><b>Hidden:</b> ${esc(R().cannot)}</span></li></ul></div>
+ <div class="gh"><span>What your role can see</span></div><div class="group" style="padding:8px 14px"><ul class="access"><li><span class="y">${I.check}</span><span><b>Can see:</b> ${esc(R().can)}</span></li><li><span class="n">${I.lock.replace('<svg','<svg width="14" height="14"')}</span><span><b>Hidden:</b> ${esc(R().cannot)}</span></li></ul></div>
  <div class="gh"><span>Announcements · Intranet</span></div><div class="group">
   <div class="row"><div class="dot" style="background:var(--tint)"></div><div class="grow"><div class="t" style="font-size:14px">Holiday hours: closed 24–25 Dec and 31 Dec – 1 Jan</div><div class="sub" style="font-size:12px">Front desk · 2 days ago</div></div></div>
   <div class="row"><div class="dot" style="background:var(--indigo)"></div><div class="grow"><div class="t" style="font-size:14px">New VT protocol: Brock string progression v3</div><div class="sub" style="font-size:12px">Clinical Protocols library</div></div></div>
@@ -614,7 +613,7 @@ window.openExam=()=>{
 };
 function renderExamSheet(){
  const p=P(S.pid),e=draft.eye;
- openSheet(`<div class="grab"></div><div class="bar"><button class="tbtn" onclick="closeSheet()">Cancel</button><div style="text-align:center"><b>New exam</b><div class="saved" id="saved">Values copied from last exam</div></div><button class="tbtn" style="font-weight:600" onclick="saveExam()">Done</button></div>
+ openSheet(`<div class="grab"></div><div class="bar"><button class="tbtn" onclick="closeSheet()">Cancel</button><div style="text-align:center"><b>New exam</b><div class="saved" id="saved">Values copied from last exam</div></div><span style="width:52px"></span></div>
  <div class="scroll">
  <div class="gh"><span>${esc(name(p))} · ${p.id}</span></div><div class="group">
   <div class="field"><label>Exam type</label><select id="etype" onchange="draft.type=this.value;autosave()">${['Progress evaluation','Comprehensive exam','Neuro-optometric assessment','Contact lens fitting','Sports vision assessment'].map(t=>`<option ${t===draft.type?'selected':''}>${t}</option>`).join('')}</select></div>
@@ -649,7 +648,7 @@ window.openSession=()=>{
  const p=P(S.pid);if(!p||!p.plan)return;
  draft={ciss:p.ciss.at(-1)??20,home:p.home.at(-1)??80,acts:{'Brock string':true,'Vivid Vision – Bubbles':true,'Vectograms':false,'Hart chart':false,'Marsden ball':false}};
  const acts=Object.keys(draft.acts);
- openSheet(`<div class="grab"></div><div class="bar"><button class="tbtn" onclick="closeSheet()">Cancel</button><div style="text-align:center"><b>Session ${p.plan.done+1}</b><div class="saved" id="saved">${esc(name(p))}</div></div><button class="tbtn" style="font-weight:600" onclick="saveSession()">Done</button></div><div class="scroll">
+ openSheet(`<div class="grab"></div><div class="bar"><button class="tbtn" onclick="closeSheet()">Cancel</button><div style="text-align:center"><b>Session ${p.plan.done+1}</b><div class="saved" id="saved">${esc(name(p))}</div></div><span style="width:52px"></span></div><div class="scroll">
  <div class="gh"><span>Activities completed</span></div><div class="group">${acts.map(a=>`<div class="field"><label>${a}</label><button class="toggle ${draft.acts[a]?'on':''}" onclick="draft.acts['${a}']=!draft.acts['${a}'];this.classList.toggle('on');autosave()"></button></div>`).join('')}</div>
  <div class="gh"><span>Outcomes</span></div><div class="group">
   <div class="field"><label>CISS re-score</label>${stepper('ciss',draft.ciss,STEP.ciss[3])}</div>
