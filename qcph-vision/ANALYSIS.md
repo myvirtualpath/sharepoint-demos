@@ -7,34 +7,37 @@ Prepared December 2026. Concept work; all patient data in the prototype is ficti
 
 ## 1. What the business is
 
-**How the research was done.** The 88optical.com.ph site could not be fetched from the build environment because its network blocks that host. The details below come from search results that index the site's own pages and from public directory listings. Confirm them with the clinic before using them in a proposal.
+**How the research was done.** The details below were read directly from the clinic's site, 88optical.com.ph, on 18 December 2026. Where the site is silent, public directory listings are noted as such. Confirm open items with the clinic before using them in a proposal.
 
-| Item | What public sources show |
+| Item | What the clinic's site shows (directory data marked) |
 |---|---|
 | Legal / trading name | **QCPH Vision Rehab & Development Center**, presented on 88optical.com.ph as *formerly 88 Optical* |
 | Not to be confused with | *Optical 88*, the Hong Kong eyewear chain owned by Stelux (Hong Kong, Singapore, Malaysia, Thailand). It is a separate business. |
-| Location | Ground Floor, Topy's Place Commercial Building, Calle Industria cor. Calle Economia, Bagumbayan, Quezon City. One site. |
-| Phone (listed) | 02-8638-4007 (one directory gives a +65 prefix, which is likely a typo) |
-| Hours (listed, conflicting) | Yelp: 10 AM – 8 PM. Vivid Vision directory: Mon – Sat, 10 AM – 6 PM. |
+| Location | Ground Floor, Topy's Place Commercial Building, Calle Industria cor. Calle Economia, Bagumbayan, Quezon City 1110. One location; no other branch is mentioned. |
+| Phone | **0917 143 2900** (mobile), the only number on the site. A landline, (02) 8638-4007, appears only in directories (one shows a +65 prefix, a typo for +63); confirm whether it is still active. |
+| Hours | Not on the site. Directories conflict: Vivid Vision listing says Mon – Sat, 10 AM – 6 PM, closed on holidays; Yelp says 10 AM – 8 PM. Confirm with the clinic. |
+| Contact channels | A web contact form only: no email address, social links or online booking on the site |
+| Team | Led by **Dr. Mamiko Fenella P. Sy, OD, FPCO, FCOVD, FACBO** (in private practice since 2003). The site names a second optometrist (primary care) and two therapy staff (head vision therapist; patient coordinator and assistant vision therapist). |
 | Clinical focus | Vision therapy and binocular vision: amblyopia, strabismus, convergence disorders, visual-perceptual problems |
-| Services | Pediatric eye exams (from about 6 months old, then yearly); neuro-optometric assessment (tracking, teaming, visual skills); in-office active vision therapy; sports vision training (focusing, tracking, peripheral vision); optical dispensing, contact lenses and ocular prosthesis work |
-| Technology already in use | **Vivid Vision** VR provider: in-clinic VR therapy plus a *Vivid Vision Home* prescription for therapy at home |
-| Access | Walk-ins welcome; wheelchair accessible |
+| Services (8 on the site) | Comprehensive eye examination (from 6 months old); vision development / therapy; vision rehabilitation (neuro-optometric, with monthly reviews alongside the patient's occupational therapist); sports vision training; optical services (spectacles, contact lenses, prostheses); vision for children with special needs; **Syntonics** (light therapy); other assessments (athlete vision, neuro-optometric, visual processing) |
+| Technology already in use | The site names **Binovi** for home exercise videos and therapy activities. The clinic also appears in the **Vivid Vision** VR provider directory, but its own site does not mention Vivid Vision; confirm whether both are in use. |
+| Access | Not stated on the site. Yelp lists walk-ins and wheelchair access; the Vivid Vision listing asks patients to book through a form. Confirm with the clinic. |
 
 ### Business model, in short
 A **specialty optometry and rehabilitation clinic**, with optical retail alongside it. Revenue comes from:
 
-1. **Assessments.** Comprehensive and neuro-optometric exams are high-value and document-heavy.
+1. **Assessments.** Comprehensive, neuro-optometric, visual processing and athlete vision exams are high-value and document-heavy.
 2. **Therapy programmes.** A plan typically runs 12 to 36 weekly sessions plus home exercises. This is the recurring revenue core, and it depends on adherence and measured progress.
 3. **Optical dispensing.** Spectacles, contact lenses and prosthetics: orders, labs, pick-ups.
 4. **Sports vision.** Packages for athletes or teams.
+5. **Specialty therapies.** Syntonics (light therapy) and programmes for children with special needs.
 
 ### What this means for the system
 - The patients are mostly **children**, so every record has a **guardian**, and consent is given by a parent or guardian.
 - Records are **longitudinal**: baseline, then progress re-tests every 8 to 12 sessions, then discharge. Progress charts matter more than single visits.
-- **A small team** works it: likely 1 to 3 optometrists, therapy assistants, front desk and optical staff. Data entry must be fast and work on a tablet in the therapy room.
+- **A small team** works it: two optometrists and two therapy staff are named on the site, plus likely front desk and optical staff. Data entry must be fast and work on a tablet in the therapy room.
 - **Records are referred in and out**: from pediatricians, developmental pediatricians, occupational therapists, ophthalmologists and schools.
-- **Home therapy** (Vivid Vision Home) leads naturally to a **patient and parent portal**.
+- **Home therapy** (Binovi home exercises) leads naturally to a **patient and parent portal**.
 
 ---
 
@@ -90,7 +93,7 @@ QCPH Patient Records (Team site, NOT associated to the hub's nav, restricted)
 | **Encounter** | type (comprehensive, neuro-optometric, progress test, VT session, optical, sports), date, clinician, chief complaint, status, signed-off |
 | **Refraction / VA** | OD/OS sphere, cylinder, axis, add, VA distance/near (6/x), PD |
 | **Binocular Vision** | NPC (break/recovery cm), cover test (deviation in prism dioptres), stereo acuity (arc-sec), vergence ranges, accommodative amplitude, DEM/NSUCO tracking scores, CISS symptom score |
-| **Therapy Plan** | diagnosis (ICD-10, e.g. H50.0, H51.1, H53.0), goals, planned sessions, frequency, home programme (Vivid Vision Home), status |
+| **Therapy Plan** | diagnosis (ICD-10, e.g. H50.0, H51.1, H53.0), goals, planned sessions, frequency, home programme (Binovi), status |
 | **Therapy Session** | session #, activities done, levels reached, compliance (home %), clinician notes, CISS re-score |
 | **Optical Order** | Rx link, frame, lens type, lab, status (ordered → at lab → ready → released), balance due |
 | **Access Log** | who, patient, action (view sensitive / export / print), timestamp. Comes from Purview or Dataverse auditing and is shown to the DPO. |
@@ -132,7 +135,7 @@ In the prototype, sensitive values (PhilHealth number, guardian contact, diagnos
 | 2. EHR MVP | 6–10 | Dataverse tables, the fluid SPFx / Power Apps front end (this prototype), exam and therapy forms, progress charts, audit view |
 | 3. Scheduling + automation | 11–13 | Bookings, reminders, re-test alerts, optical order tracking |
 | 4. Client portal | 14–20 | Power Pages for guardians: appointments, Rx, home programme and adherence, progress, documents, payments |
-| 5. Integrations | later | Vivid Vision reports import, PhilHealth / HMO claims export, Power BI clinic analytics |
+| 5. Integrations | later | Binovi (and Vivid Vision, if used) data import, PhilHealth / HMO claims export, Power BI clinic analytics |
 
 **Licensing estimate** (small team of about 8): Microsoft 365 Business Premium (Purview, Intune, Defender), plus Power Apps Premium for clinicians who use Dataverse, plus Power Pages authenticated capacity for the portal. A SharePoint-lists-only MVP avoids Premium licences, but gives up field-level security and scales less well.
 
@@ -144,7 +147,8 @@ In the prototype, sensitive values (PhilHealth number, guardian contact, diagnos
 Today dashboard · Patient list with search · Patient record (Summary / Exam / Therapy / Documents / Audit) · **New exam sheet** with steppers and autosave · Therapy session logging with a progress chart · Masked sensitive fields with an access log · **Guardian portal preview** (the phase 4 client front end) in a phone frame · Light and dark mode.
 
 ### Sources
-- [88optical.com.ph services page (search index)](https://88optical.com.ph/services/)
+- [88optical.com.ph home](https://88optical.com.ph/), [About](http://88optical.com.ph/about/) and [Contact](http://88optical.com.ph/contact/), read directly on 18 Dec 2026
+- [88optical.com.ph services page](https://88optical.com.ph/services/)
 - [Yelp listing, Calle Industria, Quezon City](https://www.yelp.com/biz/optical-88-quezon-city-2)
 - [Vivid Vision provider listing: QCPH Vision Rehab and Development Center](https://www.seevividly.com/clinic/558/QCPH_Vision_Rehab_and_Development_Center)
 - [Optical 88 (the unrelated Hong Kong chain), Wikipedia](https://en.wikipedia.org/wiki/Optical_88)
