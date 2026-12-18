@@ -45,8 +45,18 @@ svg{display:block}
 .nav a .cnt{margin-left:auto;color:var(--label2);font-size:13px}
 .nav a.on{background:var(--tint);color:#fff}.nav a.on svg,.nav a.on .cnt{color:#fff}
 .nav a:not(.on):hover{background:var(--fill)}
-.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:8px 10px;border-top:.5px solid var(--sep)}
-.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:600;color:#fff;flex:none}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:8px 10px;border-top:.5px solid var(--sep);cursor:pointer;border-radius:10px;text-align:left;width:100%}.me:hover{background:var(--fill)}
+.me .sw{margin-left:auto;color:var(--label3);font-size:14px}.me>div:not(.av){min-width:0}.me b,.me small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aud{font-size:10px;font-weight:600;letter-spacing:.02em;text-transform:none;padding:1px 7px;border-radius:10px;background:var(--fill);color:var(--label2)}
+.aud.only{background:rgba(88,86,214,.12);color:var(--indigo)}
+.restricted{color:var(--label2);font-size:12.5px;gap:8px}.restricted svg{width:14px;height:14px;flex:none;color:var(--label3)}
+.rolebtn{display:inline-flex;align-items:center;gap:6px;background:var(--fill);border-radius:16px;padding:2px 10px 2px 2px;font-size:11.5px;color:var(--label)}
+.access li{list-style:none;display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:12.5px}
+.access .y{color:var(--green)}.access .n{color:var(--label3)}
+.rolepick .row{cursor:pointer}.rolepick .row:hover{background:var(--fill)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:600;color:#fff;flex:none;position:relative;overflow:hidden}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av.sm{width:28px;height:28px;font-size:11px}.av.xs{width:22px;height:22px;font-size:9px}
 .me b{font-size:12.5px;font-weight:600;display:block}.me small{font-size:11px;color:var(--label2)}
 /* Column 2 */
 .col{background:var(--bg);border-right:.5px solid var(--sep);display:flex;flex-direction:column;overflow:hidden}
@@ -116,10 +126,12 @@ svg{display:block}
 /* Sheet */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:50%;bottom:0;width:min(640px,100%);height:min(92vh,880px);transform:translate(-50%,105%);transition:transform .42s cubic-bezier(.32,.72,0,1);background:var(--bg);border-radius:14px 14px 0 0;z-index:50;display:flex;flex-direction:column;box-shadow:var(--shadow)}
-.sheet.on{transform:translate(-50%,0)}
+.sheet{position:fixed;left:50%;top:50%;width:min(640px,calc(100% - 32px));max-height:calc(100dvh - 48px);transform:translate(-50%,-46%) scale(.98);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.32,.72,0,1),opacity .25s,visibility .35s;background:var(--bg);border:.5px solid var(--sep);border-radius:16px;z-index:50;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.22);overflow:hidden}
+.sheet.on{transform:translate(-50%,-50%);opacity:1;visibility:visible}
+.sheet .scroll{overflow:auto;flex:1;min-height:0;padding-bottom:8px}
+.sheet .grab{display:none}
 .grab{width:36px;height:5px;border-radius:3px;background:var(--label3);margin:6px auto 0}
-.sheet .bar{border-radius:14px 14px 0 0;display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+.sheet .bar{border-radius:16px 16px 0 0;flex:none;display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
 .sheet .bar b{font-size:14px;font-weight:600}
 .saved{font-size:11px;color:var(--label2);display:flex;gap:4px;align-items:center;justify-content:center}
 .field{display:flex;align-items:center;gap:10px;padding:5px 14px;min-height:36px;position:relative}
@@ -169,6 +181,7 @@ svg{display:block}
   .app.show-detail .detail{transform:none}.mobile-back{display:inline-flex}
   .app.full .col{display:none}.app.full .detail{position:static;transform:none}
   .grid2{grid-template-columns:1fr}.phone{transform:scale(.9);transform-origin:top center}
+  .sheet{top:auto;bottom:0;width:100%;max-height:calc(100dvh - 16px);border-radius:16px 16px 0 0;transform:translate(-50%,8%);padding-bottom:env(safe-area-inset-bottom)}.sheet.on{transform:translate(-50%,0)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -178,7 +191,7 @@ svg{display:block}
   <aside class="side">
     <div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div><b>QCPH Vision</b><small>Rehab &amp; Development Center</small></div></div>
     <nav class="nav" id="nav"></nav>
-    <div class="me"><div class="av" style="background:#5856D6">JR</div><div><b>Jeried Rosales</b><small>Clinic Admin · SharePoint</small></div></div>
+    <button class="me" id="me" onclick="openRolePicker()" title="Switch role"></button>
   </aside>
   <section class="col" id="col"></section>
   <main class="detail" id="detail"></main>
@@ -268,9 +281,99 @@ const SEED={
  },
  log:[]
 };
-const KEY='qcph-ehr-v1';
+/* ---------- People, photos and roles ---------- */
+const UNS=id=>`https://images.unsplash.com/photo-${id}?w=160&h=160&fit=crop&crop=faces&q=70&auto=format`;
+const RU=k=>`https://randomuser.me/api/portraits/${k}.jpg`;
+const PHOTOS={ // fictional patients and guardians: stock photos
+ 'QV-2026-0142':[UNS('1503454537195-1dcabb73ffb9'),RU('women/79')],
+ 'QV-2026-0098':[UNS('1596870230751-ebdfce98ec42'),RU('men/36')],
+ 'QV-2026-0201':[UNS('1516627145497-ae6968895b74'),RU('women/57')],
+ 'QV-2025-0877':[RU('men/52'),RU('men/52')],
+ 'QV-2026-0155':[UNS('1544776193-352d25ca82cd'),RU('women/12')],
+ 'QV-2026-0163':[UNS('1519238263530-99bdd11df2ea'),RU('women/33')]
+};
+const ROLES={
+ admin:{label:'Clinic Administrator',who:{name:'Jeried Rosales',title:'Clinic Administrator · SharePoint',photo:'../assets/jeried-rosales.jpg',bg:'#5856D6'},
+  nav:['today','patients','therapy','optical','privacy','portal'],tabs:['summary','exam','therapy','docs','audit'],
+  see:['dx','rx','guardian','contact','coverage','billing'],act:['newPatient'],docs:null,
+  can:'Schedule, demographics, Rx, billing, documents and the audit log. Diagnosis and contact details are masked and every reveal is logged.',
+  cannot:'Physician medical history, optometrist clinical notes, therapist session notes, lab tickets'},
+ optom:{label:'Optometrist',who:{name:'Dr. Lara Tan, OD',title:'Optometrist · Binocular vision',photo:RU('women/44'),bg:'#30B0C7'},
+  nav:['today','patients','therapy','optical','portal'],tabs:['summary','exam','therapy','docs','audit'],
+  see:['dx','rx','guardian','contact','coverage','optomNotes','vtNotes'],act:['newExam','logSession','newPatient'],docs:null,
+  can:'Full clinical record: diagnosis, exams, Rx, therapy plan and notes, and her own private clinical impressions.',
+  cannot:'Physician medical history, billing and payments, lab tickets'},
+ md:{label:'Physician',who:{name:'Dr. Ramon Reyes, MD',title:'Developmental Pediatrician · Consultant',photo:RU('men/11'),bg:'#FF9500'},
+  nav:['today','patients'],tabs:['summary','exam','docs'],
+  see:['dx','rx','guardian','medical'],act:[],docs:['Referrals In','Referrals Out','Assessment Reports'],
+  can:'Diagnosis, exam findings (read only), referral letters and the medical history he owns: development, medicines, allergies.',
+  cannot:'Guardian contact and PhilHealth, billing, therapy notes, optometrist notes, optical orders'},
+ vt:{label:'Vision Therapist',who:{name:'Liza Cruz',title:'Head Vision Therapist',photo:RU('women/90'),bg:'#34C759'},
+  nav:['today','patients','therapy'],tabs:['summary','therapy','docs'],
+  see:['dxShort','rx','guardian','contact','vtNotes'],act:['logSession'],docs:['Assessment Reports','VR Session Exports'],
+  can:'Therapy plan, progress charts, session logging and therapist session notes. Diagnosis shown as a short label only.',
+  cannot:'Full diagnosis, PhilHealth, billing, physician medical history, optometrist notes'},
+ clerk:{label:'Clerical / Front Desk',who:{name:'Annie Bautista',title:'Patient Coordinator · Front desk',photo:RU('women/17'),bg:'#FF2D55'},
+  nav:['today','patients','optical','portal'],tabs:['summary','docs'],
+  see:['guardian','contact','coverage','billing'],act:['newPatient'],docs:['Consents'],
+  can:'Schedule, check-in, demographics, guardian contact, PhilHealth / HMO, billing and payments, consent forms.',
+  cannot:'Diagnosis, Rx, exam results, therapy, every clinical note and report'},
+ optician:{label:'Optician',who:{name:'Rico Santos',title:'Optician · Optical shop',photo:RU('men/75'),bg:'#AF52DE'},
+  nav:['today','patients','optical'],tabs:['summary','docs'],
+  see:['rx','guardian','contact','lab'],act:[],docs:['Rx'],
+  can:'Current Rx, optical orders, frame and lens measurements and lab tickets, guardian contact for pick-up.',
+  cannot:'Diagnosis, exams, therapy, medical history, billing detail, PhilHealth'},
+ dpo:{label:'Data Protection Officer',who:{name:'Atty. Celine Ong',title:'Data Protection Officer',photo:RU('women/26'),bg:'#007AFF'},
+  nav:['patients','privacy'],tabs:['summary','audit'],
+  see:[],act:[],docs:[],
+  can:'Who accessed which record and when, Purview controls, breach register. Patient details stay masked.',
+  cannot:'Every clinical, contact and billing field'}
+};
+const ROLE_NAV={'today':1};
+let ROLE=localStorage.getItem('qcph-role');if(!ROLES[ROLE])ROLE='admin';
+const R=()=>ROLES[ROLE];
+const can=k=>R().see.includes(k);
+const canAct=k=>R().act.includes(k);
+const whoSees=k=>Object.values(ROLES).filter(r=>r.see.includes(k)).map(r=>r.label);
+const ONLY={medical:'Physician only',optomNotes:'Optometrist only',vtNotes:'Therapist and optometrist',billing:'Front desk and admin',lab:'Optician only'};
+function av(photo,initials,bg,cls=''){return `<div class="av ${cls}" style="background:${bg||'#8E8E93'}">${esc(initials)}${photo?`<img src="${photo}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>`}
+const ppl=(p,cls)=>av(p.photo,ini(p),color(p),cls);
+const meAv=(cls)=>{const w=R().who;return av(w.photo,w.name.replace(/^(Dr|Atty)\.\s*/,'').split(' ').map(x=>x[0]).slice(0,2).join(''),w.bg,cls)};
+function lockedSection(title,key){return `<div class="gh"><span>${title}</span><span class="aud only">${ONLY[key]||''}</span></div><div class="group"><div class="row restricted">${I.lock}<div class="grow">Restricted. Visible to ${whoSees(key).join(', ')}. You are viewing as ${R().label}.</div></div></div>`}
+function restrictedRow(label,key){const w=whoSees(key).filter(l=>l!=='Clinic Administrator');const t=w.length>2?w.slice(0,2).join(', ')+' +'+(w.length-2):w.join(', ');return `<div class="row"><div class="grow">${label}</div><div class="meta restricted" style="display:flex;align-items:center;gap:6px">${I.lock}<span>${t||'No role'} only</span></div></div>`}
+const EXTRA={ // role-only clinical, medical, billing and lab data (fictional)
+ 'QV-2026-0142':{medical:{hist:'Born 37 wk, normal milestones. Reading difficulty flagged by teacher, Grade 1.',meds:'None',allergy:'Amoxicillin (rash)',other:'ADHD screen negative (Jun 2026)'},
+   optomNotes:'Suspect accommodative component as well as CI. Consider +0.75 near add if NPC plateaus after session 14. Mother anxious about screen time; reassure.',
+   vtNotes:'Session 11: Brock string 3 beads achieved at 40 cm. Fatigues after 12 min. Responds well to games-based reward.',
+   billing:{pkg:'VT 24-session package',paid:'₱38,400 of ₱57,600',bal:19200,loa:'Maxicare LOA 2026-11-0442',last:'₱9,600 · 2 Dec 2026 · GCash'},
+   lab:{frame:'Flexible kids frame 44□16',seg:'n/a (single vision)',lens:'Polycarbonate SV, blue-cut',ticket:'In-house'}},
+ 'QV-2026-0098':{medical:{hist:'Anisometropia found at school screening, age 8. Patched 6 months (2024), poor compliance.',meds:'Atropine 1% OD weekends (penalisation)',allergy:'None known',other:'Asthma, mild, salbutamol PRN'},
+   optomNotes:'Dichoptic VR better tolerated than patching. If OS VA stalls at 6/9 for 6 weeks, discuss with ophthalmology.',
+   vtNotes:'VR adherence improved since father took over home sessions. Fine motor tasks still slow.',
+   billing:{pkg:'VR dichoptic 30-session package',paid:'₱54,000 of ₱72,000',bal:18000,loa:'Intellicare LOA 2026-09-1188',last:'₱6,000 · 25 Nov 2026 · Card'},
+   lab:{frame:'TR90 kids frame 46□15',seg:'n/a',lens:'Polycarbonate SV, OS high index 1.60',ticket:'Essilor PH #ES-55120'}},
+ 'QV-2026-0201':{medical:{hist:'Term birth. No developmental concerns.',meds:'None',allergy:'None known',other:'—'},
+   optomNotes:'Mild hyperopia, age-appropriate. Recheck in 12 months. No Rx needed yet.',
+   vtNotes:'No therapy.',billing:{pkg:'Comprehensive pediatric exam',paid:'₱0 of ₱3,500',bal:3500,loa:'Cash',last:'—'},
+   lab:{frame:'—',seg:'—',lens:'—',ticket:'—'}},
+ 'QV-2025-0877':{medical:{hist:'Concussion (basketball) Feb 2025, cleared by neurologist Apr 2025.',meds:'None',allergy:'Shellfish',other:'Post-concussion screen normal'},
+   optomNotes:'Dynamic VA excellent. Focus on peripheral reaction under fatigue; coach requests pre-season report.',
+   vtNotes:'Sports Lab: reaction board 52 hits/min (baseline 44).',billing:{pkg:'Sports vision 12-session package',paid:'₱18,000 of ₱24,000',bal:6000,loa:'Medicard LOA 2026-10-0907',last:'₱6,000 · 20 Nov 2026 · Bank transfer'},
+   lab:{frame:'Sports wrap goggles 58□18',seg:'n/a',lens:'Polycarbonate Rx insert',ticket:'Essilor PH #ES-55177'}},
+ 'QV-2026-0155':{medical:{hist:'Intermittent exotropia noted age 6. Ophthalmology opinion 2025: monitor, no surgery yet.',meds:'None',allergy:'None known',other:'Migraine, 1–2 per month'},
+   optomNotes:'Control score 2 at distance, 1 at near. If control worsens, refer back to ophthalmology for surgical review.',
+   vtNotes:'Struggles with jump vergence; prefers paper tasks to VR. Session 12 is the progress test.',billing:{pkg:'VT 24-session package',paid:'₱57,600 of ₱57,600',bal:1800,loa:'PhilHealth + cash',last:'₱4,800 · 1 Dec 2026 · Cash'},
+   lab:{frame:'Acetate frame 47□17',seg:'n/a',lens:'Myopia-control (DIMS) lenses',ticket:'Hoya PH #HY-20931'}},
+ 'QV-2026-0163':{medical:{hist:'Speech delay, resolved by age 4. Occupational therapy since 2025 (fine motor).',meds:'None',allergy:'Peanuts (anaphylaxis, EpiPen at school)',other:'OT: monthly joint review'},
+   optomNotes:'DEM Type III pattern: both speed and accuracy. Coordinate with OT on visual-motor integration goals.',
+   vtNotes:'Session 5: pursuits improving, loses place on line changes. OT joins session 6.',billing:{pkg:'VT 20-session package',paid:'₱12,000 of ₱48,000',bal:36000,loa:'Maxicare LOA pending',last:'₱12,000 · 18 Nov 2026 · Card'},
+   lab:{frame:'—',seg:'—',lens:'—',ticket:'—'}}
+};
+const KEY='qcph-ehr-v2';
 let DB=JSON.parse(localStorage.getItem(KEY)||'null')||structuredClone(SEED);
 const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
+DB.patients.forEach(p=>{const ph=PHOTOS[p.id];if(ph){p.photo=ph[0];p.gphoto=ph[1]}});
+const X=p=>EXTRA[p.id]||{medical:{hist:'—',meds:'—',allergy:'—',other:'—'},optomNotes:'No notes yet.',vtNotes:'No notes yet.',billing:{pkg:'—',paid:'—',bal:0,loa:'—',last:'—'},lab:{frame:'—',seg:'—',lens:'—',ticket:'—'}};
 
 /* ---------- State ---------- */
 const S={view:'today',pid:null,tab:'summary',q:'',revealed:{},portalTab:'home'};
@@ -286,7 +389,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const statusPill=s=>({'Active therapy':'t','New patient':'i','Sports programme':'g','Progress test due':'o','Discharged':'g'}[s]||'t');
 
 function toast(msg){const t=$('#toast');t.innerHTML=`<span style="color:var(--green)">${I.check}</span>${esc(msg)}`;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
-function logAccess(pid,action){DB.log.unshift({at:new Date().toISOString(),who:'Jeried Rosales',pid,action});save()}
+function logAccess(pid,action){DB.log.unshift({at:new Date().toISOString(),who:R().who.name,pid,action});save()}
 
 /* ---------- Nav ---------- */
 const NAV=[
@@ -298,30 +401,33 @@ const NAV=[
  ['portal','Client portal',I.phone,()=>'']
 ];
 function renderNav(){
- $('#nav').innerHTML=`<div class="nav-h">Clinic</div>`+NAV.map(([k,l,ic,c],i)=>(i===4?'<div class="nav-h">Governance</div>':'')+`<a class="${S.view===k?'on':''}" data-v="${k}">${ic}<span>${l}</span><span class="cnt num">${c()}</span></a>`).join('');
+ if(!R().nav.includes(S.view))S.view=R().nav[0];
+ const w=R().who;$('#me').innerHTML=`${meAv()}<div><b>${esc(w.name)}</b><small>${esc(R().label)}</small></div><span class="sw">⌄</span>`;
+ $('#nav').innerHTML=`<div class="nav-h">Clinic</div>`+NAV.filter(([k])=>R().nav.includes(k)).map(([k,l,ic,c],i,a)=>(k==='privacy'||(k==='portal'&&!R().nav.includes('privacy'))?'<div class="nav-h">Governance</div>':'')+`<a class="${S.view===k?'on':''}" data-v="${k}">${ic}<span>${l}</span><span class="cnt num">${c()}</span></a>`).join('');
  $('#nav').querySelectorAll('a').forEach(a=>a.onclick=()=>{S.view=a.dataset.v;if(['privacy','portal'].includes(S.view))S.pid=null;render()});
 }
 
 /* ---------- Column (list) ---------- */
 function themeBtn(){return `<button class="icon-btn" onclick="toggleTheme()" title="Light / dark">${I.moon}</button>`}
+function roleBtn(){return `<button class="rolebtn" onclick="openRolePicker()" title="Switch role">${meAv('xs')}${esc(R().label)}</button>`}
 function renderCol(){
  const v=S.view;const app=$('#app');
  app.classList.toggle('full',['privacy','portal'].includes(v));
  if(['privacy','portal'].includes(v)){$('#col').innerHTML='';return}
  let title={today:'Today',patients:'Patients',therapy:'Therapy',optical:'Optical'}[v];
- let html=`<div class="bar"><div class="bar-top"><span style="font-size:12px;color:var(--label2)">${TODAY.toLocaleDateString('en-PH',{weekday:'long',day:'numeric',month:'long'})}</span><div style="display:flex;gap:8px">${themeBtn()}<button class="icon-btn" onclick="openPatientSheet()" title="New patient">${I.plus}</button></div></div><div class="lt">${title}</div><div class="search">${I.search}<input id="q" placeholder="Search name, MRN, diagnosis" value="${esc(S.q)}"></div></div><div class="scroll">`;
+ let html=`<div class="bar"><div class="bar-top"><span style="font-size:12px;color:var(--label2)">${TODAY.toLocaleDateString('en-PH',{weekday:'long',day:'numeric',month:'long'})}</span><div style="display:flex;gap:8px;align-items:center">${themeBtn()}${canAct('newPatient')?`<button class="icon-btn" onclick="openPatientSheet()" title="New patient">${I.plus}</button>`:''}</div></div><div class="lt">${title}</div><div class="search">${I.search}<input id="q" placeholder="Search name, MRN, diagnosis" value="${esc(S.q)}"></div></div><div class="scroll">`;
  const q=S.q.toLowerCase();
  const match=p=>!q||(name(p)+p.id+p.dx+p.guardian).toLowerCase().includes(q);
  if(v==='today'){
   const appts=DB.appts.filter(a=>match(P(a.pid)));
-  html+=`<div class="gh"><span>Schedule</span><span class="num">${appts.length} visits</span></div><div class="group">`+appts.map(a=>{const p=P(a.pid);return `<div class="row tap ${S.pid===p.id?'sel':''}" data-p="${p.id}"><div style="width:48px" class="num"><div style="font-weight:600;font-size:13px">${a.t}</div><div class="meta" style="font-size:12px">${a.dur}m</div></div><div class="dot" style="background:${a.state==='checked-in'?'var(--green)':'var(--label3)'}"></div><div class="grow"><div class="t">${esc(name(p))}</div><div class="sub">${esc(a.type)}</div></div>${I.chev}</div>`}).join('')+`</div><div class="gf">Green dot = checked in. Bookings sync from Microsoft Bookings.</div>`;
+  html+=`<div class="gh"><span>Schedule</span><span class="num">${appts.length} visits</span></div><div class="group">`+appts.map(a=>{const p=P(a.pid);return `<div class="row tap ${S.pid===p.id?'sel':''}" data-p="${p.id}"><div style="width:48px" class="num"><div style="font-weight:600;font-size:13px">${a.t}</div><div class="meta" style="font-size:12px">${a.dur}m</div></div>${ppl(p,'sm')}<div class="grow"><div class="t">${esc(name(p))}${a.state==='checked-in'?' <span class="pill g" style="font-size:10px;padding:1px 6px">In</span>':''}</div><div class="sub">${can('dx')||can('dxShort')||ROLE==='admin'?esc(a.type):esc(a.type.split(' · ')[0])} · ${esc(a.room)}</div></div>${I.chev}</div>`}).join('')+`</div><div class="gf">Green dot = checked in. Bookings sync from Microsoft Bookings.</div>`;
  } else if(v==='patients'||v==='therapy'){
   let list=DB.patients.filter(match);if(v==='therapy')list=list.filter(p=>p.plan);
   list.sort((a,b)=>a.last.localeCompare(b.last));
-  html+=`<div class="gh"><span>${v==='therapy'?'Active programmes':'All patients'}</span><span class="num">${list.length}</span></div><div class="group">`+list.map(p=>`<div class="row ind tap ${S.pid===p.id?'sel':''}" data-p="${p.id}"><div class="av" style="background:${color(p)}">${ini(p)}</div><div class="grow"><div class="t">${esc(p.last)}, ${esc(p.first)}</div><div class="sub">${v==='therapy'?`Session ${p.plan.done} of ${p.plan.sessions} · ${esc(p.dxShort)}`:`${p.id} · ${age(p.dob)} y · ${esc(p.dxShort)}`}</div></div>${I.chev}</div>`).join('')+`</div>`;
+  html+=`<div class="gh"><span>${v==='therapy'?'Active programmes':'All patients'}</span><span class="num">${list.length}</span></div><div class="group">`+list.map(p=>`<div class="row ind tap ${S.pid===p.id?'sel':''}" data-p="${p.id}">${ppl(p)}<div class="grow"><div class="t">${esc(p.last)}, ${esc(p.first)}</div><div class="sub">${v==='therapy'?`Session ${p.plan.done} of ${p.plan.sessions} · ${esc(p.dxShort)}`:`${p.id} · ${age(p.dob)} y${can('dx')||can('dxShort')?' · '+esc(p.dxShort):''}`}</div></div>${I.chev}</div>`).join('')+`</div>`;
  } else if(v==='optical'){
   const st={'Ordered':'i','At lab':'o','Ready for release':'g','Released':'t'};
-  html+=`<div class="gh"><span>Orders</span></div><div class="group">`+DB.orders.filter(o=>match(P(o.pid))).map(o=>{const p=P(o.pid);return `<div class="row tap ${S.pid===p.id?'sel':''}" data-p="${p.id}"><div class="grow"><div class="t">${esc(name(p))}</div><div class="sub">${o.id} · ${esc(o.item)}</div><div style="margin-top:6px"><span class="pill ${st[o.status]}">${o.status}</span> <span class="meta" style="font-size:12px">Due ${fmtD(o.due)}${o.bal?` · ₱${o.bal.toLocaleString()} due`:''}</span></div></div>${I.chev}</div>`}).join('')+`</div>`;
+  html+=`<div class="gh"><span>Orders</span><span class="aud">${ROLE==='optician'?'Lab view':ROLE==='clerk'?'Billing view':''}</span></div><div class="group">`+DB.orders.filter(o=>match(P(o.pid))).map(o=>{const p=P(o.pid);return `<div class="row tap ${S.pid===p.id?'sel':''}" data-p="${p.id}">${ppl(p,'sm')}<div class="grow"><div class="t">${esc(name(p))}</div><div class="sub">${o.id} · ${esc(o.item)}</div><div style="margin-top:6px"><span class="pill ${st[o.status]}">${o.status}</span> <span class="meta" style="font-size:12px">Due ${fmtD(o.due)}${o.bal&&can('billing')?` · ₱${o.bal.toLocaleString()} due`:''}${ROLE==='optician'?` · ${esc(o.lab)}`:''}</span></div></div>${I.chev}</div>`}).join('')+`</div>`;
  }
  html+='</div>';
  $('#col').innerHTML=html;
@@ -359,9 +465,10 @@ function renderDetail(){
  if(S.view==='portal')return d.innerHTML=portalView(),bindPortal();
  if(!S.pid){d.innerHTML=S.view==='today'?todayDash():`<div class="empty">${I.people}<div style="font-size:17px;font-weight:600;color:var(--label)">No patient selected</div><div style="margin-top:4px">Choose a patient to open their record.</div></div>`;return}
  const p=P(S.pid);
- const tabs=[['summary','Summary'],['exam','Exam'],['therapy','Therapy'],['docs','Documents'],['audit','Audit']];
- let h=`<div class="bar" style="background:var(--glass)"><div class="bar-top"><button class="tbtn mobile-back" onclick="$('#app').classList.remove('show-detail')">${I.back} Back</button><span></span><div style="display:flex;gap:16px"><button class="tbtn" onclick="openExam()">New exam</button><button class="tbtn" onclick="openSession()" ${p.plan?'':'disabled'}>Log session</button></div></div></div><div class="dwrap">
- <div class="hero"><div class="av" style="background:${color(p)}">${ini(p)}</div><div><h1>${esc(name(p))}</h1><div class="sub num">${p.id} · ${age(p.dob)} years · ${p.sex==='F'?'Female':'Male'} · ${esc(p.school)}</div><div class="pills"><span class="pill conf">${I.lock.replace('<svg','<svg width="11" height="11"')} Confidential · Patient Health Info</span><span class="pill ${statusPill(p.status)}">${p.status}</span></div></div></div>
+ const tabs=[['summary','Summary'],['exam','Exam'],['therapy','Therapy'],['docs','Documents'],['audit','Audit']].filter(([k])=>R().tabs.includes(k));
+ if(!R().tabs.includes(S.tab))S.tab='summary';
+ let h=`<div class="bar" style="background:var(--glass)"><div class="bar-top"><button class="tbtn mobile-back" onclick="$('#app').classList.remove('show-detail')">${I.back} Back</button><span></span><div style="display:flex;gap:16px;align-items:center">${canAct('newExam')?`<button class="tbtn" onclick="openExam()">New exam</button>`:''}${canAct('logSession')?`<button class="tbtn" onclick="openSession()" ${p.plan?'':'disabled'}>Log session</button>`:''}${roleBtn()}</div></div></div><div class="dwrap">
+ <div class="hero">${ppl(p)}<div><h1>${esc(name(p))}</h1><div class="sub num">${p.id} · ${age(p.dob)} years · ${p.sex==='F'?'Female':'Male'} · ${esc(p.school)}</div><div class="pills"><span class="pill conf">${I.lock.replace('<svg','<svg width="11" height="11"')} Confidential · Patient Health Info</span><span class="pill ${statusPill(p.status)}">${p.status}</span><span class="pill" style="background:var(--fill);color:var(--label2)">Viewing as ${esc(R().label)}</span></div></div></div>
  <div class="seg" id="seg">${tabs.map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-t="${k}">${l}</button>`).join('')}</div>`;
  h+=({summary,exam,therapy,docs,audit})[S.tab](p);
  h+='</div>';
@@ -369,22 +476,32 @@ function renderDetail(){
  d.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;renderDetail()});
 }
 function summary(p){
- const appt=DB.appts.find(a=>a.pid===p.id);
- return `${p.status==='Progress test due'?`<div class="banner" style="margin-top:12px">${I.alert}<div><b>Progress evaluation due.</b> ${p.plan.done} sessions completed. Re-test NPC, cover test and CISS before session 13.</div></div>`:''}
- <div class="gh"><span>Clinical</span></div><div class="group">
-  <div class="row"><div class="grow">Diagnosis</div><div class="meta">${masked(p.id,'diagnosis',p.dx)}</div></div>
+ const appt=DB.appts.find(a=>a.pid===p.id),x=X(p);
+ const dxRow=can('dx')?`<div class="row"><div class="grow">Diagnosis</div><div class="meta">${masked(p.id,'diagnosis',p.dx)}</div></div>`:can('dxShort')?`<div class="row"><div class="grow">Working label</div><div class="meta">${esc(p.dxShort)}</div></div>`:restrictedRow('Diagnosis','dx');
+ const clinical=(can('dx')||can('dxShort')||ROLE==='md')?`<div class="gh"><span>Clinical</span></div><div class="group">${dxRow}
   <div class="row"><div class="grow">Clinician</div><div class="meta">${esc(p.clin)}</div></div>
   <div class="row"><div class="grow">Referred by</div><div class="meta">${esc(p.ref)}</div></div>
-  <div class="row"><div class="grow">Next visit</div><div class="meta">${appt?`Today ${appt.t} · ${esc(appt.room)}`:'Not booked'}</div></div>
- </div>
- <div class="gh"><span>Current Rx</span><span>PD ${p.rx.pd} mm</span></div><div class="group">${rxTable(p.rx)}</div>
+  <div class="row"><div class="grow">Next visit</div><div class="meta">${appt?`Today ${appt.t} · ${esc(appt.room)}`:'Not booked'}</div></div></div>`
+  :`<div class="gh"><span>Visit</span></div><div class="group">${dxRow}
+  <div class="row"><div class="grow">Clinician</div><div class="meta">${esc(p.clin)}</div></div>
+  <div class="row"><div class="grow">Next visit</div><div class="meta">${appt?`Today ${appt.t} · ${esc(appt.room)}`:'Not booked'}</div></div></div>`;
+ const kv=(rows)=>rows.map(([k,v])=>`<div class="row"><div class="grow">${k}</div><div class="meta" style="text-align:right;max-width:62%">${esc(v)}</div></div>`).join('');
+ const sec=(title,key,body)=>can(key)?`<div class="gh"><span>${title}</span><span class="aud only">${ONLY[key]}</span></div><div class="group">${body}</div>`:lockedSection(title,key);
+ const status=p.status==='Progress test due'&&(can('dx')||can('dxShort'))?`<div class="banner" style="margin-top:12px">${I.alert}<div><b>Progress evaluation due.</b> ${p.plan.done} sessions completed. Re-test NPC, cover test and CISS before session 13.</div></div>`:'';
+ return `${status}${clinical}
+ ${can('rx')?`<div class="gh"><span>Current Rx</span><span>PD ${p.rx.pd} mm</span></div><div class="group">${rxTable(p.rx)}</div>`:`<div class="gh"><span>Current Rx</span></div><div class="group">${restrictedRow('Prescription','rx')}</div>`}
  <div class="gh"><span>Guardian &amp; coverage</span></div><div class="group">
-  <div class="row"><div class="grow">Guardian</div><div class="meta">${esc(p.guardian)}</div></div>
-  <div class="row"><div class="grow">Mobile</div><div class="meta">${masked(p.id,'guardian mobile',p.gphone)}</div></div>
-  <div class="row"><div class="grow">PhilHealth</div><div class="meta">${masked(p.id,'PhilHealth no.',p.philhealth)}</div></div>
-  <div class="row"><div class="grow">HMO</div><div class="meta">${esc(p.hmo)}</div></div>
+  <div class="row"><div class="grow">Guardian</div><div class="meta" style="display:flex;align-items:center;gap:8px">${can('guardian')?`${av(p.gphoto,p.guardian[0],'#8E8E93','xs')}${esc(p.guardian)}`:'<span class="mask"><span class="m">••••••</span></span>'}</div></div>
+  ${can('contact')?`<div class="row"><div class="grow">Mobile</div><div class="meta">${masked(p.id,'guardian mobile',p.gphone)}</div></div>`:restrictedRow('Mobile','contact')}
+  ${can('coverage')?`<div class="row"><div class="grow">PhilHealth</div><div class="meta">${masked(p.id,'PhilHealth no.',p.philhealth)}</div></div><div class="row"><div class="grow">HMO</div><div class="meta">${esc(p.hmo)}</div></div>`:restrictedRow('PhilHealth / HMO','coverage')}
   <div class="row"><div class="grow">Data privacy consent</div><div class="meta"><span class="pill g">${I.check} On file</span></div></div>
- </div><div class="gf">Masked fields are protected under RA 10173. Each reveal is recorded in the access log.</div>`;
+ </div>
+ ${sec('Medical history &amp; medicines','medical',kv([['Developmental history',x.medical.hist],['Current medicines',x.medical.meds],['Allergies',x.medical.allergy],['Other conditions',x.medical.other]]))}
+ ${sec('Optometrist clinical impression','optomNotes',`<div class="row"><div class="grow" style="white-space:normal;line-height:1.45">${esc(x.optomNotes)}</div></div>`)}
+ ${sec('Therapy session notes','vtNotes',`<div class="row"><div class="grow" style="white-space:normal;line-height:1.45">${esc(x.vtNotes)}</div></div>`)}
+ ${sec('Billing &amp; payments','billing',kv([['Package',x.billing.pkg],['Paid',x.billing.paid],['Balance due',x.billing.bal?'₱'+x.billing.bal.toLocaleString():'Settled'],['HMO / LOA',x.billing.loa],['Last payment',x.billing.last]]))}
+ ${sec('Lens order &amp; lab ticket','lab',kv([['Frame and size',x.lab.frame],['Lens',x.lab.lens],['Segment height',x.lab.seg],['Lab ticket',x.lab.ticket]]))}
+ <div class="gf">Each section shows only to the roles named on it (Dataverse column security). Masked fields are protected under RA 10173 and every reveal is recorded in the access log.</div>`;
 }
 function rxTable(rx){return `<table class="rx"><tr><th>Eye</th><th>Sphere</th><th>Cyl</th><th>Axis</th><th>VA</th></tr>${['od','os'].map(e=>`<tr><td>${e.toUpperCase()}</td><td>${sgn(rx[e].s)}</td><td>${rx[e].c?sgn(rx[e].c):'—'}</td><td>${rx[e].c?rx[e].a+'°':'—'}</td><td>${rx[e].va}</td></tr>`).join('')}</table>`}
 function exam(p){
@@ -397,7 +514,7 @@ function exam(p){
   <div class="row"><div class="grow">CISS symptom score</div><div class="meta num">${b.ciss} ${b.ciss>=16?'<span class="pill o">Symptomatic</span>':'<span class="pill g">Normal</span>'}</div></div>
   <div class="row"><div class="grow">DEM (tracking)</div><div class="meta">${b.dem}</div></div>
  </div><div class="gf">Break / recovery in cm. Δ = prism dioptres. CISS ≥ 16 indicates symptomatic convergence insufficiency.</div>
- <button class="cta" onclick="openExam()">Start new exam</button>`;
+ ${canAct('newExam')?'<button class="cta" onclick="openExam()">Start new exam</button>':'<div class="gf" style="margin-top:0">Read only for your role.</div>'}`;
 }
 function therapy(p){
  if(!p.plan)return `<div class="empty">${I.therapy}<div style="font-size:17px;font-weight:600;color:var(--label)">No therapy plan</div><div style="margin-top:4px">Create one after the assessment.</div></div>`;
@@ -411,26 +528,27 @@ function therapy(p){
  <div class="gh"><span>Plan</span></div><div class="group">
   <div class="row"><div class="grow">Frequency</div><div class="meta" style="text-align:right">${esc(p.plan.freq)}</div></div>
   ${p.plan.goals.map((g,i)=>`<div class="row"><div class="grow">Goal ${i+1}</div><div class="meta">${esc(g)}</div></div>`).join('')}
- </div><button class="cta" onclick="openSession()">Log today's session</button>`;
+ </div>${canAct('logSession')?`<button class="cta" onclick="openSession()">Log today's session</button>`:''}`;
 }
 function docs(p){
- const list=DB.docs[p.id]||DB.docs.default;
+ const all=DB.docs[p.id]||DB.docs.default;const allow=R().docs;const list=allow?all.filter(d=>allow.includes(d[1])||(allow.includes('Rx')&&/rx|prescription|refraction/i.test(d[0]))):all;const hidden=all.length-list.length;
  return `<div class="gh"><span>SharePoint · Patient Records site</span></div><div class="group">${list.map(([n,lib,dt])=>`<div class="row tap" onclick="logAccess('${p.id}','Opened ${esc(n)}');toast('Opened in viewer · download blocked by label')"><span style="color:var(--tint)">${I.file}</span><div class="grow"><div class="t" style="font-size:14px">${esc(n)}</div><div class="sub" style="font-size:12px">${lib} · ${dt}</div></div><span style="color:var(--red);width:16px">${I.lock}</span></div>`).join('')}</div>
- <div class="gf">Label: <b>Confidential – Patient Health Information</b>. Encrypted, external sharing blocked by DLP, retained 10 years after age of majority.</div>`;
+ ${hidden?`<div class="group"><div class="row restricted">${I.lock}<div class="grow">${hidden} more document${hidden>1?'s':''} hidden from ${esc(R().label)} by library permissions.</div></div></div>`:''}<div class="gf">Label: <b>Confidential – Patient Health Information</b>. Encrypted, external sharing blocked by DLP, retained 10 years after age of majority.</div>`;
 }
 function audit(p){
  const l=DB.log.filter(x=>x.pid===p.id).slice(0,30);
- return `<div class="gh"><span>Who accessed this record</span></div><div class="group">${l.length?l.map(x=>`<div class="row"><div class="grow"><div class="t" style="font-size:14px">${esc(x.action)}</div><div class="sub" style="font-size:12px">${esc(x.who)}</div></div><div class="meta num" style="font-size:12px">${new Date(x.at).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'})}</div></div>`).join(''):'<div class="row"><div class="sub">No access recorded yet</div></div>'}</div><div class="gf">Mirrors Microsoft Purview audit events. Reviewed monthly by the Data Protection Officer.</div>`;
+ return `<div class="gh"><span>Who accessed this record</span></div><div class="group">${l.length?l.map(x=>`<div class="row">${(()=>{const r=Object.values(ROLES).find(r=>r.who.name===x.who);return r?av(r.who.photo,'?',r.who.bg,'sm'):''})()}<div class="grow"><div class="t" style="font-size:14px">${esc(x.action)}</div><div class="sub" style="font-size:12px">${esc(x.who)}</div></div><div class="meta num" style="font-size:12px">${new Date(x.at).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'})}</div></div>`).join(''):'<div class="row"><div class="sub">No access recorded yet</div></div>'}</div><div class="gf">Mirrors Microsoft Purview audit events. Reviewed monthly by the Data Protection Officer.</div>`;
 }
 function todayDash(){
  const inTher=DB.patients.filter(p=>p.plan).length;
  const due=DB.patients.filter(p=>p.status==='Progress test due').length;
  const ready=DB.orders.filter(o=>o.status==='Ready for release').length;
- return `<div class="bar"><div class="bar-top"><span></span></div></div><div class="dwrap"><div class="lt" style="padding:0 24px">Good morning</div>
+ return `<div class="bar"><div class="bar-top"><span></span></div></div><div class="dwrap"><div class="hero" style="padding:8px 16px 12px">${meAv()}<div><div class="lt" style="margin:0">Good morning, ${esc(R().who.name.replace(/^(Dr|Atty)\.\s*/,'').split(' ')[0])}</div><div class="sub">${esc(R().who.title)}</div></div></div>
  <div class="kpis"><div class="kpi"><div class="k">${I.today.replace('<svg','<svg width="16" height="16"')}Visits today</div><div class="v num">${DB.appts.length}</div><div class="d">1 checked in</div></div>
  <div class="kpi"><div class="k">Active therapy</div><div class="v num">${inTher}</div><div class="d">programmes</div></div>
  <div class="kpi"><div class="k">Re-tests due</div><div class="v num" style="color:var(--orange)">${due}</div><div class="d">this week</div></div>
  <div class="kpi"><div class="k">Glasses ready</div><div class="v num" style="color:var(--green)">${ready}</div><div class="d">for release</div></div></div>
+ <div class="gh"><span>Your access as ${esc(R().label)}</span><button class="tbtn" style="font-size:11.5px" onclick="openRolePicker()">Switch role</button></div><div class="group" style="padding:8px 14px"><ul class="access"><li><span class="y">${I.check}</span><span><b>Can see:</b> ${esc(R().can)}</span></li><li><span class="n">${I.lock.replace('<svg','<svg width="14" height="14"')}</span><span><b>Hidden:</b> ${esc(R().cannot)}</span></li></ul></div>
  <div class="gh"><span>Announcements · Intranet</span></div><div class="group">
   <div class="row"><div class="dot" style="background:var(--tint)"></div><div class="grow"><div class="t" style="font-size:14px">Holiday hours: closed 24–25 Dec and 31 Dec – 1 Jan</div><div class="sub" style="font-size:12px">Front desk · 2 days ago</div></div></div>
   <div class="row"><div class="dot" style="background:var(--indigo)"></div><div class="grow"><div class="t" style="font-size:14px">New VT protocol: Brock string progression v3</div><div class="sub" style="font-size:12px">Clinical Protocols library</div></div></div>
@@ -459,7 +577,7 @@ function portalView(){
 function bindPortal(){
  const p=P('QV-2026-0142');
  const body={
-  home:`<div style="padding:4px 20px 12px"><div style="font-size:12px;color:var(--label2)">Hi Carmela</div><div style="font-size:22px;font-weight:700;letter-spacing:-.02em">Andrea's care</div></div>
+  home:`<div style="padding:4px 20px 12px;display:flex;gap:10px;align-items:center">${av(p.gphoto,'C','#8E8E93','sm')}<div><div style="font-size:12px;color:var(--label2)">Hi Carmela</div><div style="font-size:22px;font-weight:700;letter-spacing:-.02em">Andrea's care</div></div></div>
    <div class="card"><div style="font-size:12px;color:var(--label2)">NEXT VISIT</div><div style="font-size:17px;font-weight:600;margin-top:4px">Today, 10:00 AM</div><div style="color:var(--label2);font-size:13px">Vision therapy · Session 12 · VT Room 1</div><div style="display:flex;gap:8px;margin-top:12px"><button class="pill t" style="font-size:14px;padding:8px 14px">Add to Calendar</button><button class="pill" style="font-size:14px;padding:8px 14px;background:var(--fill)">Reschedule</button></div></div>
    <div class="card ring"><svg width="64" height="64" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--fill)" stroke-width="4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--tint)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${11/24*97.4} 97.4" transform="rotate(-90 18 18)"/></svg><div><div style="font-size:17px;font-weight:600" class="num">11 of 24 sessions</div><div style="color:var(--label2);font-size:13px">Symptoms down 41% since June</div></div></div>
    <div class="card"><div style="font-size:12px;color:var(--label2);margin-bottom:6px">SYMPTOM SCORE</div>${lineChart(p.ciss,{max:40,goal:16,w:320})}</div>`,
@@ -573,6 +691,10 @@ window.toggleTheme=()=>{const d=!document.documentElement.classList.contains('da
 (()=>{const t=localStorage.getItem('qcph-theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')})();
 
 function render(){renderNav();renderCol();renderDetail()}
+window.openRolePicker=()=>{openSheet(`<div class="bar"><span style="width:60px"></span><div style="text-align:center"><b>View as</b><div class="saved">Each role sees different patient data</div></div><button class="tbtn" style="font-weight:600;width:60px;justify-content:flex-end" onclick="closeSheet()">Done</button></div>
+ <div class="scroll rolepick"><div class="group" style="margin-top:8px">${Object.entries(ROLES).map(([k,r])=>`<div class="row" onclick="setRole('${k}')">${av(r.who.photo,r.who.name.replace(/^(Dr|Atty)\.\s*/,'').split(' ').map(x=>x[0]).slice(0,2).join(''),r.who.bg)}<div class="grow"><div class="t">${esc(r.label)}${k==='admin'?' <span class="aud">Default</span>':''}</div><div class="sub">${esc(r.who.name)} · ${esc(r.who.title)}</div></div>${k===ROLE?`<span style="color:var(--tint)">${I.check}</span>`:''}</div>`).join('')}</div>
+ <div class="gf" style="margin-top:0">In production, the role comes from the user's Entra ID group, not a switch. Dataverse column security and SharePoint library permissions decide what each role can open.</div></div>`)};
+window.setRole=k=>{ROLE=k;localStorage.setItem('qcph-role',k);S.revealed={};closeSheet();render();toast('Viewing as '+ROLES[k].label)};
 render();
 let _rz;addEventListener('resize',()=>{clearTimeout(_rz);_rz=setTimeout(()=>{if(S.view!=='portal')renderDetail()},150)});
 </script>
