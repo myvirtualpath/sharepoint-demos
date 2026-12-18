@@ -324,10 +324,10 @@ html[data-device=phone] #resume .bar .btns{display:grid;grid-template-columns:1f
 <section id="work">
   <div class="wrap">
     <div class="marker mono"><b>Selected work</b><span>Live demos and SPFx packages</span></div>
-    <h2 class="title">Thirteen <em>intranets.</em></h2>
+    <h2 class="title">Fourteen <em>intranets.</em></h2>
     <div class="filter mono" id="filter" role="group" aria-label="Filter demos by industry"></div>
     <div class="mosaic" id="mosaic"></div>
-    <div class="swipe mono"><span><b id="sw-now">01</b> / <span id="sw-total">13</span> &nbsp;<span id="sw-hint">Scroll</span><span class="dots" id="sw-dots" aria-hidden="true"></span></span><span class="arrows"><button type="button" id="sw-prev" aria-label="Previous project">&larr;</button><button type="button" id="sw-next" aria-label="Next project">&rarr;</button></span></div>
+    <div class="swipe mono"><span><b id="sw-now">01</b> / <span id="sw-total">14</span> &nbsp;<span id="sw-hint">Scroll</span><span class="dots" id="sw-dots" aria-hidden="true"></span></span><span class="arrows"><button type="button" id="sw-prev" aria-label="Previous project">&larr;</button><button type="button" id="sw-next" aria-label="Next project">&rarr;</button></span></div>
   </div>
 </section>
 
@@ -474,6 +474,7 @@ const DEMOS = [
   {id:'ateneo', name:'Ateneo Faculty Portal', ind:'Education', live:'ateneo', line:'Faculty and research portal', shots:five('ateneo'), about:'Academic news and calendar, research grants pipeline, grade-change and grant endorsements, research dashboard.'},
   {id:'dict', name:'DICT Digital Services', ind:'Government', live:'dict', line:'Government services portal', shots:five('dict'), about:'GovPH banner with accessibility controls, regional rollout tracker, issuances library and incident reports.'},
   {id:'accenture', name:'Accenture Engagement Hub', ind:'Consulting', live:'accenture', line:'Consulting engagement hub', shots:five('accenture'), about:'Utilization and bench stats, engagement pipeline board, deal-review and staffing approvals, practice analytics.'},
+  {id:'qcph', name:'QCPH Vision Patient Records', ind:'Healthcare', live:'qcph-vision', nopkg:true, line:'Clinic EHR and patient records', shots:five('qcph-vision'), about:'iOS-style records for a pediatric vision therapy clinic: exam entry with steppers, therapy progress charts, masked sensitive fields with an access log, and a guardian portal preview.'},
   {id:'ottomate', name:'OttoMate Hub', ind:'Technology', live:'ottomate-hub', pkg:'ottomate-hub-intranet-demo.sppkg', line:'IT services and automation hub', shots:[S + 'ottomate-home.jpg'], about:'News, live tickets and client health, an automation centre of excellence, knowledge base, SOP centre and departments.'},
   {id:'meridian', name:'Meridian Wellness Network', ind:'Healthcare', live:'meridian', pkg:'mwn-enterprise.sppkg', line:'Outpatient network platform', shots:five('meridian'), about:'Nine centres in three regions: corporate dashboard, centre and department hubs, directory, and a setup wizard that creates its own SharePoint lists and permissions.'},
 ];
@@ -500,6 +501,7 @@ function openDemo(i) {
   $('v-live').href = `../${d.live}/`;
   $('v-thumbs').innerHTML = d.shots.length > 1 ? d.shots.map((s, j) => `<button type="button" aria-label="Screen ${j + 1}"><img src="${s}" alt=""></button>`).join('') : '';
   [...$('v-thumbs').children].forEach((b, j) => b.onclick = () => shot(d, j));
+  $('v-pkg').hidden = !!d.nopkg;
   shot(d, 0);
   if (!dlg.open) dlg.showModal();
 }
