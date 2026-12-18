@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>QCPH Vision · Clinical Records</title>
+<link rel="icon" href="icons/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#016241">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,7 +42,7 @@ svg{display:block}
 /* Sidebar */
 .side{background:var(--bg);border-right:.5px solid var(--sep);display:flex;flex-direction:column;padding:14px 10px;overflow:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:6px 10px 18px}
-.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#40C8E0,#5856D6);display:grid;place-items:center;color:#fff;box-shadow:0 2px 8px rgba(48,176,199,.35)}
+.logo{width:36px;height:36px;border-radius:50%;flex:none;box-shadow:0 1px 4px rgba(1,98,65,.25)}.logo img{width:100%;height:100%;display:block}
 .brand b{font-size:13px;font-weight:600;display:block}
 .brand small{font-size:11px;color:var(--label2)}
 .nav-h{font-size:11.5px;color:var(--label2);text-transform:uppercase;letter-spacing:.02em;padding:14px 12px 6px}
@@ -94,6 +100,11 @@ svg{display:block}
 /* Detail */
 .detail{background:var(--bg);overflow:auto;position:relative}
 .dwrap{width:100%;padding:0 8px 40px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 10px}
+.ph .lt{margin:0}
+.hello{display:flex;align-items:center;gap:12px;min-width:0}
+.hello .av.hav,.hello .hav{width:44px;height:44px;font-size:16px}
+.hsub{font-size:13px;color:var(--label2);margin-top:1px}
 .hero{display:flex;gap:16px;align-items:center;padding:8px 24px 16px}
 .hero .av{width:48px;height:48px;font-size:18px}
 .hero h1{font-size:20px;font-weight:700;letter-spacing:-.02em}
@@ -189,7 +200,7 @@ svg{display:block}
 <body>
 <div class="app" id="app">
   <aside class="side">
-    <div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div><b>QCPH Vision</b><small>Rehab &amp; Development Center</small></div></div>
+    <div class="brand"><div class="logo"><img src="icons/logo-mark.png" alt="QCPH Vision Rehab and Development Center"></div><div><b>QCPH Vision</b><small>Rehab &amp; Development Center</small></div></div>
     <nav class="nav" id="nav"></nav>
     <button class="me" id="me" onclick="openRolePicker()" title="Switch role"></button>
   </aside>
@@ -542,7 +553,8 @@ function todayDash(){
  const inTher=DB.patients.filter(p=>p.plan).length;
  const due=DB.patients.filter(p=>p.status==='Progress test due').length;
  const ready=DB.orders.filter(o=>o.status==='Ready for release').length;
- return `<div class="bar"><div class="bar-top"><span></span></div></div><div class="dwrap"><div class="lt" style="padding:0 24px">Good morning, ${esc(R().who.name.replace(/^(Dr|Atty)\.\s*/,'').split(' ')[0])}</div>
+ const hr=new Date().getHours(),part=hr<12?'morning':hr<18?'afternoon':'evening';
+ return `<div class="dwrap"><div class="ph"><div class="hello">${meAv('hav')}<div><div class="lt">Good ${part}, ${esc(R().who.name.replace(/^(Dr|Atty)\.\s*/,'').split(' ')[0])}</div><div class="hsub">${esc(R().who.title)}</div></div></div></div>
  <div class="kpis"><div class="kpi"><div class="k">${I.today.replace('<svg','<svg width="16" height="16"')}Visits today</div><div class="v num">${DB.appts.length}</div><div class="d">1 checked in</div></div>
  <div class="kpi"><div class="k">Active therapy</div><div class="v num">${inTher}</div><div class="d">programmes</div></div>
  <div class="kpi"><div class="k">Re-tests due</div><div class="v num" style="color:var(--orange)">${due}</div><div class="d">this week</div></div>
@@ -557,7 +569,7 @@ function todayDash(){
 }
 function privacyView(){
  const l=DB.log.slice(0,40);
- return `<div class="bar"><div class="bar-top"><span></span>${themeBtn()}</div></div><div class="dwrap"><div class="lt" style="padding:0 24px">Privacy &amp; access</div>
+ return `<div class="dwrap"><div class="ph"><div class="lt">Privacy &amp; access</div>${themeBtn()}</div>
  <div class="kpis"><div class="kpi"><div class="k">Records accessed (session)</div><div class="v num">${new Set(DB.log.map(x=>x.pid)).size}</div></div><div class="kpi"><div class="k">Sensitive reveals</div><div class="v num">${DB.log.filter(x=>x.action.startsWith('Revealed')).length}</div></div><div class="kpi"><div class="k">External shares blocked</div><div class="v num">3</div><div class="d">DLP · last 30 days</div></div></div>
  <div class="gh"><span>Controls (Microsoft Purview)</span></div><div class="group">
   ${[['Sensitivity label','Confidential – Patient Health Information'],['DLP policy','Block external share of PHI, PhilHealth numbers'],['Retention','10 years after age of majority'],['Conditional Access','Patient Records site from compliant devices only'],['MFA','Required for all staff'],['Breach response','DPO notified · NPC within 72 hours']].map(([a,b])=>`<div class="row"><div class="grow">${a}</div><div class="meta" style="text-align:right;max-width:60%">${b}</div></div>`).join('')}
@@ -568,7 +580,7 @@ function privacyView(){
 
 /* ---------- Portal (phase 2 client front end) ---------- */
 function portalView(){
- return `<div class="bar"><div class="bar-top"><span></span>${themeBtn()}</div></div><div class="lt" style="padding:0 32px">Client portal</div><div class="portal-wrap">
+ return `<div class="ph" style="padding-left:32px;padding-right:32px"><div class="lt">Client portal</div>${themeBtn()}</div><div class="portal-wrap">
  <div class="phone"><div class="screen"><div class="island"></div><div class="status num"><span>9:41</span><span>●●●</span></div><div class="pscroll" id="pscroll"></div>
  <div class="tabbar" id="ptabs">${[['home','Home',I.home],['therapy','Exercises',I.therapy],['rx','My Rx',I.glasses],['docs','Records',I.docs]].map(([k,l,ic])=>`<button data-pt="${k}" class="${S.portalTab===k?'on':''}">${ic}${l}</button>`).join('')}</div></div></div>
  <div class="notes"><h3>Phase 2: for parents and guardians</h3>Built on <b>Power Pages</b> over the same Dataverse records. Table permissions mean each verified guardian sees only their own child.<ul><li>Book and reschedule visits (Bookings)</li><li>Daily home-therapy checklist feeds adherence</li><li>Current Rx and optical order status</li><li>Shared reports and a data download (DPA right of access)</li><li>Sign-in with Entra External ID + OTP</li></ul><p style="margin-top:10px">Shown as <b>Carmela Villanueva</b>, guardian of Andrea.</p></div></div>`;
