@@ -1514,8 +1514,10 @@ function buildNav(){
   const link=([id,label,icon])=>`<a href="#${id}" data-route="${id}" title="${label}">${ic(icon)}<span>${label}</span>${badge(id)}</a>`;
   let h=`<div class="site"><span class="mark"><img src="https://www.mshapirorealestate.com/favicon.ico" alt="M. Shapiro" onerror="this.replaceWith('MS')"></span><div><b>M. Shapiro Connect</b><span>Home site · Hub</span></div><button class="iconbtn navmin" id="navMinBtn" aria-pressed="false" aria-label="Collapse navigation" title="Collapse navigation">${ic('chev2')}</button></div>`;
   const grp=(g,items,cls='')=>{const gid='ng-'+slug(g),closed=NAVC.has(g);return `<div class="grp${closed?' closed':''} ${cls}" data-grp="${g}"><button class="gh" aria-expanded="${!closed}" aria-controls="${gid}">${g}${ic('chev')}</button><div class="gl" id="${gid}">${items.map(link).join('')}</div></div>`};
-  h+=grp('My workspace',ME().pins.filter(can).map(r=>ROUTES.find(x=>x[0]===r)),'mine');
-  [...new Set(ROUTES.map(r=>r[3]))].forEach(g=>{const items=ROUTES.filter(r=>r[3]===g&&can(r[0]));if(items.length)h+=grp(g,items)});
+  const pins=ME().pins.filter(can);
+  h+=grp('My workspace',pins.map(r=>ROUTES.find(x=>x[0]===r)),'mine');
+  // each page appears once: a role's pinned pages live only in My workspace
+  [...new Set(ROUTES.map(r=>r[3]))].forEach(g=>{const items=ROUTES.filter(r=>r[3]===g&&can(r[0])&&!pins.includes(r[0]));if(items.length)h+=grp(g,items)});
   const hidden=ROUTES.filter(r=>!can(r[0]));
   h+=`<div class="aud">Viewing as <b>${ME().role}</b>.${hidden.length?` ${hidden.length} page${hidden.length>1?'s are':' is'} hidden by audience targeting (${hidden.map(r=>r[1]).join(', ')}).`:' You can see every page.'}</div>`;
   $('#nav').innerHTML=h;
