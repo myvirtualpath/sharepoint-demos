@@ -237,11 +237,13 @@ mark{background:rgba(192,156,80,.35);color:inherit;border-radius:2px;padding:0 1
 .pj .bar{margin-top:12px}
 tr[data-pj]{cursor:pointer}
 tr[data-pj]:hover td,tr[data-pj]:focus-visible td{background:var(--s2)}
-.pj td{white-space:nowrap}.pj td:first-child{white-space:normal;min-width:220px}
+.pj td{white-space:nowrap}.pj td:first-child{white-space:normal;min-width:200px}
 .pj-sub td{font-size:12.5px}
-.pj-sub td:first-child{padding-left:42px;position:relative}
-.pj-sub td:first-child:before{content:"";position:absolute;left:22px;top:0;bottom:50%;width:12px;border-left:1px solid var(--line2);border-bottom:1px solid var(--line2)}
-.pjp{display:flex;align-items:center;gap:8px;min-width:130px}.pjp .bar{flex:1;margin:0}
+.pjtg{width:28px;height:28px;flex:none;color:var(--mu)}.pjtg svg{transition:transform .2s}.pjtg[aria-expanded=false] svg{transform:rotate(-90deg)}
+.pj-task td:first-child{padding-left:8px}.pj-task .pjtg+div,.pj-task .pjsp+div{min-width:0}.pjsp{width:28px;flex:none}
+.pj-sub td:first-child{padding-left:62px;position:relative}
+.pj-sub td:first-child:before{content:"";position:absolute;left:22px;top:0;bottom:50%;width:32px;border-left:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.pjp{display:flex;align-items:center;gap:8px;min-width:100px}.pjp .bar{flex:1;margin:0}
 .seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--s1)}
 .seg button{border:0;background:transparent;height:34px;padding:0 13px;font-size:12.5px;font-weight:600;color:var(--mu)}
 .seg button[aria-pressed=true]{background:var(--navy);color:#fff}
@@ -1212,15 +1214,16 @@ function pjRows(){const f=VS.pj,q=terms(f.q),has=s=>q.every(t=>s.toLowerCase().i
     return {t,subs:t.subs.filter(x=>(!f.who||t.who===f.who||x.who===f.who)&&(!q.length||tHit||has(x.name))&&(sOk||pjSt(x,x.pct)===f.status))}}).filter(Boolean);
   const pOk=!p.tasks.length&&(!q.length||pHit)&&!f.who&&(!f.month||inMonth(p,f.month))&&(!f.status||f.status===pSt);
   return tasks.length||pOk?{p,tasks}:null}).filter(Boolean)}
-function pjList(){const rows=pjRows();HQ=terms(VS.pj.q);
- const out=!rows.length?`<div class="empty">${ic('search')}<div>No projects or tasks match your filters.</div><button class="btn sm" data-pjclear>Clear filters</button></div>`:rows.map(({p,tasks})=>{const v=pPct(p),st=pjSt(p,v);
-  return `<section class="card pj"><div class="row between wrap" style="gap:12px;align-items:flex-start"><div class="grow" style="min-width:240px"><h3>${hl(p.name)}</h3>
-   <div class="row wrap small muted" style="margin-top:6px">${av(p.owner)}<span><b>${esc(p.owner)}</b> · Project owner</span><span>${ic('cal')} ${pjDates(p)}</span><span>${p.tasks.length} tasks · ${sum(p.tasks.map(t=>t.subs.length))} subtasks</span></div></div>
+const pjOpen=new Set(), tg=(id,on,name)=>`<button class="iconbtn pjtg" data-pjtg="${id}" aria-expanded="${on}" aria-label="${on?'Collapse':'Expand'} ${esc(name)}" title="${on?'Collapse':'Expand'}">${ic('chev')}</button>`;
+function pjList(){const rows=pjRows(),filt=Object.values(VS.pj).some(Boolean);HQ=terms(VS.pj.q);
+ const out=!rows.length?`<div class="empty">${ic('search')}<div>No projects or tasks match your filters.</div><button class="btn sm" data-pjclear>Clear filters</button></div>`:rows.map(({p,tasks})=>{const v=pPct(p),st=pjSt(p,v),pOpen=filt||pjOpen.has(p.id);
+  return `<section class="card pj"><div class="row between wrap" style="gap:12px;align-items:flex-start"><div class="grow row" style="min-width:240px;align-items:flex-start;gap:6px">${tg(p.id,pOpen,p.name)}<div class="grow"><h3>${hl(p.name)}</h3>
+   <div class="row wrap small muted" style="margin-top:6px">${av(p.owner)}<span><b>${esc(p.owner)}</b> · Project owner</span><span>${ic('cal')} ${pjDates(p)}</span><span>${p.tasks.length} tasks · ${sum(p.tasks.map(t=>t.subs.length))} subtasks</span></div></div></div>
    <div class="row wrap">${pill(st,PJ_C[st])}<button class="btn sm" data-pj="new|t|${p.id}">${ic('plus')} Task</button><button class="btn sm" data-pj="edit|p|${p.id}">Edit project</button></div></div>
    <div class="row" style="gap:12px"><div class="grow">${bar(v,v>=100?'var(--ok)':'var(--ac)')}</div><b style="margin-top:10px;color:var(--hd)">${v}%</b></div>
-   ${tasks.length?`<div class="tbl"><table><thead><tr><th scope="col">Task / subtask</th><th scope="col">Assigned to</th><th scope="col">Start</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Progress</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>${tasks.map(({t,subs})=>{const tv=tPct(t),ts=pjSt(t,tv);
-    return `<tr class="pj-task" tabindex="0" data-pj="edit|t|${p.id}|${t.id}"><td><b>${hl(t.name)}</b>${t.subs.length?`<div class="xs dim">${t.subs.filter(x=>x.pct>=100).length} of ${t.subs.length} subtasks done</div>`:''}</td><td><span class="row small">${av(t.who)}${hl(t.who)}</span></td><td class="small">${fmtS(dIn(t.start))}</td><td class="small">${fmtS(dIn(t.due))}</td><td>${pill(ts,PJ_C[ts])}</td><td>${pjProg(tv,t.subs.length?'Average of its subtasks':'')}</td><td><button class="btn sm" data-pj="new|s|${p.id}|${t.id}">${ic('plus')} Subtask</button></td></tr>`+
-     subs.map(x=>{const xs=pjSt(x,x.pct);return `<tr class="pj-sub" tabindex="0" data-pj="edit|s|${p.id}|${t.id}|${x.id}"><td>${hl(x.name)}</td><td><span class="row small">${av(x.who)}${hl(x.who)}</span></td><td>${fmtS(dIn(x.start))}</td><td>${fmtS(dIn(x.due))}</td><td>${pill(xs,PJ_C[xs])}</td><td>${pjProg(x.pct)}</td><td></td></tr>`}).join('')}).join('')}</tbody></table></div>`:`<p class="small dim" style="margin:12px 0 0">No tasks yet. Add the first task to start tracking progress.</p>`}</section>`}).join('');
+   ${tasks.length?`<div class="tbl" data-pjin="${p.id}"${pOpen?'':' hidden'}><table><thead><tr><th scope="col">Task / subtask</th><th scope="col">Assigned to</th><th scope="col">Start</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Progress</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>${tasks.map(({t,subs})=>{const tv=tPct(t),ts=pjSt(t,tv),tOpen=filt||pjOpen.has(t.id);
+    return `<tr class="pj-task" tabindex="0" data-pj="edit|t|${p.id}|${t.id}"><td><div class="row" style="gap:6px;align-items:flex-start">${t.subs.length?tg(t.id,tOpen,t.name):'<span class="pjsp"></span>'}<div><b>${hl(t.name)}</b>${t.subs.length?`<div class="xs dim">${t.subs.filter(x=>x.pct>=100).length} of ${t.subs.length} subtasks done</div>`:''}</div></div></td><td><span class="row small">${av(t.who)}${hl(t.who)}</span></td><td class="small">${fmtS(dIn(t.start))}</td><td class="small">${fmtS(dIn(t.due))}</td><td>${pill(ts,PJ_C[ts])}</td><td>${pjProg(tv,t.subs.length?'Average of its subtasks':'')}</td><td><button class="btn sm" data-pj="new|s|${p.id}|${t.id}">${ic('plus')} Subtask</button></td></tr>`+
+     subs.map(x=>{const xs=pjSt(x,x.pct);return `<tr class="pj-sub" tabindex="0" data-pj="edit|s|${p.id}|${t.id}|${x.id}" data-pjin="${t.id}"${tOpen?'':' hidden'}><td>${hl(x.name)}</td><td><span class="row small">${av(x.who)}${hl(x.who)}</span></td><td>${fmtS(dIn(x.start))}</td><td>${fmtS(dIn(x.due))}</td><td>${pill(xs,PJ_C[xs])}</td><td>${pjProg(x.pct)}</td><td></td></tr>`}).join('')}).join('')}</tbody></table></div>`:`<p class="small dim" data-pjin="${p.id}"${pOpen?'':' hidden'} style="margin:12px 0 0">No tasks yet. Add the first task to start tracking progress.</p>`}</section>`}).join('');
  HQ=[];const n=sum(rows.map(r=>r.tasks.length));return [out,`Showing ${rows.length} of ${PROJ.length} projects · ${n} tasks`]}
 function updatePj(){const [h,c]=pjList();$('#pjList').innerHTML=h;$('#pjCount').textContent=c;$('#pjCount').nextElementSibling.hidden=!Object.values(VS.pj).some(Boolean)}
 function openPj(spec){const [mode,kind,pid,tid,sid]=spec.split('|'),p=PROJ.find(x=>x.id===pid),t=p&&p.tasks.find(x=>x.id===tid),edit=mode==='edit';
@@ -1711,6 +1714,7 @@ document.addEventListener('click',e=>{
   if(d.woact){const w=WOS.find(x=>x.id===d.id);if(d.woact==='assign'){w.tech=pick(TECHS[w.region]);w.status='Assigned';toast(`${w.id} assigned to ${w.tech}. Resident notified by text.`)}else if(d.woact==='escalate'){w.status='Escalated';toast(`${w.id} escalated to ${prop(w.property).manager}`)}else{w.status='Completed';w.closed=Date.now();toast(`${w.id} completed. Resident satisfaction survey sent.`)}closeDrawers();rerender();return}
   if(d.newwo!==undefined){openDrawer('Maintenance Center','New work order',`<form id="woForm" class="stack"><label class="field">Property<select name="property">${PROPS.filter(p=>!ME().scope.region||p.region===ME().scope.region).map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></label><div class="grid g2" style="gap:10px"><label class="field">Unit / location<input name="unit" value="B-112"></label><label class="field">Priority<select name="priority">${Object.keys(SLA_H).map(p=>`<option${p==='Medium'?' selected':''}>${p}</option>`).join('')}</select></label></div><label class="field">Category<select name="cat">${Object.keys(WO_CAT).map(c=>`<option>${c}</option>`).join('')}</select></label><label class="field">Issue<input name="title" maxlength="80" placeholder="e.g. Garbage disposal jammed"><span class="err" hidden>Describe the issue (5+ characters)</span></label><button class="btn pri">${ic('send')} Create work order</button></form>`);return}
   if(d.wotab){VS.wotab=d.wotab;rerender();return}
+  if(d.pjtg){const id=d.pjtg,on=t.getAttribute('aria-expanded')!=='true';on?pjOpen.add(id):pjOpen.delete(id);t.setAttribute('aria-expanded',on);t.setAttribute('aria-label',t.getAttribute('aria-label').replace(/^\w+/,on?'Collapse':'Expand'));t.title=on?'Collapse':'Expand';$$(`[data-pjin="${id}"]`).forEach(x=>x.hidden=!on);return}
   if(d.pj){openPj(d.pj);return}
   if(d.pjclear!==undefined){VS.pj={q:'',month:'',owner:'',who:'',status:''};rerender();return}
   if(d.pjme!==undefined){VS.pj.who=VS.pj.who===ME().name?'':ME().name;rerender();return}
